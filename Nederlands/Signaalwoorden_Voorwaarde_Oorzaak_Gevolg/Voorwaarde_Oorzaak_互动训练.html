@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ernst NL 2" />
+  <meta name="theme-color" content="#ff9600" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23ff9600'/%3E%3Ctext x='90' y='122' font-size='100' text-anchor='middle'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E" />
+  <title>Ernst's Nederlands · Voorwaarde, Oorzaak &amp; Gevolg</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --green-soft: #e9fad9;
+      --blue: #1cb0f6;
+      --blue-dark: #0095db;
+      --blue-soft: #e6f7ff;
+      --purple: #ce82ff;
+      --purple-dark: #9b51e0;
+      --purple-soft: #f5ebff;
+      --gold: #ffc800;
+      --gold-dark: #e09f00;
+      --gold-soft: #fff8d6;
+      --orange: #ff9600;
+      --orange-dark: #e07b00;
+      --red: #ff4b4b;
+      --red-dark: #d93636;
+      --red-soft: #ffecec;
+      --gray: #e5e5e5;
+      --gray-dark: #afafaf;
+      --text: #3c3c3c;
+      --muted: #777777;
+      --border: #e5e5e5;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Nunito", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: #fff; border-bottom: 2px solid var(--border); padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 780px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-mini { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 1.02rem; color: var(--orange-dark); }
+    .back-home {
+      text-decoration: none; border: 2px solid var(--border); border-radius: 10px;
+      padding: 4px 9px; font-size: 0.82rem; font-weight: 800; color: var(--text); background: #fff;
+    }
+    .stats-row { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.88rem; }
+    .stat-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; }
+    .controls-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lang-group { display: inline-flex; background: #f1f5f9; border-radius: 10px; padding: 2px; }
+    .lang-btn {
+      border: none; background: transparent; padding: 5px 9px; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 800; cursor: pointer; color: var(--muted);
+    }
+    .lang-btn.active { background: #fff; color: var(--blue-dark); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .icon-btn {
+      border: 2px solid var(--border); background: #fff; border-radius: 10px;
+      padding: 4px 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; color: var(--text);
+    }
+    .icon-btn.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+
+    .map-container { max-width: 640px; margin: 20px auto 64px; padding: 0 16px; }
+    .unit-banner {
+      color: #fff; border-radius: 20px; padding: 16px 20px; margin: 22px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .unit-banner.sec1 { background: linear-gradient(135deg, #ff9600, #e07b00); box-shadow: 0 5px 0 #b86200; margin-top: 4px; }
+    .unit-banner.sec2 { background: linear-gradient(135deg, #1cb0f6, #0095db); box-shadow: 0 5px 0 #0077b3; }
+    .unit-banner.sec3 { background: linear-gradient(135deg, #9333ea, #7c3aed); box-shadow: 0 5px 0 #5b21b6; }
+    .unit-banner h2 { margin: 0; font-size: 1.12rem; }
+    .unit-banner p { margin: 3px 0 0; font-size: 0.84rem; opacity: 0.95; }
+    .unit-progress-pill { background: rgba(255,255,255,0.22); border-radius: 12px; padding: 6px 12px; font-weight: 900; font-size: 0.88rem; white-space: nowrap; }
+
+    .path-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0 8px; }
+    .path-step { display: flex; flex-direction: column; align-items: center; position: relative; }
+    .path-connector { width: 6px; height: 18px; border-radius: 99px; background: var(--gray); }
+    .path-connector.done { background: var(--green); }
+    .node-row { display: flex; align-items: center; gap: 14px; }
+    .node-btn {
+      width: 80px; height: 74px; border-radius: 50%; border: none; font-size: 1.9rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      position: relative; transition: transform 0.12s; user-select: none;
+    }
+    .node-btn:active:not(:disabled) { transform: translateY(4px); }
+    .node-btn.locked { background: var(--gray); box-shadow: 0 7px 0 #cfcfcf; color: #999; cursor: not-allowed; }
+    .node-btn.current { background: var(--orange); box-shadow: 0 7px 0 var(--orange-dark); color: #fff; animation: gentlePulse 1.8s infinite; }
+    .node-btn.current.boss { background: var(--blue); box-shadow: 0 7px 0 var(--blue-dark); }
+    .node-btn.current.exam { background: var(--gold); box-shadow: 0 7px 0 var(--gold-dark); }
+    .node-btn.done { background: var(--gold); box-shadow: 0 7px 0 var(--gold-dark); color: #fff; }
+    .node-check {
+      position: absolute; top: -4px; right: -4px; background: var(--green); color: #fff;
+      border: 3px solid #fff; width: 26px; height: 26px; border-radius: 50%;
+      font-size: 0.82rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .start-bubble {
+      position: absolute; top: -34px; background: #fff; color: var(--orange-dark);
+      border: 2px solid var(--border); border-radius: 12px; padding: 3px 12px;
+      font-size: 0.76rem; font-weight: 900; letter-spacing: 0.6px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08); white-space: nowrap; animation: floatY 1.6s ease-in-out infinite;
+    }
+    .node-label { margin-top: 9px; text-align: center; max-width: 260px; }
+    .node-title { font-weight: 900; font-size: 0.94rem; color: var(--text); }
+    .node-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .robot-buddy { font-size: 2.2rem; animation: floatY 2.2s ease-in-out infinite; }
+    @keyframes gentlePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    .parent-bar {
+      margin-top: 28px; padding: 12px 16px; background: #fff; border: 2px dashed var(--border);
+      border-radius: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 0.83rem; color: var(--muted);
+    }
+
+    .lesson-shell { display: none; min-height: 100vh; flex-direction: column; background: #fff; }
+    .lesson-shell.active { display: flex; }
+    .map-shell.hidden { display: none; }
+    .lesson-top {
+      max-width: 720px; width: 100%; margin: 0 auto; padding: 18px 18px 10px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .close-btn { border: none; background: transparent; font-size: 1.5rem; font-weight: 900; color: var(--gray-dark); cursor: pointer; padding: 4px 8px; border-radius: 10px; }
+    .close-btn:hover { background: #f1f5f9; color: var(--text); }
+    .duo-bar-track { flex: 1; height: 16px; background: var(--gray); border-radius: 999px; overflow: hidden; }
+    .duo-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--orange), #ffc800); border-radius: 999px; transition: width 0.3s ease; }
+    .lesson-counter { font-weight: 900; font-size: 0.9rem; color: var(--muted); min-width: 56px; text-align: right; }
+
+    .lesson-body {
+      flex: 1; max-width: 680px; width: 100%; margin: 0 auto; padding: 16px 20px 185px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .step-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: var(--orange-dark); margin-bottom: 8px; }
+    .step-badge.retry { color: var(--red-dark); }
+    .q-title { font-size: 1.32rem; font-weight: 900; margin: 0 0 8px; color: var(--text); line-height: 1.38; }
+    .q-sub { font-size: 0.95rem; color: var(--muted); margin: 0 0 18px; }
+    .bilingual-zh { display: block; font-size: 0.85em; font-weight: 600; color: #64748b; margin-top: 3px; }
+
+    .duo-btn {
+      border: none; border-radius: 16px; padding: 14px 26px; font-size: 1rem; font-weight: 900;
+      cursor: pointer; transition: transform 0.1s; color: #fff; background: var(--green); box-shadow: 0 5px 0 var(--green-dark);
+    }
+    .duo-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--green-dark); }
+    .duo-btn:disabled { background: var(--gray); box-shadow: 0 5px 0 #cfcfcf; color: #999; cursor: not-allowed; }
+    .duo-btn.orange { background: var(--orange); box-shadow: 0 5px 0 var(--orange-dark); }
+    .duo-btn.red { background: var(--red); box-shadow: 0 5px 0 var(--red-dark); }
+    .duo-btn.outline { background: #fff; color: var(--text); border: 2px solid var(--border); box-shadow: 0 4px 0 var(--border); }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+    .choice-grid.single-col { grid-template-columns: 1fr; }
+    @media (max-width: 560px) { .choice-grid { grid-template-columns: 1fr; } }
+    .choice-tile {
+      border: 2px solid var(--border); border-bottom-width: 5px; background: #fff; border-radius: 16px;
+      padding: 14px 16px; font-size: 1rem; font-weight: 800; text-align: left; cursor: pointer;
+      color: var(--text); transition: all 0.12s; display: flex; align-items: center; gap: 10px;
+    }
+    .choice-tile:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
+    .choice-tile.selected { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+    .choice-tile.correct { border-color: var(--green); background: var(--green-soft); color: #2b7000; }
+    .choice-tile.wrong { border-color: var(--red); background: var(--red-soft); color: #a81c1c; }
+    .tile-num { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--muted); flex-shrink: 0; }
+
+    .sentence-slot {
+      min-height: 68px; border: 2.5px dashed #cbd5e1; border-radius: 16px; padding: 10px 12px;
+      background: #f8fafc; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px;
+    }
+    .sentence-slot.has-words { border-style: solid; border-color: var(--blue); background: #fcfeff; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 6px 0; }
+    .wb-chip {
+      border: 2px solid var(--border); border-bottom-width: 4px; background: #fff; border-radius: 14px;
+      padding: 10px 14px; font-size: 1rem; font-weight: 800; cursor: pointer; color: var(--text);
+    }
+    .wb-chip.placed { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+    .wb-chip.used { opacity: 0.22; pointer-events: none; }
+
+    .teach-card { border: 2px solid #e2e8f0; border-radius: 18px; padding: 18px; background: #fafcff; }
+    .teach-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.92rem; }
+    .teach-card li { margin-bottom: 6px; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 8px; font-weight: 900; font-size: 0.88rem; }
+    .pill-vw { background: #ffedd5; color: #9a3412; }
+    .pill-oz { background: #dbeafe; color: #1e40af; }
+    .pill-gv { background: #f3e8ff; color: #6b21a8; }
+    .pill-warn { background: #fee2e2; color: #991b1b; }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; background: #fff; }
+    .mini-table th, .mini-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    .mini-table th { background: #eff6ff; color: #1e3a8a; }
+
+    .lesson-footer { position: fixed; bottom: 0; left: 0; right: 0; border-top: 2px solid var(--border); background: #fff; padding: 14px 20px; z-index: 30; }
+    .lesson-footer.ok { background: var(--green-soft); border-top-color: #b7eb8f; }
+    .lesson-footer.err { background: var(--red-soft); border-top-color: #ffa39e; }
+    .footer-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .fb-text { flex: 1; min-width: 220px; }
+    .fb-title { font-size: 1.08rem; font-weight: 900; margin-bottom: 3px; }
+    .lesson-footer.ok .fb-title { color: #2b7000; }
+    .lesson-footer.err .fb-title { color: #b91c1c; }
+    .fb-detail { font-size: 0.9rem; color: var(--text); font-weight: 600; }
+    .fb-why {
+      margin-top: 6px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(255,255,255,0.78); border-left: 4px solid var(--red);
+      font-size: 0.86rem; line-height: 1.4;
+    }
+    .lesson-footer.ok .fb-why { border-left-color: var(--green); }
+
+    .victory-box { text-align: center; padding: 16px 10px; }
+    .cijfer-circle {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 150px; height: 150px; border-radius: 50%;
+      background: linear-gradient(135deg, #c2410c, #f97316); color: #fff;
+      font-size: 2.7rem; font-weight: 900; margin: 14px 0; box-shadow: 0 10px 26px rgba(234,88,12,0.28);
+    }
+    .cijfer-circle span { font-size: 0.85rem; font-weight: 700; }
+    .review-list { text-align: left; margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .review-item { padding: 10px 14px; border-radius: 12px; border: 1.5px solid #fecaca; background: #fff5f5; font-size: 0.9rem; }
+
+    .guide-modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.55); padding: 16px; overflow-y: auto; align-items: flex-start; justify-content: center; }
+    .guide-modal.open { display: flex; }
+    .guide-sheet { background: #fff; border-radius: 22px; max-width: 720px; width: 100%; margin: 18px auto 36px; padding: 20px; box-shadow: 0 20px 48px rgba(15,23,42,0.25); }
+    .guide-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 2px solid var(--border); margin-bottom: 14px; }
+    .guide-sec { border: 2px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; background: #fafcff; }
+    .guide-sec h3 { margin: 0 0 8px; font-size: 1rem; color: #9a3412; }
+  </style>
+</head>
+<body>
+  <div class="map-shell" id="map-shell">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mini">
+          <a class="back-home" href="../../index.html">🏠</a>
+          <span>🧭 <span id="brand-txt"></span></span>
+        </div>
+        <div class="stats-row">
+          <span class="stat-chip">⚡ <span id="stat-xp">0</span> XP</span>
+          <span class="stat-chip">🔥 <span id="stat-streak">0</span></span>
+        </div>
+        <div class="controls-row">
+          <div class="lang-group">
+            <button class="lang-btn active" id="lang-nl" onclick="setLang('nl')">🇳🇱 NL</button>
+            <button class="lang-btn" id="lang-both" onclick="setLang('both')">🌐 NL+中</button>
+            <button class="lang-btn" id="lang-zh" onclick="setLang('zh')">🇨🇳 中文</button>
+          </div>
+          <button class="icon-btn on" id="btn-speech" onclick="toggleSpeech()">🔊</button>
+          <button class="icon-btn on" id="btn-sfx" onclick="toggleSfx()">🎵</button>
+          <button class="icon-btn" id="btn-guide-map" onclick="openGuide()">📘</button>
+          <button class="icon-btn" id="btn-cloud" onclick="openCloudSettings()">☁️</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <div id="map-sections"></div>
+      <div class="parent-bar">
+        <span id="parent-hint"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="icon-btn" id="btn-parent-mode" onclick="toggleParentMode()"></button>
+          <button class="icon-btn" id="btn-reset" onclick="resetProgress()"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-shell" id="lesson-shell">
+    <div class="lesson-top">
+      <button class="close-btn" onclick="exitLesson()" title="Terug">✕</button>
+      <div class="duo-bar-track"><div class="duo-bar-fill" id="duo-bar-fill"></div></div>
+      <div class="lesson-counter" id="lesson-counter">1 / 10</div>
+      <button class="icon-btn" id="btn-guide-lesson" onclick="openGuide()">📘</button>
+    </div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <div class="lesson-footer" id="lesson-footer"><div class="footer-inner" id="footer-inner"></div></div>
+  </div>
+
+  <div class="guide-modal" id="guide-modal" onclick="if(event.target===this) closeGuide()">
+    <div class="guide-sheet">
+      <div class="guide-head">
+        <h2 id="guide-modal-title" style="margin:0; font-size:1.15rem;"></h2>
+        <button class="close-btn" onclick="closeGuide()">✕</button>
+      </div>
+      <div id="guide-modal-body"></div>
+      <div style="text-align:right; margin-top:12px;">
+        <button class="duo-btn" onclick="closeGuide()" id="btn-guide-close">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // 1. 题库：Voorwaarde (条件) + Gebiedende wijs + Oorzaak/Reden & Gevolg
+    // =====================================================
+    const QUESTIONS = [
+      // --- LEVEL 1: als, indien, tenzij, mits + functies van 'als' ---
+      { id: "vw1", group: "vw1",
+        promptNl: "Indien u geen e-mails meer wilt ontvangen, kunt u zich uitschrijven. Welk woord past ook maar is spreektaal?",
+        promptZh: "“Indien”是书面语的“如果”，哪个词意思相同但更口语化？",
+        choices: [
+          { label: "Als", wrongNl: "", wrongZh: "" },
+          { label: "Tenzij", wrongNl: "'Tenzij' betekent 'behalve als' (niet 'als').", wrongZh: "tenzij 意思是“除非（behalve als）”，与 indien 相反。" },
+          { label: "Mits", wrongNl: "'Mits' is strenger ('alleen als / op voorwaarde dat').", wrongZh: "mits 语气更强，表示“只要/唯独在…条件下”。" },
+          { label: "Zodat", wrongNl: "'Zodat' geeft een doel of gevolg aan, geen voorwaarde.", wrongZh: "zodat 表示目的或结果，不是条件。" }
+        ],
+        answer: "Als",
+        ruleNl: "'Als' (spreektaal) en 'indien' (schrijftaal) zijn allebei signaalwoorden van voorwaarde. Beide maken een bijzin (werkwoorden achteraan).",
+        ruleZh: "als（口语）与 indien（书面语）都表示“如果”，都引导从句（动词放句末）。"
+      },
+      { id: "vw2", group: "vw1",
+        promptNl: "Hij komt morgen naar het feest, tenzij hij moet werken. Wat betekent dit?",
+        promptZh: "“他明天会来派对，tenzij 他必须工作。”这句话是什么意思？",
+        choices: [
+          { label: "Als hij moet werken, komt hij NIET naar het feest.", wrongNl: "", wrongZh: "" },
+          { label: "Hij komt alleen als hij moet werken.", wrongNl: "Dat zou 'mits' zijn, niet 'tenzij'! 'Tenzij' geeft de uitzondering aan.", wrongZh: "那是 mits（只要）的意思；tenzij 表示“除非”，后面接的是例外情况。" },
+          { label: "Hij komt zeker, ook als hij moet werken.", wrongNl: "'Tenzij' betekent juist 'behalve als'.", wrongZh: "tenzij 正好表示“除非……否则来”。" },
+          { label: "Omdat hij moet werken, komt hij naar het feest.", wrongNl: "'Tenzij' is geen oorzaak, maar een voorwaarde-uitzondering.", wrongZh: "tenzij 不是原因，而是条件例外。" }
+        ],
+        answer: "Als hij moet werken, komt hij NIET naar het feest.",
+        ruleNl: "'Tenzij' = behalve als / maar niet als. Na 'tenzij' staat de uitzondering!",
+        ruleZh: "tenzij = behalve als（除非），后面紧跟的是例外情况。"
+      },
+      { id: "vw3", group: "vw1",
+        promptNl: "Zin 1: 'Ik kom naar je feest, mits Mark ook komt.' Mark komt NIET. Kom ik dan?",
+        promptZh: "例句1：“只要 Mark 也来，我就去你的派对。”如果 Mark 不来，我去吗？",
+        choices: [
+          { label: "Nee, ik kom niet ('mits' = alleen als Mark komt).", wrongNl: "", wrongZh: "" },
+          { label: "Ja, ik kom wel.", wrongNl: "Bij 'mits' is het een strenge voorwaarde: geen Mark = geen feest voor mij!", wrongZh: "mits 表示严格条件“只要/唯独在…时”：Mark 不来，我也不去。" },
+          { label: "Alleen als het regent.", wrongNl: "Het weer staat niet in de zin.", wrongZh: "原句没有提到天气。" }
+        ],
+        answer: "Nee, ik kom niet ('mits' = alleen als Mark komt).",
+        ruleNl: "Oefening 1: 'Mits' betekent 'alleen als / op voorwaarde dat'. Als Mark niet komt, kom ik ook niet.",
+        ruleZh: "课后练习 1：mits = 只要/唯独当。Mark 不来，条件不满足，所以我也不去。"
+      },
+      { id: "vw4", group: "vw1",
+        promptNl: "Zin 2: 'Ik kom naar je feest, tenzij Mark ook komt.' Mark komt WEL. Kom ik dan?",
+        promptZh: "例句2：“我会去你的派对，除非 Mark 也来。”如果 Mark 来了，我去吗？",
+        choices: [
+          { label: "Nee, ik kom niet ('tenzij' = behalve als Mark komt).", wrongNl: "", wrongZh: "" },
+          { label: "Ja, ik kom juist omdat Mark er is.", wrongNl: "Pas op! 'Tenzij' is geen 'mits'. Als Mark komt, kom ik NIET.", wrongZh: "注意！tenzij 不是 mits，它表示“除非 Mark 来（如果他来我就不去）”。" },
+          { label: "Ik ga alleen als Mark ook gaat.", wrongNl: "Dat is de betekenis van 'mits', niet 'tenzij'.", wrongZh: "那是 mits 的意思，不是 tenzij。" }
+        ],
+        answer: "Nee, ik kom niet ('tenzij' = behalve als Mark komt).",
+        ruleNl: "Pas op het verschil: 'mits Mark komt' = alleen als hij komt; 'tenzij Mark komt' = behalve als hij komt!",
+        ruleZh: "极易混淆点：mits = 只要他来我就去；tenzij = 除非他来（他来我就不去）！"
+      },
+      { id: "vw5", group: "vw1",
+        promptNl: "Wij gaan vandaag barbecueën, ______ het mooi weer blijft.",
+        promptZh: "只要天气一直好，我们今天就去烧烤。选哪个条件信号词？",
+        choices: [
+          { label: "mits / als", wrongNl: "", wrongZh: "" },
+          { label: "tenzij", wrongNl: "'Tenzij' betekent 'behalve als': dan zou je NIET barbecueën bij mooi weer!", wrongZh: "tenzij 是“除非”：用在这里会变成“除非天气好（否则不烤）”——逻辑反了！" },
+          { label: "doordat", wrongNl: "'Doordat' geeft een oorzaak aan, geen voorwaarde.", wrongZh: "doordat 表示原因，不是条件。" },
+          { label: "omdat", wrongNl: "'Omdat' geeft een reden/oorzaak aan, geen voorwaarde.", wrongZh: "omdat 表示原因，不是条件。" }
+        ],
+        answer: "mits / als",
+        ruleNl: "Oefening 3: Mooi weer is de voorwaarde om te barbecueën -> 'mits' (streng: alleen als) of 'als' past hier.",
+        ruleZh: "课后练习 3：好天气是烧烤的条件，所以用 mits（只要）或 als（如果）。"
+      },
+      { id: "vw6", group: "vw1",
+        promptNl: "______ jij de aardappelen schilt, dan kook ik de eieren.",
+        promptZh: "如果你削土豆皮，我就煮鸡蛋。横线处填什么？",
+        choices: [
+          { label: "Als / Indien", wrongNl: "", wrongZh: "" },
+          { label: "Tenzij", wrongNl: "Na 'tenzij' gebruik je in de hoofdzin geen 'dan' op deze manier, en de betekenis klopt niet.", wrongZh: "tenzij（除非）会导致逻辑反了，而且通常不与 dan 这样搭配。" },
+          { label: "Want", wrongNl: "'Want' mag nooit aan het begin van de zin staan!", wrongZh: "want 绝对不能放在句首！" },
+          { label: "Zodat", wrongNl: "'Zodat' mag nooit aan het begin van de zin staan!", wrongZh: "zodat 不能放在句首！" }
+        ],
+        answer: "Als / Indien",
+        ruleNl: "Oefening 4: Het woordje 'dan' in de hoofdzin is een duidelijke hint voor 'Als' (of formeel 'Indien').",
+        ruleZh: "课后练习 4：主句里的 dan 是明显的提示，句首用 Als（口语）或 Indien（书面）。"
+      },
+      { id: "vw7", group: "vw1",
+        promptNl: "U kunt artikelen niet retourneren, ______ u de kassabon laat zien.",
+        promptZh: "您不能退货，除非您出示小票。横线处填什么？",
+        choices: [
+          { label: "tenzij", wrongNl: "", wrongZh: "" },
+          { label: "mits", wrongNl: "Met 'niet retourneren, mits u de bon laat zien' zou je juist NIET mogen retourneren als je de bon hebt! (Veel Nederlanders maken deze fout!)", wrongZh: "经典陷阱！如果用 mits，意思就变成“只要出示小票就不能退”了！荷兰人自己也常弄混。" },
+          { label: "indien", wrongNl: "'Niet retourneren indien u de bon laat zien' betekent precies het omgekeerde.", wrongZh: "用 indien 会变成“如果出示小票就不能退”，意思反了。" },
+          { label: "omdat", wrongNl: "De kassabon laten zien is een uitzondering, geen oorzaak van niet-retourneren.", wrongZh: "出示小票是退货的例外条件，不是不能退的原因。" }
+        ],
+        answer: "tenzij",
+        ruleNl: "Oefening 5: 'Niet ... tenzij ...' = Niet retourneren, BEHALVE ALS u de kassabon laat zien.",
+        ruleZh: "课后练习 5：前面有 niet（不能），后面接例外“除非出示小票”，必须用 tenzij！"
+      },
+      { id: "vw8", group: "vw1",
+        promptNl: "'In de 17e eeuw leefden beroemde schilders als Rembrandt en Frans Hals.' Wat is 'als' hier?",
+        promptZh: "“17世纪生活着像 Rembrandt 和 Frans Hals 这样的著名画家。”这里的 als 是什么信号词？",
+        choices: [
+          { label: "Signaalwoord van voorbeeld (= zoals)", wrongNl: "", wrongZh: "" },
+          { label: "Signaalwoord van voorwaarde (= indien)", wrongNl: "Hier is geen voorwaarde: je kunt 'als' vervangen door 'zoals'.", wrongZh: "这里没有条件关系，als 可以替换成 zoals（例如/像）。" },
+          { label: "Signaalwoord van tijd (= wanneer)", wrongNl: "Rembrandt is geen tijdstip, maar een voorbeeld van een schilder.", wrongZh: "这里不是时间，而是举例子。" },
+          { label: "Signaalwoord van gevolg (= daarom)", wrongNl: "'Als' is nooit een signaalwoord van gevolg.", wrongZh: "als 从来不是结果信号词。" }
+        ],
+        answer: "Signaalwoord van voorbeeld (= zoals)",
+        ruleNl: "Let op! 'Als' heeft 4 functies: voorwaarde (indien), tijd (wanneer), vergelijking (hetzelfde als) en voorbeeld (zoals).",
+        ruleZh: "注意！als 有 4 种功能：条件（如果）、时间（当……时）、比较（和……一样）、举例（例如/像）。"
+      },
+
+      // --- LEVEL 2: aangenomen dat, gesteld dat, niet-puzzel, vraagzin-voorwaarde ---
+      { id: "vw9", group: "vw2",
+        promptNl: "______ dat Anne geen vreemde bijwerkingen krijgt, zal ze volledig herstellen. (Je denkt dat het zo is, maar weet het niet zeker)",
+        promptZh: "“在假设 Anne 不会出现奇怪副作用的情况下，她会完全康复。”（你认为会这样，但不确定）",
+        choices: [
+          { label: "Aangenomen", wrongNl: "", wrongZh: "" },
+          { label: "Tenzij", wrongNl: "Met 'tenzij' zou ze alleen herstellen als ze WEL bijwerkingen krijgt.", wrongZh: "用 tenzij 意思就反了。" },
+          { label: "Doordat", wrongNl: "'Doordat' geeft een echte oorzaak aan, geen aanname.", wrongZh: "doordat 表示已发生的客观原因，不是假设。" },
+          { label: "Daarom", wrongNl: "'Daarom' geeft een gevolg aan en past niet voor 'dat'.", wrongZh: "daarom 表示结果，不能接 dat。" }
+        ],
+        answer: "Aangenomen",
+        ruleNl: "'Aangenomen dat' (schrijftaal) komt van 'ik neem aan dat...' — je denkt dat het zo is, maar je weet het niet zeker.",
+        ruleZh: "aangenomen dat（书面语）来自 ik neem aan dat...（我假定/认为会如此，但不确定）。"
+      },
+      { id: "vw10", group: "vw2",
+        promptNl: "______ dat wat deze wetenschapper zegt waar is, dan moeten we nu snel maatregelen nemen. (Nog niet bewezen!)",
+        promptZh: "“假定这位科学家说的是真的，那我们现在必须迅速采取措施。”（尚未被证实！）",
+        choices: [
+          { label: "Gesteld", wrongNl: "", wrongZh: "" },
+          { label: "Tenzij", wrongNl: "'Tenzij dat' bestaat niet als signaalwoord en betekent 'behalve als'.", wrongZh: "没有 tenzij dat 这种用法，且意思不对。" },
+          { label: "Doordat", wrongNl: "'Doordat' is voor een echte oorzaak, niet voor een onbewezen hypothese.", wrongZh: "doordat 用于真实原因，不用于未经证实的假定。" },
+          { label: "Door", wrongNl: "Na 'door' komt een zelfstandig naamwoord, geen bijzin met 'dat'.", wrongZh: "door 后面只能跟名词，不能接 dat 从句。" }
+        ],
+        answer: "Gesteld",
+        ruleNl: "'Gesteld dat' (schrijftaal; spreektaal: 'Stel dat...') gebruik je bij een situatie die nog niet bewezen of gebeurd is.",
+        ruleZh: "gesteld dat（书面语；口语用 stel dat...）用于尚未发生或尚未被证实的假定情况。"
+      },
+      { id: "vw11", group: "vw2",
+        promptNl: "'Word je ontdekt, dan kun je naar een voetbalschool gaan.' Wat voor constructie is dit?",
+        promptZh: "“Word je ontdekt, dan kun je naar een voetbalschool gaan.”这是哪种条件句结构？",
+        choices: [
+          { label: "Vraagzin + hoofdzin met 'dan' (= Als je ontdekt wordt, ...)", wrongNl: "", wrongZh: "" },
+          { label: "Gebiedende wijs (= instructie)", wrongNl: "In een gebiedende wijs staat geen onderwerp ('je')!", wrongZh: "祈使句里没有主语 je！这里有主语 je，是疑问句倒装表条件。" },
+          { label: "Bijzin met 'omdat' + hoofdzin", wrongNl: "Er staat geen 'omdat' en de PV ('word') staat vooraan.", wrongZh: "没有 omdat，且动词 word 在句首。" },
+          { label: "Signaalwoord van gevolg", wrongNl: "Het eerste deel is de voorwaarde, geen gevolg.", wrongZh: "前半句是条件，不是结果。" }
+        ],
+        answer: "Vraagzin + hoofdzin met 'dan' (= Als je ontdekt wordt, ...)",
+        ruleNl: "Zonder 'als' kun je een voorwaarde ook uitdrukken met: vraagzin (PV + onderwerp) + , + dan + hoofdzin!",
+        ruleZh: "不用 als 也能表达条件：疑问句语序（动词+主语）+ , + dan + 主句！"
+      },
+      { id: "vw12", group: "vw2",
+        promptNl: "Oefening 2: Voorwaarde: het regent (niet). Gevolg: ik ga (niet) met de fiets. Welke zin met TENZIJ klopt?",
+        promptZh: "练习2：条件是“下/不下雨”，结果是“骑/不骑车去学校”。哪句用 tenzij 的句子逻辑正确？",
+        choices: [
+          { label: "Ik ga met de fiets naar school, tenzij het regent.", wrongNl: "", wrongZh: "" },
+          { label: "Ik ga niet met de fiets naar school, tenzij het regent.", wrongNl: "Dan zou je juist gaan fietsen als het regent! Onlogisch!", wrongZh: "这句变成“我不骑车，除非下雨（下雨才骑）”——逻辑反啦！" },
+          { label: "Ik ga met de fiets naar school, tenzij het niet regent.", wrongNl: "Dan fiets je alleen als het regent!", wrongZh: "这句变成“只有不下雨的时候我才不骑”——逻辑反啦！" }
+        ],
+        answer: "Ik ga met de fiets naar school, tenzij het regent.",
+        ruleNl: "Met 'als': Als het regent, ga ik NIET met de fiets. Met 'tenzij': Ik ga met de fiets, tenzij het regent. Met 'mits': Ik ga met de fiets, mits het NIET regent.",
+        ruleZh: "逻辑对照：als 下雨就不骑；tenzij 我骑车，除非下雨；mits 只要不下雨我就骑！"
+      },
+      { id: "vw13", group: "vw2",
+        promptNl: "Oefening 2: Kies de juiste zin met MITS (het regent / fietsen):",
+        promptZh: "练习2：用 mits 连接，哪一句逻辑正确？",
+        choices: [
+          { label: "Ik ga met de fiets naar school, mits het niet regent.", wrongNl: "", wrongZh: "" },
+          { label: "Ik ga met de fiets naar school, mits het regent.", wrongNl: "Dan zou je alleen fietsen als het regent!", wrongZh: "变成“只要下雨我就骑车”了！" },
+          { label: "Ik ga niet met de fiets naar school, mits het niet regent.", wrongNl: "Dan zou je bij droog weer NIET fietsen!", wrongZh: "变成“只要不下雨我就不骑车”了！" }
+        ],
+        answer: "Ik ga met de fiets naar school, mits het niet regent.",
+        ruleNl: "'Mits het niet regent' = alleen als het niet regent!",
+        ruleZh: "mits het niet regent = 只要不下雨（我就骑车去学校）。"
+      },
+      { id: "vw14", group: "vw2",
+        promptNl: "Oefening 6: Herschrijf 'U kunt artikelen niet retourneren, tenzij u de kassabon laat zien' met ALS:",
+        promptZh: "练习6：把“不能退货，tenzij 出示小票”改写成用 als 的句子，哪句正确？",
+        choices: [
+          { label: "Als u de kassabon niet laat zien, kunt u artikelen niet retourneren.", wrongNl: "", wrongZh: "" },
+          { label: "Als u de kassabon laat zien, kunt u artikelen niet retourneren.", wrongNl: "Verkeerd om! Als je de bon WEL laat zien, mag het wel.", wrongZh: "逻辑反了！出示小票是可以退货的。" },
+          { label: "U kunt artikelen niet retourneren, als u de kassabon laat zien.", wrongNl: "Dat is hetzelfde als de foute zin erboven.", wrongZh: "这句意思同样反了。" }
+        ],
+        answer: "Als u de kassabon niet laat zien, kunt u artikelen niet retourneren.",
+        ruleNl: "'Tenzij' = 'als ... niet'. Je kunt ook zeggen: 'U kunt artikelen alleen retourneren, mits u de kassabon laat zien.'",
+        ruleZh: "tenzij = als ... niet（如果不……）。也可以改写成 alleen ..., mits ...（只有……只要……）。"
+      },
+
+      // --- LEVEL 3: Gebiedende wijs & Instructieteksten ---
+      { id: "gw1", group: "gw",
+        promptNl: "Welke zin staat in de GEBIEDENDE WIJS (祈使句)?",
+        promptZh: "下面哪一句话是祈使句（gebiedende wijs）？",
+        choices: [
+          { label: "Word lid van een voetbalclub als je jong bent.", wrongNl: "", wrongZh: "" },
+          { label: "Als je jong bent, word je lid van een voetbalclub.", wrongNl: "Hier staat het onderwerp 'je' erbij. In de gebiedende wijs staat GEEN onderwerp!", wrongZh: "这句有主语 je，不是祈使句！祈使句不能有主语。" },
+          { label: "Word je lid van een voetbalclub?", wrongNl: "Dit is een vraagzin met het onderwerp 'je'.", wrongZh: "这是带主语 je 的一般疑问句。" },
+          { label: "Hij wordt lid van een voetbalclub.", wrongNl: "Dit is een gewone mededelende zin met onderwerp 'Hij'.", wrongZh: "这是普通陈述句，有主语 Hij。" }
+        ],
+        answer: "Word lid van een voetbalclub als je jong bent.",
+        ruleNl: "De gebiedende wijs heeft 2 kenmerken: (1) begint met de stam van het werkwoord ('Word'), (2) er is GEEN onderwerp!",
+        ruleZh: "祈使句（gebiedende wijs）的两个特点：(1) 以动词词干开头（如 Word）；(2) 句中没有主语！"
+      },
+      { id: "gw2", group: "gw",
+        promptNl: "Hoe herken je een INSTRUCTIETEKST (zoals 'Hoe word je een topvoetballer?')?",
+        promptZh: "如何一眼认出一篇文章是不是“说明/指导类文章（instructietekst）”？",
+        choices: [
+          { label: "Aan het gebruik van de gebiedende wijs (tips/opdrachten zonder onderwerp).", wrongNl: "", wrongZh: "" },
+          { label: "Aan het gebruik van jaartallen uit de middeleeuwen.", wrongNl: "Jaartallen passen bij een historische of informatieve tekst, niet per se instructietekst.", wrongZh: "年份通常属于历史或信息类文章，不是指导文的特征。" },
+          { label: "Aan het woord 'er was eens...'", wrongNl: "'Er was eens' hoort bij een sprookje (fictief verhaal).", wrongZh: "“很久很久以前”属于虚构故事/童话。" },
+          { label: "Aan heel veel dialogen tussen dieren.", wrongNl: "Dat hoort bij een fictief verhaal / fabel.", wrongZh: "动物对话属于寓言/虚构故事。" }
+        ],
+        answer: "Aan het gebruik van de gebiedende wijs (tips/opdrachten zonder onderwerp).",
+        ruleNl: "Een instructietekst geeft tips of opdrachten (bijv. 'Ga naar de talentendagen', 'Train drie keer per week').",
+        ruleZh: "指导类文章（instructietekst）会大量使用祈使句给出建议或步骤。"
+      },
+      { id: "gw3", group: "gw",
+        promptNl: "Kies de juiste vorm van de gebiedende wijs: '______ naar de talentendagen bij jou in de buurt!'",
+        promptZh: "选择正确的祈使句动词形式：“去你附近的选拔日吧！”",
+        choices: [
+          { label: "Ga", wrongNl: "", wrongZh: "" },
+          { label: "Gaan", wrongNl: "'Gaan' is het hele werkwoord. Gebiedende wijs gebruikt de stam ('ga').", wrongZh: "gaan 是动词原形，祈使句要用词干 ga。" },
+          { label: "Gaat", wrongNl: "Tegenwoordige tijd bij 'jij' zonder onderwerp krijgt GEEN -t in de gebiedende wijs!", wrongZh: "现代荷兰语祈使句用词干 ga，不加 -t！" },
+          { label: "Ging", wrongNl: "'Ging' is verleden tijd; een bevel/tip geef je in de tegenwoordige tijd (stam).", wrongZh: "ging 是过去式，祈使句用现在时词干。" }
+        ],
+        answer: "Ga",
+        ruleNl: "De gebiedende wijs begint altijd met de stam van het werkwoord: ga, doe, maak, word, train, zorg!",
+        ruleZh: "祈使句永远以动词词干开头：ga, doe, maak, word, train, zorg！"
+      },
+      { id: "gw4", group: "gw",
+        promptNl: "Waarom staat er geen onderwerp in 'Zorg ervoor dat je haar altijd goed zit'?",
+        promptZh: "为什么“Zorg ervoor dat je haar altijd goed zit”这句话里没有主语？",
+        choices: [
+          { label: "Omdat het gebiedende wijs is: het onderwerp is altijd 'jij' (maar dat zeg je niet).", wrongNl: "", wrongZh: "" },
+          { label: "Omdat het een taalfout is.", wrongNl: "Nee, het is heel goed Nederlands: het is de gebiedende wijs!", wrongZh: "不是语法错误，这是完全正确的祈使句！" },
+          { label: "Omdat het een bijzin is.", wrongNl: "'Zorg ervoor' is de hoofdzin, en het werkwoord staat vooraan, niet achteraan.", wrongZh: "Zorg ervoor 是主句，动词在最前面，不是从句。" }
+        ],
+        answer: "Omdat het gebiedende wijs is: het onderwerp is altijd 'jij' (maar dat zeg je niet).",
+        ruleNl: "In de gebiedende wijs denk je 'jij' erbij, maar je schrijft het niet op!",
+        ruleZh: "祈使句的隐含主语永远是 jij（你），但不用写出来！"
+      },
+      { id: "gw5", group: "gw",
+        promptNl: "Kies de juiste spelling voor de gebiedende wijs: '______ lid van een club!' (werkwoord: worden)",
+        promptZh: "选择正确的祈使句拼写：“加入一个俱乐部吧！”（动词 worden）",
+        choices: [
+          { label: "Word", wrongNl: "", wrongZh: "" },
+          { label: "Wordt", wrongNl: "De stam van 'worden' is 'word' (ik word). De gebiedende wijs is dus 'Word', zonder -t!", wrongZh: "worden 的词干是 word（对应 ik word），祈使句不加 -t！" },
+          { label: "Worden", wrongNl: "'Worden' is het hele werkwoord, niet de stam.", wrongZh: "worden 是动词原形，不是词干。" }
+        ],
+        answer: "Word",
+        ruleNl: "Stam van 'worden' = ik-vorm = 'word' (met alleen een d!).",
+        ruleZh: "worden 的词干等于 ik 的形式：word（不要多加 t）！"
+      },
+
+      // --- LEVEL 4: Oorzaak vs Reden ---
+      { id: "or1", group: "or",
+        promptNl: "Wat is het verschil tussen een OORZAAK en een REDEN?",
+        promptZh: "在荷兰语里，oorzaak（客观原因）和 reden（主观理由）有什么区别？",
+        choices: [
+          { label: "Bij een reden is er menselijke wil/invloed; bij een oorzaak NIET (natuurlijk proces/ongeluk).", wrongNl: "", wrongZh: "" },
+          { label: "Een oorzaak is altijd bij mensen, een reden alleen bij dieren.", wrongNl: "Precies andersom! Menselijke wil = reden.", wrongZh: "正好反了！有人的主观意愿参与的叫 reden。" },
+          { label: "Er is helemaal geen verschil tussen oorzaak en reden.", wrongNl: "Wel verschil! 'Doordat' en 'daardoor' mogen ALLEEN bij een oorzaak, niet bij een reden.", wrongZh: "有重要区别！doordat 和 daardoor 只能用于 oorzaak（无人的主观意愿）。" }
+        ],
+        answer: "Bij een reden is er menselijke wil/invloed; bij een oorzaak NIET (natuurlijk proces/ongeluk).",
+        ruleNl: "Kernregel: Menselijke wil/besluit = REDEN ('omdat'/'daarom'). Geen menselijke invloed = OORZAAK ('doordat'/'daardoor' én 'omdat'/'daarom').",
+        ruleZh: "核心规律：有人类意愿/决定 = reden（用 omdat / daarom）；无人类意愿（自然过程/意外）= oorzaak（可用 doordat / daardoor，也可用 omdat / daarom）。"
+      },
+      { id: "or2", group: "or",
+        promptNl: "Oefening 7: Sem gaat niet mee naar het strand, ______ hij niet van zwemmen houdt.",
+        promptZh: "练习7：Sem 不去海滩，因为他不喜欢游泳。（有主观意愿）",
+        choices: [
+          { label: "omdat", wrongNl: "", wrongZh: "" },
+          { label: "doordat", wrongNl: "Sem kiest er zelf voor (menselijke wil = reden). Dan mag 'doordat' NIET!", wrongZh: "这是 Sem 自己的选择/喜好（reden，有主观意愿），不能用 doordat！" },
+          { label: "daardoor", wrongNl: "'Daardoor' geeft een gevolg aan én mag niet bij menselijke wil.", wrongZh: "daardoor 表示结果，且不能用于人的主观意愿。" }
+        ],
+        answer: "omdat",
+        ruleNl: "Niet van zwemmen houden en niet meegaan = menselijke wil (reden) -> 'omdat'.",
+        ruleZh: "不喜欢游泳所以不去 = 人的主观意愿（reden），用 omdat。"
+      },
+      { id: "or3", group: "or",
+        promptNl: "Oefening 9: Veel huizen in Taiwan zijn verwoest, ______ er een aardbeving was.",
+        promptZh: "练习9：台湾很多房屋被毁，因为发生了地震。（自然灾害，无人的主观意愿）",
+        choices: [
+          { label: "doordat", wrongNl: "", wrongZh: "" },
+          { label: "daardoor", wrongNl: "Na 'daardoor' komt het gevolg (inversie), niet de oorzaak ('er een aardbeving was' is een bijzin met PV achteraan!).", wrongZh: "daardoor 后面接结果且主句倒装，而这里是原因从句（动词 was 在句末），要用 doordat。" },
+          { label: "want", wrongNl: "Kijk naar de woordvolgorde: 'was' staat achteraan -> het is een bijzin, dus geen 'want'.", wrongZh: "看语序：动词 was 在句末是从句，want 后面必须接主句！" }
+        ],
+        answer: "doordat",
+        ruleNl: "Een aardbeving is een natuurlijk proces (geen menselijke invloed = oorzaak) -> 'doordat' past het best (omdat kan ook).",
+        ruleZh: "地震是自然过程，无人的主观意愿（oorzaak），用 doordat 最准确（omdat 也可）。"
+      },
+      { id: "or4", group: "or",
+        promptNl: "Oefening 10: Er was een ongeluk gebeurd op de snelweg, ______ was er een hele lange file ontstaan.",
+        promptZh: "练习10：高速公路上发生了事故，因此形成了很长的堵车。（客观因果，无主观意愿）",
+        choices: [
+          { label: "daardoor", wrongNl: "", wrongZh: "" },
+          { label: "daarom", wrongNl: "Een ongeluk en een file zijn geen menselijke wil/besluit. Daarom is 'daardoor' hier beter dan 'daarom'.", wrongZh: "事故和堵车不是人的主观决定（无 menselijke wil），所以用 daardoor 比 daarom 更准确。" },
+          { label: "doordat", wrongNl: "Kijk goed: 'was er een file ontstaan' is het GEVOLG (met inversie!), niet de oorzaak.", wrongZh: "看清楚：后面“形成堵车”是结果（且有倒装 was er），不是原因，不能用 doordat。" }
+        ],
+        answer: "daardoor",
+        ruleNl: "Oorzaak zonder menselijke wil + gevolg -> 'daardoor' (en 'was er' is inversie!).",
+        ruleZh: "无人类意愿的原因 + 结果 -> 用 daardoor（后面 was er 是倒装）。"
+      },
+      { id: "or5", group: "or",
+        promptNl: "Oefening 11: Hij was jarig en ______ nodigde hij al zijn vrienden uit om bij hem thuis te komen.",
+        promptZh: "练习11：他过生日，因此他邀请了所有朋友来家里。（人做出的决定）",
+        choices: [
+          { label: "daarom", wrongNl: "", wrongZh: "" },
+          { label: "daardoor", wrongNl: "Vrienden uitnodigen is een bewuste keuze (menselijke wil = reden). Dan mag 'daardoor' NIET!", wrongZh: "邀请朋友是人的主动决定（reden，有主观意愿），不能用 daardoor！" },
+          { label: "doordat", wrongNl: "'Doordat' hoort bij een oorzaak-bijzin, niet bij een gevolg.", wrongZh: "doordat 引导原因从句，不能放这里表示结果。" }
+        ],
+        answer: "daarom",
+        ruleNl: "Menselijke wil/beslissing (vrienden uitnodigen) = reden -> 'daarom'!",
+        ruleZh: "人的主动决定（邀请朋友）= reden，必须用 daarom！"
+      },
+      { id: "or6", group: "or",
+        promptNl: "In welke zin is er sprake van een OORZAAK (geen menselijke wil)?",
+        promptZh: "下面哪句话描述的是 oorzaak（无人的主观意愿）？",
+        choices: [
+          { label: "Anna is op haar arm gevallen doordat ze op de tafel danste.", wrongNl: "", wrongZh: "" },
+          { label: "Hij bleef thuis omdat hij ziek was.", wrongNl: "Thuisblijven is een beslissing van een mens = reden.", wrongZh: "待在家里是人做出的决定 = reden。" },
+          { label: "We gaan naar de dokter omdat we koorts hebben.", wrongNl: "Naar de dokter gaan is een menselijke keuze = reden.", wrongZh: "去看医生是人的选择 = reden。" }
+        ],
+        answer: "Anna is op haar arm gevallen doordat ze op de tafel danste.",
+        ruleNl: "Anna was niet van plan om te vallen (geen menselijke wil om te vallen!) -> dat is een oorzaak ('doordat').",
+        ruleZh: "Anna 并不是故意摔倒的（没有摔倒的主观意愿），所以是 oorzaak，可用 doordat！"
+      },
+
+      // --- LEVEL 5: want vs omdat vs doordat (+ waardoor?) ---
+      { id: "wo1", group: "wo",
+        promptNl: "Welke zin is grammaticaal JUIST?",
+        promptZh: "下面哪句话的语序和信号词完全正确？",
+        choices: [
+          { label: "Omdat hij ziek is, gaat Sven niet mee naar het restaurant.", wrongNl: "", wrongZh: "" },
+          { label: "Want hij is ziek, gaat Sven niet mee naar het restaurant.", wrongNl: "FOUT! Het woord 'want' mag NOOIT aan het begin van de zin staan.", wrongZh: "错！want 绝对不能放在句首！" },
+          { label: "Omdat hij is ziek, gaat Sven niet mee naar het restaurant.", wrongNl: "Na 'omdat' komt een bijzin: de persoonsvorm ('is') moet achteraan ('...ziek is').", wrongZh: "omdat 引导从句，变位动词 is 必须放从句末尾（ziek is）！" }
+        ],
+        answer: "Omdat hij ziek is, gaat Sven niet mee naar het restaurant.",
+        ruleNl: "Gouden regel: (1) 'want' staat NOOIT vooraan; (2) na 'omdat' gaat de PV naar het einde van de bijzin; (3) daarna inversie in de hoofdzin ('gaat Sven').",
+        ruleZh: "黄金法则：(1) want 永不放句首；(2) omdat 后是从句，动词放从句末；(3) 主句放后面时要倒装（gaat Sven）。"
+      },
+      { id: "wo2", group: "wo",
+        promptNl: "Oefening 14: Ik vind het vervelend dat het schoolreisje niet doorgaat, ______ ik had er echt zin in.",
+        promptZh: "练习14：学校春游取消让我很郁闷，因为我本来真的很期待。注意后面的语序！",
+        choices: [
+          { label: "want", wrongNl: "", wrongZh: "" },
+          { label: "omdat", wrongNl: "Kijk naar 'ik had er echt zin in': 'had' staat op plek 2 (hoofdzin). Met 'omdat' zou het moeten zijn: '...omdat ik er echt zin in had.'", wrongZh: "看语序：had 在主语后面（主句语序）。如果用 omdat，动词 had 必须放句末！" },
+          { label: "doordat", wrongNl: "Ook na 'doordat' moet 'had' aan het einde staan (en dit is een reden).", wrongZh: "doordat 后也要把动词放句末，而且这里是主观原因。" }
+        ],
+        answer: "want",
+        ruleNl: "Hoofdzin + , + want + hoofdzin (onderwerp + PV). Zie je 'ik had...'? Kies 'want'!",
+        ruleZh: "主句 + , + want + 主句（主语+动词）。看到 ik had 这种正常主句语序，就选 want！"
+      },
+      { id: "wo3", group: "wo",
+        promptNl: "Oefening 17: Sem en Eva zijn uit elkaar, ______ ze hadden ruzie over geld.",
+        promptZh: "练习17：Sem 和 Eva 分手了，______ 他们为钱吵架了。（注意 hadden 的位置！）",
+        choices: [
+          { label: "want", wrongNl: "", wrongZh: "" },
+          { label: "omdat", wrongNl: "'ze hadden ruzie' is een hoofdzin! Met 'omdat' zou het 'omdat ze ruzie hadden' zijn.", wrongZh: "ze hadden ruzie 是主句语序！若用 omdat 必须变成 omdat ze ruzie over geld hadden。" },
+          { label: "namelijk", wrongNl: "'Namelijk' is een bijwoord en staat na de PV ('ze hadden namelijk ruzie'), niet vóór 'ze'.", wrongZh: "namelijk 是副词，要放在动词 hadden 后面，不能放在逗号后、ze 前面。" },
+          { label: "vanwege", wrongNl: "Na 'vanwege' komt alleen een zelfstandig naamwoord, geen zin met 'hadden'.", wrongZh: "vanwege 后面只能接名词，不能接带动词 hadden 的句子。" }
+        ],
+        answer: "want",
+        ruleNl: "Oefening 17: Omdat 'hadden' direct na 'ze' staat (hoofdzin), kan hier ALLEEN 'want'!",
+        ruleZh: "练习17：hadden 紧跟在主语 ze 后面（主句语序），所以这里只能用 want！"
+      },
+      { id: "wo4", group: "wo",
+        promptNl: "Oefening 1 & 3: Daan was vanochtend te laat op school, ______ hij zich had verslapen.",
+        promptZh: "练习1 & 3：Daan 今早迟到了，______ 他睡过头了。（注意 had verslapen 在句末！）",
+        choices: [
+          { label: "doordat", wrongNl: "", wrongZh: "" },
+          { label: "daardoor", wrongNl: "Na 'daardoor' komt een gevolg, niet de oorzaak. En 'hij zich had verslapen' is een bijzin!", wrongZh: "daardoor 后接结果，而且这里动词在句末（从句语序），要用 doordat。" },
+          { label: "want", wrongNl: "Bij 'want' staat de PV op plek 2 ('want hij had zich verslapen'), niet achteraan.", wrongZh: "用 want 的话动词 had 要在第二位，不能放句末。" }
+        ],
+        answer: "doordat",
+        ruleNl: "Verslapen is geen plan/wil (oorzaak) en de werkwoorden staan achteraan -> 'doordat'.",
+        ruleZh: "睡过头不是主观计划（oorzaak），且动词在句末 -> 用 doordat。"
+      },
+      { id: "wo5", group: "wo",
+        promptNl: "______ heeft de trein vertraging? Doordat er een stroomstoring is.",
+        promptZh: "针对“无人类主观意愿的原因（doordat）”提问，应该用哪个疑问词？",
+        choices: [
+          { label: "Waardoor", wrongNl: "", wrongZh: "" },
+          { label: "Waarom", wrongNl: "'Waardoor?' hoort speciaal bij 'doordat' (oorzaak zonder menselijke invloed). 'Waarom?' past bij 'omdat' (reden).", wrongZh: "waarom 对应 omdat（问理由）；针对 doordat（客观原因）提问要用 Waardoor。" },
+          { label: "Waarmee", wrongNl: "'Waarmee?' vraagt naar een middel/gereedschap ('met wat?'), niet naar een oorzaak.", wrongZh: "waarom 问原因，waarmee 问工具/方式（用什么）。" }
+        ],
+        answer: "Waardoor",
+        ruleNl: "Het vraagwoord dat bij 'doordat' hoort is 'Waardoor?'.",
+        ruleZh: "与 doordat 配对的疑问词是 Waardoor?（什么导致……？）"
+      },
+      { id: "wo6", group: "wo",
+        promptNl: "In Nederland komen soms aardbevingen voor. ______ mensen aardgas uit de ondergrond halen.",
+        promptZh: "荷兰有时会发生地震。那是因为人们从地下开采天然气。选固定搭配：",
+        choices: [
+          { label: "Dat komt doordat", wrongNl: "", wrongZh: "" },
+          { label: "Dat komt daardoor", wrongNl: "Na 'Dat komt...' gebruik je altijd een bijzin met 'doordat' (of 'omdat'), nooit 'daardoor'!", wrongZh: "“Dat komt ...”后面必须接 doordat 从句，不能用 daardoor！" },
+          { label: "Dat komt want", wrongNl: "'Want' past niet na 'Dat komt'; je zegt 'Dat komt doordat...'", wrongZh: "Dat komt 后面不接 want，固定搭配是 Dat komt doordat..." }
+        ],
+        answer: "Dat komt doordat",
+        ruleNl: "'Dat komt doordat...' is een heel handige vaste uitdrukking om een oorzaak uit te leggen!",
+        ruleZh: "Dat komt doordat...（这是因为……）是解释原因的超级常用固定句型！"
+      },
+
+      // --- LEVEL 6: door, vanwege, wegens & namelijk ---
+      { id: "dn1", group: "dn",
+        promptNl: "Oefening 13: De besmettingen zijn gedaald ______ de strenge maatregelen.",
+        promptZh: "练习13：由于严格的措施，感染人数下降了。（注意后面是名词短语！）",
+        choices: [
+          { label: "door", wrongNl: "", wrongZh: "" },
+          { label: "doordat", wrongNl: "Na 'doordat' MOET een bijzin met een werkwoord komen. 'De strenge maatregelen' heeft geen werkwoord!", wrongZh: "doordat 后面必须接带动词的从句！“de strenge maatregelen”只是名词短语，没有动词。" },
+          { label: "omdat", wrongNl: "Ook na 'omdat' moet een bijzin met een werkwoord komen.", wrongZh: "omdat 后面也必须接带动词的从句。" },
+          { label: "want", wrongNl: "Na 'want' moet een hoofdzin met een werkwoord komen.", wrongZh: "want 后面必须接带动词的主句。" }
+        ],
+        answer: "door",
+        ruleNl: "Na 'door', 'vanwege' en 'wegens' (schrijftaal) komt een ZELFSTANDIG NAAMWOORD, geen zin met werkwoord!",
+        ruleZh: "door、vanwege 和 wegens（书面语）后面接名词/名词短语，不接带动词的句子！"
+      },
+      { id: "dn2", group: "dn",
+        promptNl: "Oefening 15: De gasprijzen zijn sterk gestegen ______ de oorlog tussen Rusland en Oekraïne.",
+        promptZh: "练习15：由于俄乌战争，天然气价格大幅上涨。",
+        choices: [
+          { label: "vanwege", wrongNl: "", wrongZh: "" },
+          { label: "want", wrongNl: "'De oorlog tussen Rusland en Oekraïne' heeft geen werkwoord! Na 'want' moet een hele hoofdzin komen.", wrongZh: "后面没有动词，只是一个名词短语，不能用 want！" },
+          { label: "omdat", wrongNl: "Na 'omdat' moet een bijzin met werkwoord komen.", wrongZh: "omdat 后必须接带动词的从句。" },
+          { label: "daardoor", wrongNl: "'Daardoor' wordt niet gevolgd door een zelfstandig naamwoord.", wrongZh: "daardoor 后面不直接跟名词。" }
+        ],
+        answer: "vanwege",
+        ruleNl: "'Vanwege' (en 'door' / 'wegens') + zelfstandig naamwoord ('de oorlog...').",
+        ruleZh: "vanwege / door / wegens + 名词短语（de oorlog...）。"
+      },
+      { id: "dn3", group: "dn",
+        promptNl: "Oefening 16: Sem en Eva zijn ______ een ruzie over geld uit elkaar. (Welke 3 kunnen?)",
+        promptZh: "练习16：Sem 和 Eva 因为关于钱的争吵分手了。哪三个信号词都能用？",
+        choices: [
+          { label: "vanwege / door / wegens", wrongNl: "", wrongZh: "" },
+          { label: "want / omdat / doordat", wrongNl: "Alle drie moeten gevolgd worden door een zin met werkwoord, maar 'een ruzie over geld' is een zelfstandig naamwoord!", wrongZh: "这三个词后面都需要带动词的句子，而 een ruzie over geld 是名词短语！" },
+          { label: "namelijk / daarom / dus", wrongNl: "Die staan niet voor een zelfstandig naamwoord in het midden op deze manier.", wrongZh: "这些副词/结果词不能这样放在名词短语前面。" }
+        ],
+        answer: "vanwege / door / wegens",
+        ruleNl: "Oefening 16: 'een ruzie over geld' = zelfstandig naamwoord -> 'vanwege', 'door' en 'wegens' passen alle drie!",
+        ruleZh: "练习16：een ruzie over geld 是名词短语，所以 vanwege、door、wegens 都可以！"
+      },
+      { id: "dn4", group: "dn",
+        promptNl: "Oefening 18: Sem en Eva zijn uit elkaar. Ze hadden ______ ruzie over geld.",
+        promptZh: "练习18：Sem 和 Eva 分手了。他们（因为）为钱吵架了。（注意空格在动词 hadden 后面！）",
+        choices: [
+          { label: "namelijk", wrongNl: "", wrongZh: "" },
+          { label: "want", wrongNl: "'Want' staat aan het begin van de tweede hoofdzin, niet ná de persoonsvorm ('hadden').", wrongZh: "want 要放在第二句开头，不能放在动词 hadden 后面。" },
+          { label: "omdat", wrongNl: "'Omdat' begint een bijzin, en staat niet ná 'ze hadden'.", wrongZh: "omdat 引导从句且在句首，不能放在 ze hadden 后面。" },
+          { label: "vanwege", wrongNl: "'Vanwege ruzie over geld' zou zonder werkwoord zijn; hier staat 'Ze hadden...' al.", wrongZh: "这里已经有主语和动词 Ze hadden，不是名词短语结构。" }
+        ],
+        answer: "namelijk",
+        ruleNl: "'Namelijk' is een bijwoord (geen voegwoord!). Het staat meestal ná de persoonsvorm en NOOIT aan het begin van de zin.",
+        ruleZh: "namelijk 是副词（不是连词！），通常放在变位动词（hadden）后面，永不放句首！"
+      },
+      { id: "dn5", group: "dn",
+        promptNl: "'Er zijn in het Nederlands twee letters die nooit aan het eind staan, namelijk de v en de z.' Wat doet 'namelijk' hier?",
+        promptZh: "“荷兰语有两个字母永不出现在词尾，namelijk（即）v 和 z。”这里 namelijk 起什么作用？",
+        choices: [
+          { label: "Signaalwoord van uitleg / voorbeeld (na de komma).", wrongNl: "", wrongZh: "" },
+          { label: "Signaalwoord van voorwaarde.", wrongNl: "Er is geen voorwaarde in deze zin.", wrongZh: "句中没有条件关系。" },
+          { label: "Signaalwoord van gevolg.", wrongNl: "De letters 'v' en 'z' zijn geen gevolg, maar een uitleg/voorbeeld.", wrongZh: "v 和 z 不是结果，而是具体的解释说明。" }
+        ],
+        answer: "Signaalwoord van uitleg / voorbeeld (na de komma).",
+        ruleNl: "Let op! 'Namelijk' kan een reden geven (= want), maar ook een uitleg/voorbeeld geven (na een komma)!",
+        ruleZh: "注意！namelijk 除了表示原因（= want），还可以放在逗号后表示“即/也就是（解释说明）”！"
+      },
+      { id: "dn6", group: "dn",
+        promptNl: "In welke zin is 'door' GEEN signaalwoord van reden/oorzaak?",
+        promptZh: "下面哪句话里的 door **不是**原因信号词？",
+        choices: [
+          { label: "We rijden door de tunnel. / Ik ben door hem geslagen.", wrongNl: "", wrongZh: "" },
+          { label: "Hij was door ziekte afwezig.", wrongNl: "Hier betekent 'door' wel de reden/oorzaak ('vanwege ziekte').", wrongZh: "这里的 door 确实表示原因（由于生病）。" },
+          { label: "De trein heeft vertraging door een stroomstoring.", wrongNl: "Hier geeft 'door' de oorzaak van de vertraging aan.", wrongZh: "这里的 door 确实表示晚点的原因。" }
+        ],
+        answer: "We rijden door de tunnel. / Ik ben door hem geslagen.",
+        ruleNl: "Pas op voor 'door': het kan ook 'ergens doorheen gaan' (door de tunnel) of een passieve zin (door hem geslagen) betekenen!",
+        ruleZh: "小心 door 的多义陷阱：还可以表示“穿过（tunnel）”或被动句的“被（door hem）”！"
+      },
+
+      // --- LEVEL 7: daarom, om die reden, dus ---
+      { id: "gv1", group: "gv1",
+        promptNl: "Oefening 4: Pim heeft geld geleend van Levi, maar hij heeft het nog niet teruggegeven. ______ is Levi boos.",
+        promptZh: "练习4：Pim 借了 Levi 的钱还没还。______ Levi 很生气。（注意 is Levi 倒装！）",
+        choices: [
+          { label: "Daarom", wrongNl: "", wrongZh: "" },
+          { label: "Omdat", wrongNl: "Na 'omdat' komt de oorzaak (en PV achteraan). 'Is Levi boos' is het gevolg met inversie!", wrongZh: "omdat 后面接原因且动词放句末；这里是结果，而且 is Levi 是倒装！" },
+          { label: "Doordat", wrongNl: "'Doordat' is voor een oorzaak-bijzin, niet voor een gevolg-hoofdzin.", wrongZh: "doordat 引导原因从句，不能用于结果主句。" }
+        ],
+        answer: "Daarom",
+        ruleNl: "'Daarom' (en formeel 'Om die reden') geeft een gevolg aan. Als het vooraan staat, volgt INVERSIE (persoonsvorm + onderwerp)!",
+        ruleZh: "daarom（书面语 om die reden）表示结果，放句首时后面要倒装（动词 + 主语：is Levi）！"
+      },
+      { id: "gv2", group: "gv1",
+        promptNl: "Welke zin met DUS is FOUT? (Let op de bijzondere plaatsregels van 'dus'!)",
+        promptZh: "以下哪一句带 dus 的句子是错的？（注意 dus 特殊的语序规则！）",
+        choices: [
+          { label: "De bus heeft vertraging, dus ik wat later kom.", wrongNl: "", wrongZh: "" },
+          { label: "De bus heeft vertraging, dus ik kom wat later.", wrongNl: "Dit is goed! Na 'dus' hoeft geen inversie.", wrongZh: "这句是对的！dus 后面可以不倒装。" },
+          { label: "De bus heeft vertraging. Ik kom dus wat later.", wrongNl: "Dit is goed! 'Dus' mag ook na onderwerp + PV.", wrongZh: "这句是对的！dus 也可以放在主语+动词后面。" },
+          { label: "De bus heeft vertraging, dus kom ik wat later.", wrongNl: "Dit is goed! Inversie na 'dus' mag wel.", wrongZh: "这句也是对的！dus 后面也可以倒装。" }
+        ],
+        answer: "De bus heeft vertraging, dus ik wat later kom.",
+        ruleNl: "'Dus' is flexibel (zonder inversie, met inversie, of midden in de zin), maar het maakt GEEN bijzin (PV niet achteraan)!",
+        ruleZh: "dus 语序很灵活（可倒装、可不倒装、可放句中），但它不引导从句，动词不能放句末！"
+      },
+      { id: "gv3", group: "gv1",
+        promptNl: "De prijzen van energie stijgen hard. ______ zetten veel mensen de verwarming nu lager. (Schrijftaal!)",
+        promptZh: "能源价格大涨。因此很多人现在把暖气调低了。（选更书面的表达）",
+        choices: [
+          { label: "Om die reden", wrongNl: "", wrongZh: "" },
+          { label: "Want", wrongNl: "'Want' geeft een reden aan (geen gevolg) en mag niet vooraan.", wrongZh: "want 表示原因不表示结果，且不能放句首。" },
+          { label: "Namelijk", wrongNl: "'Namelijk' geeft een reden aan en mag nooit vooraan staan.", wrongZh: "namelijk 表示原因，且永不放句首。" },
+          { label: "Zodat", wrongNl: "'Zodat' mag nooit aan het begin van de zin staan.", wrongZh: "zodat 永不放句首。" }
+        ],
+        answer: "Om die reden",
+        ruleNl: "'Om die reden' betekent hetzelfde als 'daarom', maar is meer schrijftaal. Ook daarna komt inversie ('zetten veel mensen').",
+        ruleZh: "om die reden 意思同 daarom，偏书面语，放句首后同样需要倒装。"
+      },
+      { id: "gv4", group: "gv1",
+        promptNl: "Wat is het kleine betekenisverschil tussen 'dus' en 'daarom'?",
+        promptZh: "dus 和 daarom 在意思上有什么细微差别？",
+        choices: [
+          { label: "'Dus' geeft meer een conclusie (logisch resultaat); bij 'daarom' is menselijke invloed belangrijker.", wrongNl: "", wrongZh: "" },
+          { label: "'Dus' mag alleen bij aardbevingen, 'daarom' alleen bij regen.", wrongNl: "Nee, dat gaat over 'daardoor' vs 'daarom', niet over 'dus'.", wrongZh: "不对，那是 daardoor 与 daarom 的区别。" },
+          { label: "'Dus' is een oorzaak en 'daarom' is een voorwaarde.", wrongNl: "Allebei zijn signaalwoorden van gevolg!", wrongZh: "两个都是结果信号词！" }
+        ],
+        answer: "'Dus' geeft meer een conclusie (logisch resultaat); bij 'daarom' is menselijke invloed belangrijker.",
+        ruleNl: "Bij 'dus' gaat het om een logische conclusie ('De bus heeft vertraging, dus ik kom wat later').",
+        ruleZh: "dus 更偏向逻辑推论/结论，而 daarom 更强调人的主观动机。"
+      },
+
+      // --- LEVEL 8: hierdoor, daardoor, zodat ---
+      { id: "gv5", group: "gv2",
+        promptNl: "Er is een stroomstoring. De trein heeft ______ vertraging.",
+        promptZh: "发生断电了。火车因此晚点了。（无人类主观意愿，选哪个？）",
+        choices: [
+          { label: "daardoor / hierdoor", wrongNl: "", wrongZh: "" },
+          { label: "doordat", wrongNl: "'Doordat' begint een oorzaak-bijzin, maar 'de trein heeft vertraging' is het gevolg!", wrongZh: "doordat 引导原因从句，这里火车晚点是结果。" },
+          { label: "omdat", wrongNl: "'Omdat' geeft de oorzaak aan en staat niet midden in een hoofdzin zo.", wrongZh: "omdat 引导原因从句，不这样放在主句中间。" }
+        ],
+        answer: "daardoor / hierdoor",
+        ruleNl: "'Hierdoor' en 'daardoor' geven een gevolg aan bij een oorzaak (geen menselijke wil). Ze kunnen vooraan (met inversie) of ná onderwerp + PV.",
+        ruleZh: "hierdoor 和 daardoor 表示客观原因导致的结果（无人的主观意愿），可放句首（倒装）或主语+动词后。"
+      },
+      { id: "gv6", group: "gv2",
+        promptNl: "'Er is een stroomstoring. De trein heeft daardoor vertraging.' Waar verwijst 'daar' in 'daardoor' naar?",
+        promptZh: "“发生断电了。火车 daardoor 晚点。”这里的 daar 指的是什么？",
+        choices: [
+          { label: "Naar de situatie in de vorige zin ('Er is een stroomstoring'), NOOIT naar een plaats!", wrongNl: "", wrongZh: "" },
+          { label: "Naar een plaats (het treinstation).", wrongNl: "Pas op! In 'hierdoor' en 'daardoor' gaat het NOOIT over een plaats, altijd over een situatie of ding!", wrongZh: "经典陷阱！hierdoor / daardoor 里的 hier/daar 永远不指地点，而是指前面说的“情况或事物”！" },
+          { label: "Naar de treinbestuurder.", wrongNl: "Het verwijst naar de hele situatie ervoor.", wrongZh: "它指代前面那句话描述的情况。" }
+        ],
+        answer: "Naar de situatie in de vorige zin ('Er is een stroomstoring'), NOOIT naar een plaats!",
+        ruleNl: "Belangrijke tip: 'hier' en 'daar' in 'hierdoor/daardoor' gaan NOOIT over een plaats, maar over de situatie/oorzaak ervoor.",
+        ruleZh: "重要提醒：hierdoor 和 daardoor 里的 hier/daar 永远不表示地点，而是指代前一句的情况！"
+      },
+      { id: "gv7", group: "gv2",
+        promptNl: "Oefening 21: Het heeft geregend ______ de straten nat zijn.",
+        promptZh: "练习21：下雨了，以至于街道都湿了。（注意 zijn 在句末！）",
+        choices: [
+          { label: "zodat", wrongNl: "", wrongZh: "" },
+          { label: "daarom", wrongNl: "Na 'daarom' komt inversie ('daarom zijn de straten nat'), geen bijzin met 'zijn' aan het eind.", wrongZh: "daarom 后面要倒装（zijn de straten nat），不能把 zijn 放最后。" },
+          { label: "daardoor", wrongNl: "Na 'daardoor' komt inversie ('daardoor zijn de straten nat').", wrongZh: "daardoor 后面也要倒装，不能把 zijn 放最后。" },
+          { label: "dus", wrongNl: "Bij 'dus' staat de PV niet aan het einde zoals in een bijzin.", wrongZh: "dus 不引导从句，动词不会放句末。" }
+        ],
+        answer: "zodat",
+        ruleNl: "Oefening 21: 'zodat' begint een bijzin (PV achteraan: 'nat zijn'). En 'zodat' kan hier een gevolg zijn (= waardoor)!",
+        ruleZh: "练习21：zodat 引导从句（动词 zijn 在句末），这里表示自然导致的结果。"
+      },
+      { id: "gv8", group: "gv2",
+        promptNl: "Oefening 19: Sem en Eva hadden ruzie over geld, ______ zijn ze uit elkaar. (Welke 2 passen het best?)",
+        promptZh: "练习19：Sem 和 Eva 为钱吵架，______ 他们分手了。（注意 zijn ze 倒装！哪两个最好？）",
+        choices: [
+          { label: "daarom / daardoor", wrongNl: "", wrongZh: "" },
+          { label: "zodat", wrongNl: "Na 'zodat' komt een bijzin ('...uit elkaar zijn'), geen inversie ('zijn ze')!", wrongZh: "zodat 后是从句（动词放句末），不能用 zijn ze 倒装！" },
+          { label: "omdat", wrongNl: "'Omdat' geeft een oorzaak aan en maakt een bijzin.", wrongZh: "omdat 表示原因且引导从句，这里需要表示结果且倒装的词。" }
+        ],
+        answer: "daarom / daardoor",
+        ruleNl: "Oefening 19: Inversie ('zijn ze') + gevolg -> 'daarom' en 'daardoor' kunnen allebei ('daardoor' klinkt nog beter).",
+        ruleZh: "练习19：zijn ze 是倒装且后半句是结果，daarom 和 daardoor 都可以（daardoor 更自然）。"
+      },
+      { id: "gv9", group: "gv2",
+        promptNl: "Oefening 20: Hij was heel verkouden en kon ______ niet goed zijn huiswerk maken. (Welke 3 kunnen?)",
+        promptZh: "练习20：他重感冒，因此没法好好做作业。（空格在 kon 后面，哪三个都能填？）",
+        choices: [
+          { label: "daarom / daardoor / dus", wrongNl: "", wrongZh: "" },
+          { label: "zodat", wrongNl: "'Zodat' moet aan het begin van een bijzin staan, nooit ná 'en kon'.", wrongZh: "zodat 必须放在从句开头，不能插在 en kon 后面。" },
+          { label: "doordat", wrongNl: "'Doordat' geeft een oorzaak aan en staat aan het begin van een bijzin.", wrongZh: "doordat 表示原因且放在从句开头。" }
+        ],
+        answer: "daarom / daardoor / dus",
+        ruleNl: "Oefening 20: Midden in de hoofdzin (na 'kon') passen 'daarom', 'daardoor' en 'dus' allemaal!",
+        ruleZh: "练习20：插在主句动词 kon 后面时，daarom、daardoor、dus 都可以！"
+      },
+      { id: "gv10", group: "gv2",
+        promptNl: "In welke zin is 'zodat' een signaalwoord van GEVOLG (en NIET van doel)?",
+        promptZh: "下面哪句话里的 zodat 表示“结果（gevolg）”，而不是“目的（doel）”？",
+        choices: [
+          { label: "Het was erg glad, zodat alle fietsers moesten afstappen.", wrongNl: "", wrongZh: "" },
+          { label: "We beginnen met leuke spelletjes, zodat de groep elkaar beter leert kennen.", wrongNl: "Hier is het een doel ('met als doel dat ze elkaar leren kennen').", wrongZh: "这里是人刻意安排的“目的（为了让彼此更熟悉）”。" },
+          { label: "Ik ga vroeg naar bed, zodat ik morgen niet moe ben.", wrongNl: "Hier doe je iets met het doel om morgen fit te zijn.", wrongZh: "这里是“为了明天不困”，表示目的。" }
+        ],
+        answer: "Het was erg glad, zodat alle fietsers moesten afstappen.",
+        ruleNl: "Niemand wilde dat het glad was! Dat alle fietsers moesten afstappen is een GEVOLG, geen doel.",
+        ruleZh: "没人故意让路滑，所以骑车人下车是客观“结果（gevolg）”，而不是目的！"
+      },
+
+      // --- LEVEL 9: Woordvolgorde & Foutensporen ---
+      { id: "wv1", group: "wv",
+        promptNl: "Welke zin is FOUT (let op 'doordat' vs 'omdat')?",
+        promptZh: "找出语法或逻辑有误的一句话：",
+        choices: [
+          { label: "We bleven thuis doordat we geen zin hadden om te gaan.", wrongNl: "", wrongZh: "" },
+          { label: "We bleven thuis omdat we geen zin hadden om te gaan.", wrongNl: "Deze zin is goed! 'Geen zin hebben' is menselijke wil (reden) -> 'omdat'.", wrongZh: "这句是对的！“没兴趣”是人的主观意愿（reden），用 omdat。" },
+          { label: "Doordat het geregend heeft, is de straat nat.", wrongNl: "Deze zin is goed! Regen is geen menselijke wil (oorzaak) en 'is de straat' is goede inversie.", wrongZh: "这句是对的！下雨无人类意愿，且主句正确倒装。" }
+        ],
+        answer: "We bleven thuis doordat we geen zin hadden om te gaan.",
+        ruleNl: "Bij menselijke wil ('geen zin hebben') mag je GEEN 'doordat' gebruiken — gebruik dan altijd 'omdat'!",
+        ruleZh: "有人的主观意愿（“没兴趣”）时，绝对不能用 doordat，必须用 omdat！"
+      },
+      { id: "wv2", group: "wv",
+        promptNl: "Welke zin heeft de juiste woordvolgorde met 'namelijk'?",
+        promptZh: "哪一句的 namelijk 位置最正确？",
+        choices: [
+          { label: "Ik kon niet op mijn werk komen. De weg was namelijk afgesloten.", wrongNl: "", wrongZh: "" },
+          { label: "Ik kon niet op mijn werk komen. Namelijk de weg was afgesloten.", wrongNl: "'Namelijk' mag NOOIT aan het begin van de zin staan!", wrongZh: "namelijk 绝对不能放在句首！" },
+          { label: "Ik kon niet op mijn werk komen, namelijk de weg afgesloten was.", wrongNl: "'Namelijk' maakt geen bijzin (PV niet achteraan) en staat na de PV ('was').", wrongZh: "namelijk 不引导从句（动词不放句末），且要放在动词 was 后面。" }
+        ],
+        answer: "Ik kon niet op mijn werk komen. De weg was namelijk afgesloten.",
+        ruleNl: "Oefening 23: Bij 'namelijk' maak je een nieuwe hoofdzin en zet je 'namelijk' ná de persoonsvorm ('was').",
+        ruleZh: "练习23：namelijk 引导独立主句，且必须放在变位动词（was）后面！"
+      },
+      { id: "wv3", group: "wv",
+        promptNl: "Kies de juiste herformulering met 'door' (Oorzaak: De weg was afgesloten. Gevolg: Ik kon niet op mijn werk komen.):",
+        promptZh: "练习23：用 door 连接“路被封了”和“我没法去上班”，哪一句正确？",
+        choices: [
+          { label: "Ik kon niet op mijn werk komen door een afgesloten weg.", wrongNl: "", wrongZh: "" },
+          { label: "Ik kon niet op mijn werk komen door de weg was afgesloten.", wrongNl: "Na 'door' mag GEEN werkwoord ('was') komen! Je moet er een zelfstandig naamwoord van maken ('een afgesloten weg').", wrongZh: "door 后面不能跟带动词 was 的句子！必须改写成名词短语 een afgesloten weg。" },
+          { label: "Door een afgesloten weg ik kon niet op mijn werk komen.", wrongNl: "Als 'Door...' vooraan staat, moet je inversie toepassen: 'kon ik niet...'", wrongZh: "Door... 放句首时，后面主句必须倒装：kon ik niet..." }
+        ],
+        answer: "Ik kon niet op mijn werk komen door een afgesloten weg.",
+        ruleNl: "Oefening 23: Van 'de weg was afgesloten' maak je het zelfstandig naamwoord 'een afgesloten weg'!",
+        ruleZh: "练习23：用 door 时要把句子变成名词短语：een afgesloten weg（一条被封的路）！"
+      }
+    ];
+
+    // 句子拼图题（完全对应 PDF 练习）
+    const SENTENCE_BUILDS = [
+      { id: "sb1", group: "vw2",
+        promptNl: "Bouw de zin (Vraagzin-voorwaarde): 如果你被发现了，就可以去足球学校。",
+        promptZh: "用“疑问句+dan”结构拼出条件句：",
+        tokens: ["Word", "je", "ontdekt,", "dan", "kun", "je", "naar", "een", "voetbalschool", "gaan."],
+        answer: "Word je ontdekt, dan kun je naar een voetbalschool gaan.",
+        ruleNl: "Vraagzin ('Word je ontdekt') + , + 'dan' + hoofdzin!",
+        ruleZh: "疑问句语序 + , + dan + 主句！"
+      },
+      { id: "sb2", group: "vw2",
+        promptNl: "Bouw de zin (Oefening 2 - tenzij): 我骑车去学校，除非下雨。",
+        promptZh: "用 tenzij 拼出正确的句子：",
+        tokens: ["Ik", "ga", "met", "de", "fiets", "naar", "school,", "tenzij", "het", "regent."],
+        answer: "Ik ga met de fiets naar school, tenzij het regent.",
+        ruleNl: "Na 'tenzij' staat de uitzondering ('het regent') met het werkwoord aan het eind.",
+        ruleZh: "tenzij 后接例外情况（het regent）。"
+      },
+      { id: "sb3", group: "gw",
+        promptNl: "Bouw de zin (Gebiedende wijs): 年轻时就加入足球俱乐部吧。",
+        promptZh: "用祈使句拼出指令：",
+        tokens: ["Word", "lid", "van", "een", "voetbalclub", "als", "je", "jong", "bent."],
+        answer: "Word lid van een voetbalclub als je jong bent.",
+        ruleNl: "Gebiedende wijs: begin met de stam ('Word') zonder onderwerp!",
+        ruleZh: "祈使句：以动词词干 Word 开头，没有主语！"
+      },
+      { id: "sb4", group: "wo",
+        promptNl: "Bouw de zin (Oefening 22 - omdat vooraan): 因为我错过公交车，所以我迟到了。",
+        promptZh: "用 omdat 放句首拼出句子（注意从句动词放末尾 + 主句倒装）：",
+        tokens: ["Omdat", "ik", "de", "bus", "heb", "gemist,", "ben", "ik", "te", "laat."],
+        answer: "Omdat ik de bus heb gemist, ben ik te laat.",
+        ruleNl: "Bijzin met 'Omdat' vooraan -> in de hoofdzin daarna INVERSIE ('ben ik', niet 'ik ben')!",
+        ruleZh: "omdat 从句放句首，后面的主句必须倒装（ben ik）！"
+      },
+      { id: "sb5", group: "wo",
+        promptNl: "Bouw de zin (Oefening 22 - want): 我迟到了，因为我错过了公交车。",
+        promptZh: "用 want 连接两个主句：",
+        tokens: ["Ik", "ben", "te", "laat,", "want", "ik", "heb", "de", "bus", "gemist."],
+        answer: "Ik ben te laat, want ik heb de bus gemist.",
+        ruleNl: "Na 'want' blijft het een normale hoofdzin ('ik heb').",
+        ruleZh: "want 后面保持正常主句语序（ik heb）。"
+      },
+      { id: "sb6", group: "dn",
+        promptNl: "Bouw de zin (Oefening 23 - door): 由于路被封了，我没法去上班。",
+        promptZh: "用 door + 名词短语拼出句子：",
+        tokens: ["Ik", "kon", "niet", "op", "mijn", "werk", "komen", "door", "een", "afgesloten", "weg."],
+        answer: "Ik kon niet op mijn werk komen door een afgesloten weg.",
+        ruleNl: "Na 'door' komt het zelfstandig naamwoord 'een afgesloten weg'.",
+        ruleZh: "door 后面接名词短语 een afgesloten weg。"
+      },
+      { id: "sb7", group: "gv1",
+        promptNl: "Bouw de zin (Oefening 25 - daarom): Thomas 整晚没合眼，因此他还很困。",
+        promptZh: "用 daarom 拼出结果句（注意倒装）：",
+        tokens: ["Thomas", "heeft", "'s", "nachts", "geen", "oog", "dichtgedaan,", "daarom", "was", "hij", "nog", "moe."],
+        answer: "Thomas heeft 's nachts geen oog dichtgedaan, daarom was hij nog moe.",
+        ruleNl: "Na 'daarom' volgt inversie: 'was hij'!",
+        ruleZh: "daarom 后面接倒装：was hij！"
+      },
+      { id: "sb8", group: "gv2",
+        promptNl: "Bouw de zin (Oefening 24 - daardoor): 我读了很多书。我的词汇量因此提高了。",
+        promptZh: "用 daardoor 放句首拼出句子：",
+        tokens: ["Daardoor", "is", "mijn", "woordenschat", "verbeterd."],
+        answer: "Daardoor is mijn woordenschat verbeterd.",
+        ruleNl: "'Daardoor' aan het begin -> inversie: 'is mijn woordenschat'!",
+        ruleZh: "daardoor 放句首 -> 倒装：is mijn woordenschat！"
+      },
+      { id: "sb9", group: "wv",
+        promptNl: "Bouw de zin (Oefening 24 - doordat): 我的词汇量提高了，因为我读了很多书。",
+        promptZh: "用 doordat 拼出原因从句：",
+        tokens: ["Mijn", "woordenschat", "is", "verbeterd", "doordat", "ik", "veel", "boeken", "heb", "gelezen."],
+        answer: "Mijn woordenschat is verbeterd doordat ik veel boeken heb gelezen.",
+        ruleNl: "Na 'doordat' gaan alle werkwoorden ('heb gelezen') naar het einde van de bijzin.",
+        ruleZh: "doordat 引导从句，动词 heb gelezen 放句末。"
+      }
+    ];
+
+    // =====================================================
+    // 2. 课前教学卡 & 语法秘籍
+    // =====================================================
+    const TEACH_CARDS = {
+      teach_vw1: {
+        badgeNl: "📘 Leskaart · Voorwaarde (1)", badgeZh: "📘 课前秘籍 · 条件信号词（一）",
+        titleNl: "Als, Indien, Tenzij & Mits", titleZh: "如果（口/书）、除非与只要",
+        htmlNl: `<ul>
+          <li><span class="pill pill-vw">als / indien</span> = als iets gebeurt, dan... (<i>als</i> = spreektaal, <i>indien</i> = schrijftaal). Alle werkwoorden in de bijzin achteraan!</li>
+          <li><span class="pill pill-warn">tenzij</span> = <b>behalve als / maar niet als</b> (uitzondering!).</li>
+          <li><span class="pill pill-vw">mits</span> (= op voorwaarde dat) = <b>alleen als</b> (strenger dan <i>als</i>!).</li>
+          <li><b>Let op <i>als</i>!</b> Kan ook betekenen: <i>wanneer</i> (tijd), <i>hetzelfde als</i> (vergelijking), of <i>zoals</i> (voorbeeld).</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><span class="pill pill-vw">als / indien</span> = 如果（<i>als</i> 口语，<i>indien</i> 书面语），引导从句，动词放句末！</li>
+          <li><span class="pill pill-warn">tenzij</span> = <b>除非（behalve als）</b>，后面接例外情况！</li>
+          <li><span class="pill pill-vw">mits</span>（= op voorwaarde dat）= <b>只要 / 唯独在…条件下</b>，比 als 更严格！注意不要和 tenzij 混淆！</li>
+          <li><b>注意 als 的 4 种功能：</b>条件（如果）、时间（= wanneer）、比较（hetzelfde als）、举例（= zoals）。</li>
+        </ul>`
+      },
+      teach_vw2: {
+        badgeNl: "📘 Leskaart · Voorwaarde (2)", badgeZh: "📘 课前秘籍 · 条件信号词（二）",
+        titleNl: "Aangenomen dat, Gesteld dat & Vraagzin", titleZh: "假定类表达与疑问句表条件",
+        htmlNl: `<ul>
+          <li><span class="pill pill-vw">aangenomen dat</span> (schrijftaal): je denkt dat het zo is, maar weet het niet zeker (<i>ik neem aan dat...</i>).</li>
+          <li><span class="pill pill-vw">gesteld dat</span> (schrijftaal; spreektaal: <i>stel dat...</i>): situatie is nog niet gebeurd of bewezen.</li>
+          <li><b>Vraagzin + dan:</b> <i>"Word je ontdekt, dan kun je naar een voetbalschool gaan."</i> = <i>"Als je ontdekt wordt, (dan)..."</i></li>
+          <li><b>Niet-truc:</b> <i>tenzij het regent</i> = <i>als het niet regent</i> = <i>mits het niet regent</i>!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><span class="pill pill-vw">aangenomen dat</span>（书面语）：你认为会这样，但不确定（= ik neem aan dat...）。</li>
+          <li><span class="pill pill-vw">gesteld dat</span>（书面语，口语用 <i>stel dat...</i>）：假设尚未发生或尚未证实的情况。</li>
+          <li><b>疑问句 + dan 表条件：</b><i>"Word je ontdekt, dan kun je..."</i> 完全等价于 <i>"Als je ontdekt wordt, (dan)..."</i>！</li>
+          <li><b>否定转换：</b><i>tenzij het regent</i>（除非下雨）= <i>mits het niet regent</i>（只要不下雨）！</li>
+        </ul>`
+      },
+      teach_gw: {
+        badgeNl: "📘 Leskaart · Gebiedende Wijs", badgeZh: "📘 课前秘籍 · 祈使句与说明文",
+        titleNl: "De Gebiedende Wijs (祈使句)", titleZh: "祈使句的两大特征",
+        htmlNl: `<ul>
+          <li>Gebruik je voor een <b>instructie</b> of <b>tip</b>.</li>
+          <li><b>Kenmerk 1:</b> De zin begint met de <b>stam</b> van het werkwoord (<i>ga, doe, maak, word</i> — geen -t!).</li>
+          <li><b>Kenmerk 2:</b> Er is <b>GEEN onderwerp</b> (want het onderwerp is altijd 'jij').</li>
+          <li><b>Tip:</b> Aan veel gebiedende wijs herken je een <b>instructietekst</b>!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li>用来给出<b>指令（instructie）</b>或<b>建议（tip）</b>。</li>
+          <li><b>特征 1：</b>句子以动词<b>词干（stam）</b>开头（如 <i>ga, doe, maak, word</i>，不加 -t！）。</li>
+          <li><b>特征 2：</b>句中<b>没有主语</b>（因为隐含主语永远是 jij）。</li>
+          <li><b>阅读技巧：</b>一篇文章如果大量使用祈使句，它就是<b>说明指导文（instructietekst）</b>！</li>
+        </ul>`
+      },
+      teach_or: {
+        badgeNl: "📘 Leskaart · Oorzaak vs Reden", badgeZh: "📘 课前秘籍 · 客观原因 vs 主观理由",
+        titleNl: "Oorzaak of Reden?", titleZh: "看有没有人的主观意愿！",
+        htmlNl: `<ul>
+          <li><b>Reden:</b> een mens heeft iets bedacht of besloten (<b>menselijke wil / invloed</b>).</li>
+          <li><b>Oorzaak:</b> iets waar de mens <b>geen invloed</b> op heeft (natuurlijk proces, ongeluk).</li>
+          <li><span class="pill pill-oz">omdat / daarom</span> -> bij reden ÉN oorzaak!</li>
+          <li><span class="pill pill-warn">doordat / daardoor / hierdoor</span> -> <b>ALLEEN bij een oorzaak</b> (geen menselijke wil)!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><b>Reden（主观理由）：</b>人主动想出或决定的（有 <b>menselijke wil / invloed</b>）。</li>
+          <li><b>Oorzaak（客观原因）：</b>人无法控制的事情（自然过程、意外事故）。</li>
+          <li><span class="pill pill-oz">omdat / daarom</span> -> 主观理由、客观原因都能用！</li>
+          <li><span class="pill pill-warn">doordat / daardoor / hierdoor</span> -> <b>只能用于客观原因（oorzaak）</b>，有人类主观意愿时不能用！</li>
+        </ul>`
+      },
+      teach_wo: {
+        badgeNl: "📘 Leskaart · Want, Omdat, Doordat", badgeZh: "📘 课前秘籍 · want / omdat / doordat",
+        titleNl: "Woordvolgorde bij Reden & Oorzaak", titleZh: "连词语序对比",
+        htmlNl: `<ul>
+          <li><span class="pill pill-oz">want</span>: hoofdzin + , + want + <b>hoofdzin</b>. Mag <b>NOOIT vooraan</b>!</li>
+          <li><span class="pill pill-oz">omdat</span>: hoofdzin + , + omdat + <b>bijzin</b> (PV achteraan!). Mag ook vooraan + <b>inversie</b> in hoofdzin.</li>
+          <li><span class="pill pill-oz">doordat</span>: bijzin (PV achteraan!), alleen oorzaak. Vraagwoord: <b>Waardoor?</b> Tip: <i>"Dat komt doordat..."</i></li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><span class="pill pill-oz">want</span>：接<b>主句语序</b>（主语+动词），<b>永远不能放句首</b>！</li>
+          <li><span class="pill pill-oz">omdat</span>：接<b>从句语序</b>（动词放句末），可以放句首（但后面主句要<b>倒装</b>）。</li>
+          <li><span class="pill pill-oz">doordat</span>：从句语序，只用于客观原因。对应疑问词：<b>Waardoor?</b> 常用句型：<i>"Dat komt doordat..."</i></li>
+        </ul>`
+      },
+      teach_dn: {
+        badgeNl: "📘 Leskaart · Door, Vanwege, Namelijk", badgeZh: "📘 课前秘籍 · 名词原因与副词 namelijk",
+        titleNl: "Door/Vanwege/Wegens & Namelijk", titleZh: "接名词短语 vs 副词 namelijk",
+        htmlNl: `<ul>
+          <li><span class="pill pill-oz">door / vanwege / wegens</span> (<i>wegens</i> = schrijftaal): gevolgd door een <b>zelfstandig naamwoord</b> (géén werkwoord!).</li>
+          <li><b>Pas op <i>door</i>:</b> <i>door de tunnel</i> (plaats) of <i>door hem geslagen</i> (passief) is GEEN oorzaak!</li>
+          <li><span class="pill pill-oz">namelijk</span> = een <b>bijwoord</b>! Staat ná de PV, <b>NOOIT vooraan</b>, en is géén bijzin. Kan ook <b>uitleg</b> geven (na een komma).</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><span class="pill pill-oz">door / vanwege / wegens</span>（<i>wegens</i> 为书面语）：后面只能接<b>名词/名词短语</b>，不能接带动词的句子！</li>
+          <li><b>小心 door 的多义：</b><i>door de tunnel</i>（穿过）和 <i>door hem geslagen</i>（被动“被”）都不是原因！</li>
+          <li><span class="pill pill-oz">namelijk</span> 是<b>副词</b>！放变位动词后面，<b>永不放句首</b>，也不引导从句。逗号后还可表示“即（解释说明）”。</li>
+        </ul>`
+      },
+      teach_gv1: {
+        badgeNl: "📘 Leskaart · Gevolg (1)", badgeZh: "📘 课前秘籍 · 结果信号词（一）",
+        titleNl: "Daarom, Om die reden & Dus", titleZh: "因此 daarom 与所以 dus",
+        htmlNl: `<ul>
+          <li><span class="pill pill-gv">daarom / om die reden</span> (schrijftaal): na het signaalwoord komt <b>inversie</b> (PV + onderwerp), of ze staan later in de zin.</li>
+          <li><span class="pill pill-gv">dus</span> (conclusie): super flexibel! <i>dus ik kom</i> / <i>dus kom ik</i> / <i>ik kom dus</i> zijn allemaal goed — maar NOOIT bijzin!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><span class="pill pill-gv">daarom / om die reden</span>（书面语）：放分句开头时后面要<b>倒装（动词+主语）</b>，也可放在动词后面。</li>
+          <li><span class="pill pill-gv">dus</span>（逻辑推论）：语序最灵活！<i>dus ik kom</i> / <i>dus kom ik</i> / <i>ik kom dus</i> 全对，但不能把动词放句末！</li>
+        </ul>`
+      },
+      teach_gv2: {
+        badgeNl: "📘 Leskaart · Gevolg (2)", badgeZh: "📘 课前秘籍 · 结果信号词（二）",
+        titleNl: "Hierdoor, Daardoor & Zodat", titleZh: "hierdoor / daardoor 与 zodat",
+        htmlNl: `<ul>
+          <li><span class="pill pill-gv">hierdoor / daardoor</span>: alleen bij oorzaak; gaat <b>NOOIT over een plaats</b>, altijd over een situatie/ding! Vooraan -> inversie.</li>
+          <li><span class="pill pill-gv">zodat</span>: begint een <b>bijzin</b> (PV achteraan!), kan <b>NOOIT vooraan</b>. Let op: betekent meestal doel, maar soms ook <b>gevolg</b>!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><span class="pill pill-gv">hierdoor / daardoor</span>：只用于客观原因；里面的 hier/daar <b>绝不指地点</b>，指前面的情况/事物！放句首需倒装。</li>
+          <li><span class="pill pill-gv">zodat</span>：引导<b>从句</b>（动词放句末），<b>永不放句首</b>。既可表目的，也可表自然“结果”！</li>
+        </ul>`
+      },
+      teach_wv: {
+        badgeNl: "📘 Leskaart · Woordvolgorde", badgeZh: "📘 课前秘籍 · 荷兰语语序总复习",
+        titleNl: "Hoofdzin, Inversie & Bijzin", titleZh: "主句、倒装与从句",
+        htmlNl: `<ul>
+          <li><b>Hoofdzin:</b> Onderwerp + PV (<i>Sven was ziek.</i>).</li>
+          <li><b>Inversie:</b> Tijd / Plaats / Bijzin / <i>daarom</i> vooraan -> <b>PV + Onderwerp</b> (<i>Daarom ging hij naar huis.</i>).</li>
+          <li><b>Bijzin:</b> na <i>als, indien, tenzij, mits, omdat, doordat, zodat</i> -> alle werkwoorden <b>aan het einde</b>!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><b>正常主句：</b>主语 + 变位动词（<i>Sven was ziek.</i>）。</li>
+          <li><b>倒装（Inversie）：</b>时间/地点/从句/<i>daarom</i> 放句首时 -> <b>变位动词 + 主语</b>。</li>
+          <li><b>从句（Bijzin）：</b>在 <i>als, indien, tenzij, mits, omdat, doordat, zodat</i> 后 -> 所有动词去<b>句末</b>！</li>
+        </ul>`
+      }
+    };
+
+    const GUIDE_SECTIONS = [
+      {
+        titleNl: "1. Signaalwoorden van Voorwaarde (条件)", titleZh: "1. 条件信号词 (Voorwaarde)",
+        htmlNl: `<table class="mini-table">
+          <tr><th>Woord</th><th>Betekenis</th><th>Let op!</th></tr>
+          <tr><td><b>als / indien</b></td><td>als (spreektaal) / indien (schrijftaal)</td><td>Bijzin (PV achteraan). <i>Als</i> = ook tijd/voorbeeld/vergelijking.</td></tr>
+          <tr><td><b>tenzij</b></td><td>behalve als / niet als</td><td>Uitzondering! <i>niet ... tenzij</i> = alleen als.</td></tr>
+          <tr><td><b>mits</b></td><td>alleen als / op voorwaarde dat</td><td>Strenger dan <i>als</i>! Verwar niet met <i>tenzij</i>.</td></tr>
+          <tr><td><b>aangenomen dat</b></td><td>je denkt dat het zo is (niet zeker)</td><td>Schrijftaal (<i>ik neem aan dat...</i>).</td></tr>
+          <tr><td><b>gesteld dat</b></td><td>nog niet bewezen/gebeurd</td><td>Schrijftaal (spreektaal: <i>stel dat...</i>).</td></tr>
+          <tr><td><b>Vraagzin + dan</b></td><td>Word je ontdekt, dan...</td><td>Zelfde als <i>Als je ontdekt wordt, ...</i></td></tr>
+        </table>`,
+        htmlZh: `<table class="mini-table">
+          <tr><th>信号词</th><th>意思</th><th>核心注意</th></tr>
+          <tr><td><b>als / indien</b></td><td>如果（口语 / 书面语）</td><td>从句动词放句末；<i>als</i> 还可表时间/举例/比较。</td></tr>
+          <tr><td><b>tenzij</b></td><td>除非（behalve als）</td><td>接例外！常见搭配 <i>niet ... tenzij</i>。</td></tr>
+          <tr><td><b>mits</b></td><td>只要（alleen als）</td><td>条件更严格，别和 <i>tenzij</i> 混用！</td></tr>
+          <tr><td><b>aangenomen dat</b></td><td>在假定…的情况下</td><td>书面语，表示你认为如此但不确定。</td></tr>
+          <tr><td><b>gesteld dat</b></td><td>假定（尚未证实）</td><td>书面语，口语用 <i>stel dat...</i></td></tr>
+          <tr><td><b>疑问句 + dan</b></td><td>Word je ontdekt, dan...</td><td>等价于 <i>Als je ontdekt wordt, ...</i></td></tr>
+        </table>`
+      },
+      {
+        titleNl: "2. De Gebiedende Wijs (祈使句)", titleZh: "2. 祈使句 (Gebiedende Wijs)",
+        htmlNl: `<p><b>2 kenmerken:</b> (1) Begint met de <b>stam</b> van het werkwoord (<i>Word lid! Ga!</i>). (2) <b>Geen onderwerp</b> (altijd 'jij'). Herkent een <b>instructietekst</b>!</p>`,
+        htmlZh: `<p><b>两大特征：</b>(1) 以动词<b>词干</b>开头（<i>Word lid! Ga!</i> 不加 -t）；(2) <b>没有主语</b>（隐含 jij）。可用来识别<b>指导类文章（instructietekst）</b>！</p>`
+      },
+      {
+        titleNl: "3. Oorzaak (客观) vs Reden (主观) & Gevolg (结果)", titleZh: "3. 原因、理由与结果信号词总表",
+        htmlNl: `<table class="mini-table">
+          <tr><th>Groep</th><th>Woorden</th><th>Woordvolgorde &amp; Regel</th></tr>
+          <tr><td><b>Reden/Oorzaak</b></td><td>want, omdat, namelijk, door, vanwege, wegens</td><td><i>want</i> = hoofdzin (nooit vooraan); <i>omdat</i> = bijzin; <i>namelijk</i> = bijwoord na PV; <i>door/vanwege/wegens</i> + zelfstandig naamwoord.</td></tr>
+          <tr><td><b>Alleen Oorzaak</b></td><td>doordat, daardoor, hierdoor</td><td>Geen menselijke wil! <i>doordat</i> = bijzin (<i>waardoor?</i>); <i>daardoor/hierdoor</i> = inversie vooraan.</td></tr>
+          <tr><td><b>Gevolg</b></td><td>daarom, om die reden, dus, zodat</td><td><i>daarom/om die reden</i> = inversie; <i>dus</i> = flexibel (geen bijzin); <i>zodat</i> = bijzin (nooit vooraan).</td></tr>
+        </table>`,
+        htmlZh: `<table class="mini-table">
+          <tr><th>类别</th><th>信号词</th><th>语序与关键规则</th></tr>
+          <tr><td><b>理由/原因通用</b></td><td>want, omdat, namelijk, door, vanwege, wegens</td><td><i>want</i> 接主句且永不放句首；<i>omdat</i> 接从句；<i>namelijk</i> 放动词后；<i>door/vanwege/wegens</i> + 名词。</td></tr>
+          <tr><td><b>仅限客观原因</b></td><td>doordat, daardoor, hierdoor</td><td>无人的主观意愿！<i>doordat</i> 接从句（疑问词 <i>waardoor?</i>）；<i>daardoor/hierdoor</i> 放句首需倒装。</td></tr>
+          <tr><td><b>结果</b></td><td>daarom, om die reden, dus, zodat</td><td><i>daarom/om die reden</i> 需倒装；<i>dus</i> 最灵活但不接从句；<i>zodat</i> 接从句且永不放句首。</td></tr>
+        </table>`
+      }
+    ];
+
+    // =====================================================
+    // 3. 关卡路径 (10 Levels across 3 Sections)
+    // =====================================================
+    const SECTIONS = [
+      { id: "s1", cls: "sec1", titleNl: "Sectie 1 · Voorwaarde & Gebiedende Wijs", titleZh: "第一单元 · 条件信号词与祈使句", descNl: "als, indien, tenzij, mits, aangenomen/gesteld dat & instructies", descZh: "掌握条件句、否定转换、疑问句条件与祈使句" },
+      { id: "s2", cls: "sec2", titleNl: "Sectie 2 · Oorzaak & Reden", titleZh: "第二单元 · 客观原因与主观理由", descNl: "oorzaak vs reden, want/omdat/doordat & door/vanwege/namelijk", descZh: "区分人的意愿与客观原因，攻克介词与副词语序" },
+      { id: "s3", cls: "sec3", titleNl: "Sectie 3 · Gevolg, Woordvolgorde & Eindtoets", titleZh: "第三单元 · 结果信号词、语序与总测", descNl: "daarom, dus, daardoor, zodat, zinnen bouwen & eindtoets", descZh: "掌握倒装与从句，完成造句挑战与综合期末测试" }
+    ];
+
+    const LEVELS = [
+      { id: 1, sec: "s1", icon: "🔀", titleNl: "Als, Indien, Tenzij & Mits", titleZh: "第1关：条件信号词基础", subNl: "Plus de 4 functies van 'als'", subZh: "含 als 的 4 种功能与 mits/tenzij 陷阱", teach: ["teach_vw1"], groups: ["vw1"] },
+      { id: 2, sec: "s1", icon: "🧩", titleNl: "Aangenomen/Gesteld dat & Vraagzin", titleZh: "第2关：假定表达与否定转换", subNl: "Oefenen met 'niet' & zinnen bouwen", subZh: "含 niet 逻辑转换与疑问句条件拼写", teach: ["teach_vw2"], groups: ["vw2"] },
+      { id: 3, sec: "s1", icon: "📣", titleNl: "De Gebiedende Wijs", titleZh: "第3关：祈使句与说明文", subNl: "Stam + geen onderwerp = instructietekst!", subZh: "动词词干 + 无主语 = 说明指导文", teach: ["teach_gw"], groups: ["gw"] },
+      { id: 4, sec: "s2", icon: "⚖️", titleNl: "Oorzaak vs Reden", titleZh: "第4关：客观原因 vs 主观理由", subNl: "Menselijke wil of natuurlijk proces?", subZh: "判断有无人的主观意愿（练习7-12）", teach: ["teach_or"], groups: ["or"] },
+      { id: 5, sec: "s2", icon: "🔗", titleNl: "Want, Omdat & Doordat", titleZh: "第5关：want / omdat / doordat", subNl: "Hoofdzin vs bijzin + waardoor?", subZh: "主从句语序、Dat komt doordat 与造句", teach: ["teach_wo"], groups: ["wo"] },
+      { id: 6, sec: "s2", icon: "🧱", titleNl: "Door, Vanwege, Wegens & Namelijk", titleZh: "第6关：名词原因与副词 namelijk", subNl: "Zelfstandig naamwoord & bijwoord", subZh: "接名词短语 + door 多义陷阱 + namelijk", teach: ["teach_dn"], groups: ["dn"] },
+      { id: 7, sec: "s3", icon: "➡️", titleNl: "Daarom, Om die reden & Dus", titleZh: "第7关：结果词 daarom 与 dus", subNl: "Inversie & flexibele woordvolgorde", subZh: "倒装规则与 dus 的三种正确语序", teach: ["teach_gv1"], groups: ["gv1"] },
+      { id: 8, sec: "s3", icon: "🌊", titleNl: "Hierdoor, Daardoor & Zodat", titleZh: "第8关：hierdoor / daardoor / zodat", subNl: "Gevolg vs doel & geen plaats!", subZh: "结果与目的区分、不指地点陷阱", teach: ["teach_gv2"], groups: ["gv2"] },
+      { id: 9, sec: "s3", icon: "🏗️", titleNl: "Woordvolgorde & Foutensporen", titleZh: "第9关：语序大师与纠错训练", subNl: "Inversie, bijzin & zinnen herschrijven", subZh: "综合纠错、名词化改写与句子拼图", teach: ["teach_wv"], groups: ["wv"] },
+      { id: 10, sec: "s3", icon: "🏆", titleNl: "Grote Eindtoets", titleZh: "第10关：综合期末测试", subNl: "15 vragen + Cijfer 1–10", subZh: "15 题全覆盖 · 荷兰 1–10 分制评分", type: "exam", teach: [] }
+    ];
+
+    // =====================================================
+    // 4. 运行时引擎 + 云端同步
+    // =====================================================
+    const STORAGE_KEY = "ernst_nl_voorwaarde_oorzaak_v1";
+    const PROFILE_KEY = "ernst_nl_vw_oz_profile_v1";
+    const SUPABASE_URL = "https://ejemztgsopsrzyhvrppo.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVqZW16dGdzb3Bzcnp5aHZycHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MTcxODcsImV4cCI6MjExMTE5MzE4N30.8JA6psNYdWTi3td3xizOsEchFg7vZEKRHeXqFDcqTKQ";
+
+    let state = {
+      lang: "nl", xp: 0, streak: 0, unlockedLevel: 1, completedLevels: {},
+      mistakes: {}, parentMode: false, speechOn: true, sfxOn: true, bestCijfer: null, updatedAt: 0
+    };
+    let cloudStatus = "syncing", pushTimer = null;
+
+    function getProfileId() { try { return localStorage.getItem(PROFILE_KEY) || "ernst-nl-voorwaarde-oorzaak"; } catch (e) { return "ernst-nl-voorwaarde-oorzaak"; } }
+    function healUnlockedLevel() {
+      let u = 1;
+      while (state.completedLevels[u] && u < LEVELS.length) u++;
+      if (u > (state.unlockedLevel || 1)) state.unlockedLevel = u;
+      if (state.unlockedLevel > LEVELS.length) state.unlockedLevel = LEVELS.length;
+    }
+    function updateCloudBadge() {
+      const btn = document.getElementById("btn-cloud");
+      if (!btn) return;
+      if (cloudStatus === "synced") { btn.textContent = t("☁️ Opgeslagen", "☁️ 已云端同步"); btn.classList.add("on"); }
+      else if (cloudStatus === "syncing") { btn.textContent = t("☁️ Bezig...", "☁️ 同步中..."); btn.classList.remove("on"); }
+      else { btn.textContent = t("☁️ Lokaal", "☁️ 仅本机"); btn.classList.remove("on"); }
+    }
+    async function syncCloudPull() {
+      if (typeof fetch !== "function") return;
+      cloudStatus = "syncing"; updateCloudBadge();
+      const pid = encodeURIComponent(getProfileId());
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/ernst_progress?profile_id=eq.${pid}&select=data,updated_at`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = await res.json();
+        if (rows && rows.length && rows[0].data) {
+          const cd = rows[0].data, cts = cd.updatedAt || Date.parse(rows[0].updated_at) || 0;
+          if (cts > (state.updatedAt || 0) || (state.xp === 0 && (cd.xp || 0) > 0)) {
+            state = { ...state, ...cd, updatedAt: cts }; healUnlockedLevel();
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            cloudStatus = "synced"; renderMap(); return;
+          }
+        }
+        if (state.xp > 0 || Object.keys(state.completedLevels).length > 0) await syncCloudPush(true);
+        else { cloudStatus = "synced"; updateCloudBadge(); }
+      } catch (e) { cloudStatus = "offline"; updateCloudBadge(); }
+    }
+    async function syncCloudPush(immediate) {
+      if (typeof fetch !== "function") return;
+      if (!immediate) { clearTimeout(pushTimer); pushTimer = setTimeout(() => syncCloudPush(true), 600); return; }
+      cloudStatus = "syncing"; updateCloudBadge();
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/ernst_progress?on_conflict=profile_id`, {
+          method: "POST",
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+          body: JSON.stringify({ profile_id: getProfileId(), data: state, updated_at: new Date().toISOString() })
+        });
+        cloudStatus = res.ok ? "synced" : "offline";
+      } catch (e) { cloudStatus = "offline"; }
+      updateCloudBadge();
+    }
+    function openCloudSettings() {
+      const cur = getProfileId();
+      const next = prompt(t(`Huidige Cloud-code: ${cur}\nTyp een nieuwe code of klik OK om te synchroniseren:`, `当前同步码：${cur}\n输入新同步码，或直接点确定立即同步：`), cur);
+      if (next === null) return;
+      const clean = next.trim();
+      if (clean && clean !== cur) {
+        try { localStorage.setItem(PROFILE_KEY, clean); } catch (e) {}
+        state.xp = 0; state.streak = 0; state.unlockedLevel = 1; state.completedLevels = {}; state.mistakes = {}; state.bestCijfer = null; state.updatedAt = 0;
+      }
+      syncCloudPull();
+    }
+
+    function loadState() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { state = { ...state, ...JSON.parse(raw) }; healUnlockedLevel(); } } catch (e) {}
+    }
+    function saveState(imm) { state.updatedAt = Date.now(); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} syncCloudPush(!!imm); }
+    function t(nl, zh) { return state.lang === "nl" ? nl : (state.lang === "zh" ? zh : `${nl} / ${zh}`); }
+    function tBlock(nl, zh) { return state.lang === "nl" ? escapeHtml(nl) : (state.lang === "zh" ? escapeHtml(zh) : `${escapeHtml(nl)}<span class="bilingual-zh">${escapeHtml(zh)}</span>`); }
+    function escapeHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sfxOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const freqs = type === "ok" ? [523.25, 659.25, 783.99] : (type === "win" ? [523.25, 659.25, 783.99, 1046.5] : [220, 185]);
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = type === "err" ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(f, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.11, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.16);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.18);
+        });
+      } catch (e) {}
+    }
+    function speakNl(text) {
+      if (!state.speechOn || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = "nl-NL"; u.rate = 0.95; window.speechSynthesis.speak(u);
+    }
+
+    function setLang(l) { state.lang = l; saveState(); renderMap(); }
+    function toggleSpeech() { state.speechOn = !state.speechOn; saveState(); renderMap(); }
+    function toggleSfx() { state.sfxOn = !state.sfxOn; saveState(); renderMap(); }
+    function toggleParentMode() { state.parentMode = !state.parentMode; saveState(); renderMap(); }
+    function resetProgress() {
+      if (!confirm(t("Alle voortgang wissen?", "确定要重置本模块所有进度吗？"))) return;
+      state.xp = 0; state.streak = 0; state.unlockedLevel = 1; state.completedLevels = {}; state.mistakes = {}; state.bestCijfer = null;
+      saveState(true); renderMap();
+    }
+
+    function renderMap() {
+      document.getElementById("brand-txt").textContent = t("Nederlands · Voorwaarde, Oorzaak & Gevolg", "荷兰语 · 条件、因果与祈使句");
+      document.getElementById("stat-xp").textContent = state.xp;
+      document.getElementById("stat-streak").textContent = state.streak;
+      document.getElementById("lang-nl").classList.toggle("active", state.lang === "nl");
+      document.getElementById("lang-both").classList.toggle("active", state.lang === "both");
+      document.getElementById("lang-zh").classList.toggle("active", state.lang === "zh");
+      document.getElementById("btn-speech").classList.toggle("on", state.speechOn);
+      document.getElementById("btn-sfx").classList.toggle("on", state.sfxOn);
+      document.getElementById("btn-guide-map").textContent = t("📘 Uitleg", "📘 秘籍");
+      document.getElementById("btn-guide-lesson").textContent = t("📘 Uitleg", "📘 秘籍");
+      document.getElementById("parent-hint").textContent = t("Klik op een gekleurd level om te beginnen. Best Cijfer: " + (state.bestCijfer || "—"), "点击高亮关卡开始。历史最高分：" + (state.bestCijfer || "—"));
+      document.getElementById("btn-parent-mode").textContent = state.parentMode ? t("🔓 Ouder: Alles open", "🔓 家长模式：全解锁") : t("🔒 Ouder-modus", "🔒 家长模式");
+      document.getElementById("btn-reset").textContent = t("🗑️ Opnieuw", "🗑️ 重置");
+      updateCloudBadge();
+
+      const offsets = [0, 42, 62, 30, -28, -56, -32, 26, 52, 0];
+      const container = document.getElementById("map-sections");
+      container.innerHTML = "";
+      SECTIONS.forEach(sec => {
+        const secLevels = LEVELS.filter(l => l.sec === sec.id);
+        const doneCount = secLevels.filter(l => state.completedLevels[l.id]).length;
+        const banner = document.createElement("div");
+        banner.className = `unit-banner ${sec.cls}`;
+        banner.innerHTML = `<div><h2>${escapeHtml(t(sec.titleNl, sec.titleZh))}</h2><p>${escapeHtml(t(sec.descNl, sec.descZh))}</p></div><div class="unit-progress-pill">${doneCount} / ${secLevels.length}</div>`;
+        container.appendChild(banner);
+
+        const pathWrap = document.createElement("div");
+        pathWrap.className = "path-wrap";
+        secLevels.forEach((lvl, idx) => {
+          const isDone = !!state.completedLevels[lvl.id];
+          const isUnlocked = state.parentMode || lvl.id <= state.unlockedLevel;
+          const isCurrent = !isDone && isUnlocked && lvl.id === state.unlockedLevel;
+          const stepDiv = document.createElement("div");
+          stepDiv.className = "path-step";
+          stepDiv.style.transform = `translateX(${offsets[lvl.id - 1] || 0}px)`;
+          if (idx > 0) {
+            const conn = document.createElement("div");
+            conn.className = "path-connector" + (state.completedLevels[secLevels[idx - 1].id] ? " done" : "");
+            stepDiv.appendChild(conn);
+          }
+          const row = document.createElement("div");
+          row.className = "node-row";
+          const btn = document.createElement("button");
+          btn.className = "node-btn " + (isDone ? "done" : (isCurrent ? "current" : (isUnlocked ? "current" : "locked")));
+          if (lvl.type === "exam" && !isDone && isUnlocked) btn.classList.add("exam");
+          btn.disabled = !isUnlocked;
+          btn.innerHTML = isUnlocked ? lvl.icon : "🔒";
+          if (isDone) btn.innerHTML += `<span class="node-check">✓</span>`;
+          if (isCurrent) btn.innerHTML += `<span class="start-bubble">${escapeHtml(t("START!", "开始!"))}</span>`;
+          btn.onclick = () => startLevel(lvl.id);
+          row.appendChild(btn);
+          if (isCurrent) {
+            const buddy = document.createElement("div");
+            buddy.className = "robot-buddy"; buddy.textContent = "🤖";
+            row.appendChild(buddy);
+          }
+          stepDiv.appendChild(row);
+          const lbl = document.createElement("div");
+          lbl.className = "node-label";
+          lbl.innerHTML = `<div class="node-title">${escapeHtml(t(lvl.titleNl, lvl.titleZh))}</div><div class="node-sub">${escapeHtml(t(lvl.subNl, lvl.subZh))}</div>`;
+          stepDiv.appendChild(lbl);
+          pathWrap.appendChild(stepDiv);
+        });
+        container.appendChild(pathWrap);
+      });
+    }
+
+    let lesson = null;
+    function getQ(id) { return QUESTIONS.find(x => x.id === id); }
+    function getSB(id) { return SENTENCE_BUILDS.find(x => x.id === id); }
+
+    function buildLevelSteps(lvl) {
+      const steps = [];
+      (lvl.teach || []).forEach(tid => {
+        if (TEACH_CARDS[tid]) steps.push({ kind: "teach", card: TEACH_CARDS[tid] });
+      });
+      if (lvl.type === "exam") {
+        const qs = shuffle(QUESTIONS).slice(0, 12);
+        const sbs = shuffle(SENTENCE_BUILDS).slice(0, 3);
+        qs.forEach(q => steps.push({ kind: "question", q, choicesShuffled: shuffle(q.choices) }));
+        sbs.forEach(sb => steps.push({ kind: "build", sb, bank: shuffle(sb.tokens) }));
+        return steps;
+      }
+      const qs = QUESTIONS.filter(q => (lvl.groups || []).includes(q.group));
+      const sbs = SENTENCE_BUILDS.filter(sb => (lvl.groups || []).includes(sb.group));
+      qs.forEach(q => steps.push({ kind: "question", q, choicesShuffled: shuffle(q.choices) }));
+      sbs.forEach(sb => steps.push({ kind: "build", sb, bank: shuffle(sb.tokens) }));
+      return steps;
+    }
+
+    function startLevel(lvlId) {
+      const lvl = LEVELS.find(l => l.id === lvlId);
+      if (!lvl) return;
+      const steps = buildLevelSteps(lvl);
+      lesson = { lvl, steps, idx: 0, totalInitial: steps.length, answeredCount: 0, wrongFirstTry: 0, missedLog: [], status: "idle", selected: null, builtIndices: [], lastFeedback: null };
+      document.getElementById("map-shell").classList.add("hidden");
+      document.getElementById("lesson-shell").classList.add("active");
+      renderCurrentStep();
+    }
+    function exitLesson() {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      lesson = null;
+      document.getElementById("lesson-shell").classList.remove("active");
+      document.getElementById("map-shell").classList.remove("hidden");
+      renderMap();
+    }
+
+    function renderCurrentStep() {
+      if (!lesson) return;
+      if (lesson.idx >= lesson.steps.length) { renderVictoryScreen(); return; }
+      const step = lesson.steps[lesson.idx];
+      const pct = Math.round((lesson.idx / Math.max(1, lesson.steps.length)) * 100);
+      document.getElementById("duo-bar-fill").style.width = pct + "%";
+      document.getElementById("lesson-counter").textContent = `${lesson.idx + 1} / ${lesson.steps.length}`;
+      const body = document.getElementById("lesson-body");
+      lesson.status = "idle"; lesson.selected = null; lesson.builtIndices = []; lesson.lastFeedback = null;
+
+      if (step.kind === "teach") {
+        const c = step.card;
+        body.innerHTML = `<div class="step-badge">${escapeHtml(t(c.badgeNl, c.badgeZh))}</div>
+          <h1 class="q-title">${tBlock(c.titleNl, c.titleZh)}</h1>
+          <div class="teach-card">${state.lang === "zh" ? c.htmlZh : (state.lang === "nl" ? c.htmlNl : c.htmlNl + "<hr style='border:none;border-top:1px dashed #cbd5e1;margin:10px 0'>" + c.htmlZh)}</div>`;
+      } else if (step.kind === "question") {
+        const q = step.q;
+        let h = `${step.isRetry ? `<div class="step-badge retry">🔁 ${escapeHtml(t("Nog een keer!", "错题重练"))}</div>` : `<div class="step-badge">✍️ ${escapeHtml(t("Kies het juiste antwoord", "选择正确答案"))}</div>`}`;
+        h += `<h1 class="q-title">${tBlock(q.promptNl, q.promptZh)}</h1>`;
+        h += `<div class="choice-grid single-col">`;
+        step.choicesShuffled.forEach((ch, idx) => {
+          h += `<button class="choice-tile" data-idx="${idx}" onclick="selectChoice(${idx})"><span class="tile-num">${idx + 1}</span><span>${escapeHtml(ch.label)}</span></button>`;
+        });
+        h += `</div>`;
+        body.innerHTML = h;
+      } else if (step.kind === "build") {
+        const sb = step.sb;
+        let h = `${step.isRetry ? `<div class="step-badge retry">🔁 ${escapeHtml(t("Nog een keer!", "错题重练"))}</div>` : `<div class="step-badge">🧱 ${escapeHtml(t("Bouw de zin", "拼出完整句子"))}</div>`}`;
+        h += `<h1 class="q-title">${tBlock(sb.promptNl, sb.promptZh)}</h1>`;
+        h += `<div class="sentence-slot" id="sentence-slot"><span style="color:#94a3b8; font-size:0.9rem;">${escapeHtml(t("Tik op de woorden hieronder...", "点击下方词卡按顺序拼句..."))}</span></div>`;
+        h += `<div class="word-bank" id="word-bank">`;
+        step.bank.forEach((tok, i) => { h += `<button class="wb-chip" id="wb-${i}" onclick="pickWord(${i})">${escapeHtml(tok)}</button>`; });
+        h += `</div>`;
+        body.innerHTML = h;
+      }
+      renderFooter();
+    }
+
+    function selectChoice(idx) {
+      if (!lesson || lesson.status !== "idle") return;
+      lesson.selected = idx;
+      document.querySelectorAll(".choice-tile").forEach((el, i) => el.classList.toggle("selected", i === idx));
+      renderFooter();
+    }
+    function pickWord(bankIdx) {
+      if (!lesson || lesson.status !== "idle") return;
+      if (lesson.builtIndices.includes(bankIdx)) return;
+      lesson.builtIndices.push(bankIdx);
+      renderBuildSlot(); renderFooter();
+    }
+    function unpickWord(posIdx) {
+      if (!lesson || lesson.status !== "idle") return;
+      lesson.builtIndices.splice(posIdx, 1);
+      renderBuildSlot(); renderFooter();
+    }
+    function renderBuildSlot() {
+      const step = lesson.steps[lesson.idx], slot = document.getElementById("sentence-slot");
+      if (!slot) return;
+      if (lesson.builtIndices.length === 0) {
+        slot.classList.remove("has-words");
+        slot.innerHTML = `<span style="color:#94a3b8; font-size:0.9rem;">${escapeHtml(t("Tik op de woorden hieronder...", "点击下方词卡按顺序拼句..."))}</span>`;
+      } else {
+        slot.classList.add("has-words");
+        slot.innerHTML = lesson.builtIndices.map((bIdx, pos) => `<button class="wb-chip placed" onclick="unpickWord(${pos})">${escapeHtml(step.bank[bIdx])}</button>`).join("");
+      }
+      step.bank.forEach((_, i) => { const btn = document.getElementById(`wb-${i}`); if (btn) btn.classList.toggle("used", lesson.builtIndices.includes(i)); });
+    }
+
+    function renderFooter() {
+      const footer = document.getElementById("lesson-footer"), inner = document.getElementById("footer-inner");
+      if (!lesson || lesson.idx >= lesson.steps.length) { footer.style.display = "none"; return; }
+      footer.style.display = "block";
+      const step = lesson.steps[lesson.idx];
+      footer.className = "lesson-footer";
+
+      if (step.kind === "teach") {
+        inner.innerHTML = `<div class="fb-text"><div class="fb-title">💡 ${escapeHtml(t("Lees de uitleg rustig door!", "先看懂秘籍再做题！"))}</div></div>
+          <button class="duo-btn" onclick="nextStep()">${escapeHtml(t("BEGREPEN! VERDER", "明白了，开始练习"))}</button>`;
+        return;
+      }
+
+      if (lesson.status === "idle") {
+        const ready = (step.kind === "question" && lesson.selected !== null) || (step.kind === "build" && lesson.builtIndices.length > 0);
+        inner.innerHTML = `<div class="fb-text"></div><button class="duo-btn" ${ready ? "" : "disabled"} onclick="checkCurrentStep()">${escapeHtml(t("CONTROLEER", "检查答案"))}</button>`;
+      } else {
+        const ok = lesson.status === "ok";
+        footer.classList.add(ok ? "ok" : "err");
+        const fb = lesson.lastFeedback || { title: "", detail: "", why: "" };
+        inner.innerHTML = `<div class="fb-text">
+            <div class="fb-title">${escapeHtml(fb.title)}</div>
+            <div class="fb-detail">${escapeHtml(fb.detail)}</div>
+            ${fb.why ? `<div class="fb-why">${escapeHtml(fb.why)}</div>` : ""}
+          </div>
+          <button class="duo-btn ${ok ? "" : "red"}" onclick="nextStep()">${escapeHtml(t("DOORGAAN", "继续"))}</button>`;
+      }
+    }
+
+    function checkCurrentStep() {
+      const step = lesson.steps[lesson.idx];
+      if (lesson.status !== "idle") return;
+      if (step.kind === "question") {
+        const q = step.q, chosen = step.choicesShuffled[lesson.selected];
+        const ok = chosen.label === q.answer;
+        document.querySelectorAll(".choice-tile").forEach((el, i) => {
+          el.disabled = true;
+          const lbl = step.choicesShuffled[i].label;
+          if (lbl === q.answer) el.classList.add("correct");
+          else if (i === lesson.selected && !ok) el.classList.add("wrong");
+        });
+        const why = ok ? t(q.ruleNl, q.ruleZh) : `${t(chosen.wrongNl || "", chosen.wrongZh || "")} 💡 ${t(q.ruleNl, q.ruleZh)}`;
+        handleRecord(step, ok, q.promptNl, q.answer, why);
+      } else if (step.kind === "build") {
+        const sb = step.sb;
+        const userAns = lesson.builtIndices.map(i => sb.tokens[i]).join(" ");
+        const ok = userAns === sb.answer;
+        if (ok) speakNl(sb.answer);
+        handleRecord(step, ok, sb.promptNl, sb.answer, t(sb.ruleNl, sb.ruleZh));
+      }
+    }
+
+    function handleRecord(step, ok, label, answer, why) {
+      lesson.status = ok ? "ok" : "err";
+      lesson.answeredCount++;
+      if (!ok && !step.isRetry) {
+        lesson.wrongFirstTry++;
+        lesson.missedLog.push({ label, answer, why });
+        lesson.steps.push({ ...step, isRetry: true });
+      }
+      playTone(ok ? "ok" : "err");
+      lesson.lastFeedback = {
+        title: ok ? t("Helemaal goed! ✨", "完全正确！✨") : t("Bijna! Let op de uitleg:", "差一点！看解析："),
+        detail: ok ? `${t("Antwoord:", "答案：")} ${answer}` : `${t("Juiste antwoord:", "正确答案：")} ${answer}`,
+        why
+      };
+      renderFooter();
+    }
+
+    function nextStep() { if (!lesson) return; lesson.idx++; renderCurrentStep(); }
+
+    function renderVictoryScreen() {
+      document.getElementById("duo-bar-fill").style.width = "100%";
+      document.getElementById("lesson-counter").textContent = "✓";
+      document.getElementById("lesson-footer").style.display = "none";
+      playTone("win");
+      const lvl = lesson.lvl;
+      const earnedXp = lvl.type === "exam" ? 50 : 25;
+      state.xp += earnedXp; state.streak++; state.completedLevels[lvl.id] = true;
+      if (state.unlockedLevel <= lvl.id && lvl.id < LEVELS.length) state.unlockedLevel = lvl.id + 1;
+      healUnlockedLevel();
+      const total = Math.max(1, lesson.totalInitial);
+      const cijfer = Math.max(1, Math.min(10, 1 + ((total - lesson.wrongFirstTry) / total) * 9)).toFixed(1);
+      if (lvl.type === "exam" && (!state.bestCijfer || parseFloat(cijfer) > parseFloat(state.bestCijfer))) state.bestCijfer = cijfer;
+      saveState(true);
+
+      let html = `<div class="victory-box">
+        <div style="font-size:3.5rem;">🎉</div>
+        <h1 class="q-title">${escapeHtml(t("Level gehaald!", "闯关成功！"))}</h1>
+        <p class="q-sub">${escapeHtml(t(lvl.titleNl, lvl.titleZh))} · +${earnedXp} XP</p>
+        ${lvl.type === "exam" ? `<div class="cijfer-circle">${cijfer}<span>CIJFER</span></div>` : ""}
+        <div style="margin:18px 0;"><button class="duo-btn" onclick="exitLesson()">${escapeHtml(t("TERUG NAAR KAART", "返回地图"))}</button></div>`;
+      if (lesson.missedLog.length > 0) {
+        html += `<div class="review-list"><strong>📌 ${escapeHtml(t("Even herhalen:", "错题回顾："))}</strong>`;
+        lesson.missedLog.forEach(m => {
+          html += `<div class="review-item"><b>${escapeHtml(m.label)}</b><br/>✅ ${escapeHtml(m.answer)}<br/><span style="color:#64748b">${escapeHtml(m.why)}</span></div>`;
+        });
+        html += `</div>`;
+      }
+      html += `</div>`;
+      document.getElementById("lesson-body").innerHTML = html;
+    }
+
+    function openGuide() {
+      document.getElementById("guide-modal-title").textContent = t("📘 Nederlandse Signaalwoorden — Uitleg", "📘 荷兰语信号词与祈使句秘籍");
+      document.getElementById("btn-guide-close").textContent = t("Begrepen!", "知道了！");
+      const body = document.getElementById("guide-modal-body");
+      body.innerHTML = GUIDE_SECTIONS.map(sec => {
+        const content = state.lang === "zh" ? sec.htmlZh : (state.lang === "nl" ? sec.htmlNl : sec.htmlNl + "<hr style='border:none;border-top:1px dashed #cbd5e1;margin:8px 0'>" + sec.htmlZh);
+        return `<div class="guide-sec"><h3>${escapeHtml(t(sec.titleNl, sec.titleZh))}</h3>${content}</div>`;
+      }).join("");
+      document.getElementById("guide-modal").classList.add("open");
+    }
+    function closeGuide() { document.getElementById("guide-modal").classList.remove("open"); }
+
+    loadState(); renderMap(); syncCloudPull();
+  </script>
+</body>
+</html>
