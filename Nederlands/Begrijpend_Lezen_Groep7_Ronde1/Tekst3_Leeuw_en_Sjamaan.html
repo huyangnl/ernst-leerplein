@@ -134,7 +134,9 @@
         { nl: "edelmoedig", zh: "高尚慷慨的" },
         { nl: "de droogte", zh: "干旱" },
         { nl: "de voorraad", zh: "储备 / 存货" },
-        { nl: "een gulle gift", zh: "一份慷慨的礼物" }
+        { nl: "een gulle gift", zh: "一份慷慨的礼物" },
+        { nl: "de heerser", zh: "统治者" },
+        { nl: "verzwakt", zh: "虚弱的" }
       ],
       questions: [
         { id: "q1", group: "g1", promptNl: "Hoe gedroeg de leeuw zich voordat de droogte uitbrak?", promptZh: "干旱发生前，狮子平时是怎么表现的？",
@@ -207,6 +209,36 @@
             { label: "Tenzij (= behalve als)", wrongNl: "", wrongZh: "" },
             { label: "Mits (= alleen als)", wrongNl: "'Mits' betekent 'alleen als', niet 'behalve'.", wrongZh: "mits 是“只要”，不是“除了”。" }
           ], answer: "Tenzij (= behalve als)", ruleNl: "Goed gekoppeld! 'Tenzij' betekent 'behalve als'.", ruleZh: "联想记忆：tenzij = behalve als（除非/除了……情况）。" }
+        { id: "q4b", group: "g1", promptNl: "Waarom was de leeuw aan het eind zo verzwakt (regel 26–28)?", promptZh: "为什么狮子最后变得那么虚弱（第26–28行）？",
+          choices: [
+            { label: "Omdat hij al dagen niet had gedronken en niks van zijn voorraad water had bewaard.", wrongNl: "", wrongZh: "" },
+            { label: "Omdat de sjamaan al het water had opgegeten.", wrongNl: "De sjamaan had juist zijn allerlaatste water bewaard in een schaaltje en gaf het aan de leeuw!", wrongZh: "萨满把最后一点水盛在碗里留着，并送给了狮子！" }
+          ], answer: "Omdat hij al dagen niet had gedronken en niks van zijn voorraad water had bewaard.", ruleNl: "Regel 27–28: niks van zijn voorraad water bewaard.", ruleZh: "第27–28行：狮子没留一点储水，好几天没喝水。" },
+        { id: "q8b", group: "g2", promptNl: "Welk groot verschil zagen de olifanten en gazelles elke dag tussen de mensen en de leeuw?", promptZh: "大象和羚羊每天看到人类和狮子之间有什么巨大反差？",
+          choices: [
+            { label: "De mensen leefden in liefde samen, terwijl de leeuw alle dieren voor zijn karretje spande.", wrongNl: "", wrongZh: "" },
+            { label: "De mensen vochten elke dag en de leeuw hielp iedereen.", wrongNl: "Lees regel 15–17: mensen leefden in liefde samen; de leeuw spande dieren voor zijn karretje!", wrongZh: "第15–17行：人类相亲相爱，而狮子只顾利用所有动物。" }
+          ], answer: "De mensen leefden in liefde samen, terwijl de leeuw alle dieren voor zijn karretje spande.", ruleNl: "Regel 15–17 toont het contrast tussen het vredelievende dorp en de luie leeuw.", ruleZh: "第15–17行对比了和平的村庄和自私的狮子。" },
+        { id: "q11b", group: "g3", promptNl: "Wat betekent 'iemand wat werk uit handen nemen' (regel 12–13)?", promptZh: "第12–13行的 werk uit handen nemen 是什么意思？",
+          choices: [
+            { label: "Iemand helpen door zijn klusjes/werk over te nemen.", wrongNl: "", wrongZh: "" },
+            { label: "Iemands spullen stelen.", wrongNl: "De mensen waren blij om de oude sjamaan te helpen!", wrongZh: "不是偷东西，而是主动分担工作帮他！" }
+          ], answer: "Iemand helpen door zijn klusjes/werk over te nemen.", ruleNl: "'Werk uit handen nemen' = een taak voor iemand anders doen om te helpen.", ruleZh: "固定表达：帮别人分担活儿。" },
+        { id: "q11c", group: "g3", promptNl: "Wat is het tegenovergestelde van 'vredelievend' (regel 8)?", promptZh: "第8行 vredelievend（爱好和平的）的反义词是什么？",
+          choices: [
+            { label: "Agressief / ruziemakend", wrongNl: "", wrongZh: "" },
+            { label: "Rustig en aardig", wrongNl: "Rustig en aardig betekent juist ongeveer hetzelfde als vredelievend!", wrongZh: "安静友善和 vredelievend 是近义词，反义词是好斗/爱吵架。" }
+          ], answer: "Agressief / ruziemakend", ruleNl: "Vredelievend = houdt van vrede en rust.", ruleZh: "vredelievend = 爱好和平的。" },
+        { id: "q13b", group: "g4", promptNl: "'Als hij water moest halen, dan strompelde hij naar de rivier.' (r.10–11) Wat is 'Als' hier?", promptZh: "第10–11行“Als hij water moest halen, dan...”里的 Als 表示什么？",
+          choices: [
+            { label: "Signaalwoord van tijd/herhaling (= telkens wanneer).", wrongNl: "", wrongZh: "" },
+            { label: "Signaalwoord van voorbeeld (= zoals).", wrongNl: "Je kunt 'Als' hier vervangen door 'Wanneer', dus het is tijd!", wrongZh: "这里可以用 wanneer 替换，表示“每当……的时候”。" }
+          ], answer: "Signaalwoord van tijd/herhaling (= telkens wanneer).", ruleNl: "'Als' = wanneer (in de verleden tijd: 'als hij moest halen, dan strompelde hij').", ruleZh: "这里的 als = wanneer（每当……时）。" },
+        { id: "q13c", group: "g4", promptNl: "'Ten slotte vertelde hij ook altijd de mooiste verhalen.' (r.13–14) Wat is 'Ten slotte'?", promptZh: "第13–14行的 Ten slotte 是什么信号词？",
+          choices: [
+            { label: "Opsomming / afsluiting (= als laatste punt).", wrongNl: "", wrongZh: "" },
+            { label: "Oorzaak (= omdat).", wrongNl: "'Ten slotte' sluit een opsomming van redenen/punten af.", wrongZh: "ten slotte 表示列举的最后一点（“最后/此外”），不是原因。" }
+          ], answer: "Opsomming / afsluiting (= als laatste punt).", ruleNl: "'Ten slotte' = tot slot / als laatste (met inversie: 'vertelde hij').", ruleZh: "ten slotte = 最后（倒装 vertelde hij）。" }
       ],
       builds: [
         { id: "sb1", group: "g4", promptNl: "Bouw de zin uit Tekst 3: 因为找不到水了，动物们离开了。", promptZh: "拼出原因句（注意从句动词放末尾 + 主句倒装）：",
@@ -216,7 +248,15 @@
         { id: "sb2", group: "g4", promptNl: "Bouw de zin uit Tekst 3: 当干旱爆发时，河里的水都消失了。", promptZh: "拼出时间句：",
           tokens: ["Toen", "er", "een", "droogte", "uitbrak,", "verdween", "al", "het", "water."],
           answer: "Toen er een droogte uitbrak, verdween al het water.",
-          ruleNl: "'Toen' begint een bijzin (uitbrak achteraan), gevolgd door inversie ('verdween al het water').", ruleZh: "Toen 引导从句放句首，后面主句倒装（verdween al het water）。" }
+          ruleNl: "'Toen' begint een bijzin (uitbrak achteraan), gevolgd door inversie ('verdween al het water').", ruleZh: "Toen 引导从句放句首，后面主句倒装（verdween al het water）。" },
+        { id: "sb3", group: "g4", promptNl: "Bouw de zin uit Tekst 3: 尽管如此，人们依然互相分享。", promptZh: "拼出转折句（Toch + 倒装）：",
+          tokens: ["Toch", "bleven", "de", "mensen", "delen", "en", "hielpen", "ze", "elkaar."],
+          answer: "Toch bleven de mensen delen en hielpen ze elkaar.",
+          ruleNl: "'Toch' vooraan -> inversie ('bleven de mensen')!", ruleZh: "Toch 放句首，主句倒装：bleven de mensen！" },
+        { id: "sb4", group: "g4", promptNl: "Bouw de zin uit Tekst 3: 狮子把年迈虚弱的萨满背在了背上。", promptZh: "拼出句子：",
+          tokens: ["De", "leeuw", "tilde", "de", "oude", "sjamaan", "op", "zijn", "rug."],
+          answer: "De leeuw tilde de oude sjamaan op zijn rug.",
+          ruleNl: "Hoofdzin: Onderwerp + PV ('tilde') + lijdend voorwerp + plaats.", ruleZh: "主语 + 动词 + 宾语 + 地点。" }
       ],
       levels: [
         { id: 1, icon: "🦁", titleNl: "Verhaal & Woordenschat", titleZh: "第1关：故事理解与核心词", subNl: "Tekst lezen + 6 kernwoorden", subZh: "读故事 + 词汇配对 + 4题", showRead: true, teach: ["t3_woorden"], hasMatch: true, groups: ["g1"] },

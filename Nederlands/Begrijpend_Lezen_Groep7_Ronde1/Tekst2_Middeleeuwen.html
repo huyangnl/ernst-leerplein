@@ -110,7 +110,9 @@
         { nl: "de welvaart", zh: "富裕 / 繁荣" },
         { nl: "minstrelen", zh: "巡回吟游诗人" },
         { nl: "analfabeten", zh: "文盲（不会读写）" },
-        { nl: "monnikenwerk", zh: "极其耗时费力的精细活" }
+        { nl: "monnikenwerk", zh: "极其耗时费力的精细活" },
+        { nl: "de schildknaap", zh: "骑士随从" },
+        { nl: "het personeel", zh: "仆人 / 工作人员" }
       ],
       questions: [
         { id: "q1", group: "g1", promptNl: "Wat betekende het als je in de middeleeuwen van adel was?", promptZh: "在中世纪，“属于贵族（van adel）”意味着什么？",
@@ -190,6 +192,41 @@
             { label: "Opsomming / toevoeging (= daarnaast / ook nog).", wrongNl: "", wrongZh: "" },
             { label: "Tegenstelling (= maar).", wrongNl: "'Bovendien' voegt iets extra's toe (op hetzelfde onderwerp), het is geen tegenstelling.", wrongZh: "bovendien 表示递进补充（“此外/而且”），不是转折。" }
           ], answer: "Opsomming / toevoeging (= daarnaast / ook nog).", ruleNl: "'Bovendien' = daarnaast / ook nog (en let op de inversie: 'was er').", ruleZh: "bovendien = 此外/而且，放句首后要倒装（was er）。" }
+        { id: "q4b", group: "g1", promptNl: "Wat gebeurde er als de heer doodging?", promptZh: "如果领主（de heer）去世了，土地会怎么样？",
+          choices: [
+            { label: "Dan werd de grond eigendom van zijn kinderen.", wrongNl: "", wrongZh: "" },
+            { label: "Dan kregen de boeren al het land.", wrongNl: "De tekst zegt: 'Ging de heer dood dan werd de grond eigendom van zijn kinderen.'", wrongZh: "土地归他的孩子们所有，不是给农民。" }
+          ], answer: "Dan werd de grond eigendom van zijn kinderen.", ruleNl: "Kopje 'Adel': grond ging over naar zijn kinderen.", ruleZh: "土地由领主的子女继承。" },
+        { id: "q8b", group: "g2", promptNl: "Waar ging een jongen van adel wonen toen hij op zijn 7e page werd?", promptZh: "贵族男孩7岁当侍童（page）时，要去哪里住？",
+          choices: [
+            { label: "Bij een andere heer.", wrongNl: "", wrongZh: "" },
+            { label: "In een klooster bij de monniken.", wrongNl: "Lees 'Jongens van adel': 'Ze gingen dan bij een andere heer wonen.'", wrongZh: "原文写着“他们去另一位领主家里住”。" }
+          ], answer: "Bij een andere heer.", ruleNl: "Page op 7e -> wonen bij een andere heer (wapens en paarden verzorgen).", ruleZh: "7岁起去另一位领主家学习照料马匹和使用武器。" },
+        { id: "q8c", group: "g2", promptNl: "Wanneer kon een jongen van adel tot ridder worden geslagen?", promptZh: "贵族男孩什么时候才能受封成为骑士（ridder）？",
+          choices: [
+            { label: "Pas vanaf 20 jaar (als hij eigen wapens had en zich heldhaftig had gedragen).", wrongNl: "", wrongZh: "" },
+            { label: "Al meteen op zijn 7e verjaardag.", wrongNl: "Op zijn 7e werd hij page, op zijn 15e schildknaap, en pas vanaf 20 jaar ridder!", wrongZh: "7岁只是侍童，15岁随从，20岁才有机会受封骑士！" }
+          ], answer: "Pas vanaf 20 jaar (als hij eigen wapens had en zich heldhaftig had gedragen).", ruleNl: "Pas als hij 20 werd kreeg hij eigen wapens en kon hij ridder worden geslagen.", ruleZh: "20岁拿到自己的武器并且表现英勇后，才能由领主封为骑士。" },
+        { id: "q12b", group: "g3", promptNl: "Wie waren de ENIGEN in de middeleeuwen die konden lezen en schrijven?", promptZh: "中世纪唯一会读书写字的是哪类人？",
+          choices: [
+            { label: "De monniken", wrongNl: "", wrongZh: "" },
+            { label: "De ridders en minstrelen", wrongNl: "Zelfs de meeste mensen van adel konden niet lezen en schrijven!", wrongZh: "连大多数贵族都不会读写，只有修道士（monniken）会！" }
+          ], answer: "De monniken", ruleNl: "Laatste alinea: 'De monniken waren de enigen van hun tijd die dat konden.'", ruleZh: "最后一段：修道士是当时唯一会读写的人。" },
+        { id: "q12c", group: "g3", promptNl: "Waarmee schreven de monniken hun boeken over?", promptZh: "修道士用什么工具抄写书籍？",
+          choices: [
+            { label: "Met een ganzenveer en inkt.", wrongNl: "", wrongZh: "" },
+            { label: "Met een drukpers en balpen.", wrongNl: "In de middeleeuwen waren er nog geen balpennen; ze gebruikten een ganzenveer en inkt!", wrongZh: "他们用的是鹅毛笔（ganzenveer）和墨水（inkt）。" }
+          ], answer: "Met een ganzenveer en inkt.", ruleNl: "Laatste alinea: 'met een ganzenveer en inkt.'", ruleZh: "用鹅毛笔和墨水抄书。" },
+        { id: "q14b", group: "g4", promptNl: "'Wanneer ze volwassen waren en getrouwd, werden ze vaak vrouwe.' Wat is 'Wanneer' hier?", promptZh: "句子里的 Wanneer 是什么信号词？",
+          choices: [
+            { label: "Signaalwoord van tijd (ook wel 'als' in de betekenis van tijd).", wrongNl: "", wrongZh: "" },
+            { label: "Signaalwoord van oorzaak.", wrongNl: "'Wanneer' geeft een tijdstip aan, geen oorzaak.", wrongZh: "wanneer 表示时间（“当……的时候”），不是原因。" }
+          ], answer: "Signaalwoord van tijd (ook wel 'als' in de betekenis van tijd).", ruleNl: "'Wanneer' = tijd (en maakt een bijzin: PV 'waren' achteraan).", ruleZh: "wanneer = 时间连词，引导从句。" },
+        { id: "q14c", group: "g4", promptNl: "'Dit land werd bewerkt door de boeren.' Waarom staat hier 'door'?", promptZh: "“Dit land werd bewerkt door de boeren.”里的 door 是原因信号词吗？",
+          choices: [
+            { label: "Nee! Het is een passieve zin (lijdende vorm: door wie werd het land bewerkt?).", wrongNl: "", wrongZh: "" },
+            { label: "Ja, het is altijd een signaalwoord van middel.", wrongNl: "Pas op! Bij 'werd bewerkt door...' (= passieve zin) geeft 'door' aan WIE iets doet!", wrongZh: "小心！werd bewerkt door... 是被动句，表示“被农民耕种”！" }
+          ], answer: "Nee! Het is een passieve zin (lijdende vorm: door wie werd het land bewerkt?).", ruleNl: "Herken de passieve zin: 'werd + voltooid deelwoord + door'!", ruleZh: "识别被动句：werd + 过去分词 + door（被……）！" }
       ],
       builds: [
         { id: "sb1", group: "g4", promptNl: "Bouw de zin (voorwaarde zonder 'als'): 如果领主去世，土地就归他的孩子们。", promptZh: "拼出无 als 的条件句：",
@@ -199,7 +236,15 @@
         { id: "sb2", group: "g4", promptNl: "Bouw de zin: 只有修道士会读写。", promptZh: "拼出句子：",
           tokens: ["De", "monniken", "waren", "de", "enigen", "die", "dat", "konden."],
           answer: "De monniken waren de enigen die dat konden.",
-          ruleNl: "Betrekkelijke bijzin met 'die': het werkwoord ('konden') staat achteraan.", ruleZh: "关系从句 die dat konden，动词放末尾。" }
+          ruleNl: "Betrekkelijke bijzin met 'die': het werkwoord ('konden') staat achteraan.", ruleZh: "关系从句 die dat konden，动词放末尾。" },
+        { id: "sb3", group: "g4", promptNl: "Bouw de zin uit Tekst 2: 现在荷兰所有孩子都去上学。", promptZh: "拼出句子（注意现在时和语序）：",
+          tokens: ["Tegenwoordig", "gaan", "alle", "kinderen", "in", "Nederland", "naar", "school."],
+          answer: "Tegenwoordig gaan alle kinderen in Nederland naar school.",
+          ruleNl: "Tijd ('Tegenwoordig') vooraan -> inversie ('gaan alle kinderen')!", ruleZh: "时间状语 Tegenwoordig 放句首，后面主句倒装：gaan alle kinderen！" },
+        { id: "sb4", group: "g4", promptNl: "Bouw de zin (Passieve zin): 这片土地由农民耕种。", promptZh: "拼出被动句：",
+          tokens: ["Dit", "land", "werd", "door", "de", "boeren", "bewerkt."],
+          answer: "Dit land werd door de boeren bewerkt.",
+          ruleNl: "Passieve zin in de verleden tijd: 'werd ... bewerkt'.", ruleZh: "过去时被动句：werd ... bewerkt。" }
       ],
       levels: [
         { id: 1, icon: "🏰", titleNl: "Adel, Boeren & Woorden", titleZh: "第1关：贵族、农民与词汇", subNl: "Tekst lezen + 6 kernwoorden", subZh: "读原文 + 词汇配对 + 4题", showRead: true, teach: ["t2_woorden"], hasMatch: true, groups: ["g1"] },

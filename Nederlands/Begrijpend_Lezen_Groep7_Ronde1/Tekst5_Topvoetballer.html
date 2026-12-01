@@ -107,7 +107,9 @@
         { nl: "de academie", zh: "足球学院（足校）" },
         { nl: "de competitie", zh: "联赛 / 竞赛" },
         { nl: "geen garantie", zh: "没有保证" },
-        { nl: "een uitzondering", zh: "例外 / 极少数" }
+        { nl: "een uitzondering", zh: "例外 / 极少数" },
+        { nl: "opvallen", zh: "脱颖而出 / 引人注目" },
+        { nl: "afvallen", zh: "被淘汰 / 落选" }
       ],
       questions: [
         { id: "q1", group: "g1", promptNl: "Wat is volgens een topvoetballer in alinea G nog belangrijker dan talent?", promptZh: "根据 G 段一位顶级球员的话，什么比天赋（talent）甚至更重要？",
@@ -169,6 +171,38 @@
             { label: "Maar / toch (tegenstelling).", wrongNl: "", wrongZh: "" },
             { label: "Daarom (gevolg).", wrongNl: "'Echter' geeft een tegenstelling aan, net als 'maar'!", wrongZh: "echter 表示转折（= maar，“然而/不过”）。" }
           ], answer: "Maar / toch (tegenstelling).", ruleNl: "'Echter' = maar (schrijftaalwoord voor tegenstelling).", ruleZh: "echter 是书面语转折词（相当于 maar）。" }
+        { id: "q4b", group: "g1", promptNl: "Wat is het goede nieuws als je toch afvalt op de voetbalschool (alinea B)?", promptZh: "如果在足球学校不幸被淘汰，还有什么好消息（B 段）？",
+          choices: [
+            { label: "Je hebt al veel nuttige dingen geleerd, waardoor je later in een ander beroep succesvol kunt zijn.", wrongNl: "", wrongZh: "" },
+            { label: "Je mag nooit meer een andere opleiding doen.", wrongNl: "Alinea B zegt dat je dan een andere opleiding gaat volgen en veel nuttige dingen hebt geleerd!", wrongZh: "B 段说你可以去读其他专业，而且学到的有用东西对以后工作也很有帮助。" }
+          ], answer: "Je hebt al veel nuttige dingen geleerd, waardoor je later in een ander beroep succesvol kunt zijn.", ruleNl: "Alinea B: 'Dat zorgt er ook voor dat je later in je werk succesvol kunt zijn.'", ruleZh: "B 段：在足校学到的好习惯会让你将来在其他工作中也取得成功。" },
+        { id: "q7b", group: "g2", promptNl: "Waarom hoort alinea F ('Voetbalscholen') DIRECT ná alinea A ('Ontdekt worden')?", promptZh: "为什么 F 段（足球学校）必须紧跟在 A 段（被球探发掘）后面？",
+          choices: [
+            { label: "Omdat A eindigt met 'naar een voetbalschool gaan', en F meteen begint met 'Voetbalscholen...'!", wrongNl: "", wrongZh: "" },
+            { label: "Omdat F begint met 'Tot slot'.", wrongNl: "'Tot slot' staat in alinea C, niet in F.", wrongZh: "Tot slot 是 C 段，不是 F 段。" }
+          ], answer: "Omdat A eindigt met 'naar een voetbalschool gaan', en F meteen begint met 'Voetbalscholen...'!", ruleNl: "A: '...naar een voetbalschool gaan.' -> F: 'Voetbalscholen / Op zo'n school...'", ruleZh: "A 段末尾刚引出“足球学校”，F 段立刻承接展开讲解！" },
+        { id: "q7c", group: "g2", promptNl: "Waarom hoort alinea B ('Succes') DIRECT ná F en vóór C?", promptZh: "为什么 B 段（成功）排在 F 段之后、C 段之前？",
+          choices: [
+            { label: "B pakt 'Het volgen van de voetbalschool' uit F op, en C ('Tot slot') sluit altijd als laatste af.", wrongNl: "", wrongZh: "" },
+            { label: "Omdat B het begin van het hele verhaal is.", wrongNl: "In B staat 'echter' (= maar) over de voetbalschool, dus die moet eerst uitgelegd zijn!", wrongZh: "B 段用 echter（然而）承接前面的足球学校，不可能放开头。" }
+          ], answer: "B pakt 'Het volgen van de voetbalschool' uit F op, en C ('Tot slot') sluit altijd als laatste af.", ruleNl: "Zo werkt alinea's ordenen: kijk altijd naar het eerste en laatste woord van elke alinea!", ruleZh: "段落排序技巧：紧盯每段开头和结尾的衔接词！" },
+        { id: "q9b", group: "g3", promptNl: "Welke zin is GEEN gebiedende wijs?", promptZh: "以下哪一句**不是**祈使句（gebiedende wijs）？",
+          choices: [
+            { label: "Slechts enkele jongens en meiden bereiken de top.", wrongNl: "", wrongZh: "" },
+            { label: "Ga naar de talentendagen bij jou in de buurt.", wrongNl: "Dit is wel gebiedende wijs (begint met stam 'Ga', geen onderwerp).", wrongZh: "这是祈使句（动词词干 Ga 开头，无主语）。" },
+            { label: "Word lid van een voetbalclub.", wrongNl: "Dit is wel gebiedende wijs (stam 'Word', geen onderwerp).", wrongZh: "这是祈使句（动词词干 Word 开头，无主语）。" }
+          ], answer: "Slechts enkele jongens en meiden bereiken de top.", ruleNl: "'Slechts enkele jongens en meiden' is een gewoon onderwerp -> gewone zin!", ruleZh: "这句有明确主语“极少数男孩女孩”，是普通陈述句。" },
+        { id: "q9c", group: "g3", promptNl: "Kies de juiste gebiedende wijs: '______ erop dat je op tijd komt!' (werkwoord: letten)", promptZh: "选择正确的祈使句动词形式：“注意按时到！”（动词 letten）",
+          choices: [
+            { label: "Let", wrongNl: "", wrongZh: "" },
+            { label: "Lett", wrongNl: "In het Nederlands eindigt een woord nooit op dubbele 'tt'!", wrongZh: "荷兰语单词末尾不会写两个 tt！" },
+            { label: "Letten", wrongNl: "'Letten' is het hele werkwoord; gebiedende wijs gebruikt de stam ('Let').", wrongZh: "letten 是动词原形，祈使句要用词干 Let。" }
+          ], answer: "Let", ruleNl: "Stam van 'letten' = 'let' (ik let).", ruleZh: "letten 的词干是 let。" },
+        { id: "q11b", group: "g4", promptNl: "'Ga daarvoor naar de talentendagen' (A). Wat betekent 'daarvoor' hier?", promptZh: "A 段里“Ga daarvoor naar de talentendagen”的 daarvoor 是什么意思？",
+          choices: [
+            { label: "Om dat te bereiken (om ontdekt te worden).", wrongNl: "", wrongZh: "" },
+            { label: "Op de plek vóór de deur.", wrongNl: "'Daarvoor' verwijst hier naar het doel uit de vorige zin ('als je ontdekt wilt worden')!", wrongZh: "daarvoor 这里指代前一句的目标（“为了那个目的/为了被发掘”）！" }
+          ], answer: "Om dat te bereiken (om ontdekt te worden).", ruleNl: "'Daarvoor' = voor dat doel (verwijswoord naar de zin ervoor).", ruleZh: "daarvoor = 为了那个目的。" }
       ],
       builds: [
         { id: "sb1", group: "g4", promptNl: "Bouw de zin uit Tekst 5 (Vraagzin-voorwaarde): 如果你不做作业，训练就不欢迎你。", promptZh: "拼出条件句：",
@@ -178,7 +212,15 @@
         { id: "sb2", group: "g4", promptNl: "Bouw de zin (Gebiedende wijs): 每周至少在你的俱乐部训练三次。", promptZh: "拼出祈使句：",
           tokens: ["Train", "iedere", "week", "zeker", "drie", "keer", "bij", "je", "club."],
           answer: "Train iedere week zeker drie keer bij je club.",
-          ruleNl: "Gebiedende wijs begint met de stam ('Train') zonder onderwerp.", ruleZh: "祈使句以动词词干 Train 开头，没有主语。" }
+          ruleNl: "Gebiedende wijs begint met de stam ('Train') zonder onderwerp.", ruleZh: "祈使句以动词词干 Train 开头，没有主语。" },
+        { id: "sb3", group: "g4", promptNl: "Bouw de zin uit Tekst 5: 去你附近的选拔日吧。", promptZh: "拼出祈使句：",
+          tokens: ["Ga", "naar", "de", "talentendagen", "bij", "jou", "in", "de", "buurt."],
+          answer: "Ga naar de talentendagen bij jou in de buurt.",
+          ruleNl: "Gebiedende wijs: stam 'Ga' + plaats.", ruleZh: "祈使句：词干 Ga + 地点。" },
+        { id: "sb4", group: "g4", promptNl: "Bouw de zin uit Tekst 5: 如果你被发现了，就可以去足球学校。", promptZh: "拼出条件句（als + 倒装）：",
+          tokens: ["Als", "je", "ontdekt", "wordt,", "kun", "je", "naar", "een", "voetbalschool", "gaan."],
+          answer: "Als je ontdekt wordt, kun je naar een voetbalschool gaan.",
+          ruleNl: "Bijzin met 'Als' vooraan -> inversie in hoofdzin ('kun je')!", ruleZh: "Als 从句放句首，后面主句倒装：kun je！" }
       ],
       levels: [
         { id: 1, icon: "⚽", titleNl: "Voetbalwereld & Woorden", titleZh: "第1关：足球世界与核心词", subNl: "Tekst lezen + 6 kernwoorden", subZh: "读文章 + 词汇配对 + 4题", showRead: true, teach: ["t5_woorden"], hasMatch: true, groups: ["g1"] },

@@ -127,7 +127,9 @@
         { nl: "ontwikkelen", zh: "培养 / 发展" },
         { nl: "scheppen", zh: "创造 / 创作" },
         { nl: "ongedwongen", zh: "自由放松地" },
-        { nl: "doorzetten", zh: "坚持不懈" }
+        { nl: "doorzetten", zh: "坚持不懈" },
+        { nl: "het meesterwerk", zh: "杰作 / 名作" },
+        { nl: "de uitvinding", zh: "发明" }
       ],
       questions: [
         { id: "q1", group: "g1", promptNl: "Oriëntatievraag: 'Hij was een uit_ _ _ _ _r, een k_ _ _ _ _naar en een creatievel_ _ _.'", promptZh: "课前热身题：补全关于达芬奇的三个身份词：",
@@ -187,6 +189,41 @@
             { label: "Doel (waarvoor kun je creativiteit gebruiken?).", wrongNl: "", wrongZh: "" },
             { label: "Oorzaak.", wrongNl: "'Om...te' geeft altijd een doel aan!", wrongZh: "om...te 表示目的。" }
           ], answer: "Doel (waarvoor kun je creativiteit gebruiken?).", ruleNl: "'Om ... te' = doel!", ruleZh: "om ... te = 表示目的。" }
+        { id: "q3b", group: "g1", promptNl: "Welk beroemd schilderij van Da Vinci wordt als voorbeeld genoemd in regel 16?", promptZh: "第16行提到了达芬奇哪幅著名画作作为例子？",
+          choices: [
+            { label: "De Mona Lisa", wrongNl: "", wrongZh: "" },
+            { label: "De Nachtwacht", wrongNl: "De Nachtwacht is van Rembrandt; regel 16 noemt 'De Mona Lisa'!", wrongZh: "《夜巡》是伦勃朗的，第16行举的例子是《蒙娜丽莎（De Mona Lisa）》。" }
+          ], answer: "De Mona Lisa", ruleNl: "Regel 16: 'De Mona Lisa is hier een voorbeeld van.'", ruleZh: "第16行：蒙娜丽莎就是代表作之一。" },
+        { id: "q3c", group: "g1", promptNl: "Wat is volgens de laatste alinea (r.31–34) naast talent nog meer nodig voor succes?", promptZh: "根据最后一段（第31–34行），除了天赋之外，成功还需要什么？",
+          choices: [
+            { label: "Veel oefenen en blijven doorzetten.", wrongNl: "", wrongZh: "" },
+            { label: "Een magische eigenschap die alleen beroemde kunstenaars hebben.", wrongNl: "Regel 33–34 zegt juist dat creativiteit GEEN magische eigenschap is!", wrongZh: "第33–34行专门反驳说创造力不是少数艺术家才有的魔法。" }
+          ], answer: "Veel oefenen en blijven doorzetten.", ruleNl: "Regel 31–32: 'Je zult veel moeten oefenen en blijven doorzetten.'", ruleZh: "第31–32行：必须多加练习并坚持不懈。" },
+        { id: "q6b", group: "g2", promptNl: "Wat moet je volgens tip 2 doen als je een goed idee hebt?", promptZh: "根据第2条建议，有了好点子时应该怎么做？",
+          choices: [
+            { label: "Er aandacht aan geven, onthouden en opschrijven.", wrongNl: "", wrongZh: "" },
+            { label: "Het meteen vergeten en pas volgende maand weer proberen.", wrongNl: "Tip 2 zegt juist: 'Geef er aandacht aan. Onthoud ze, schrijf ze op.'", wrongZh: "第2条说要重视它、记住并写下来！" }
+          ], answer: "Er aandacht aan geven, onthouden en opschrijven.", ruleNl: "Tip 2: precies wat creatieve mensen vaak doen!", ruleZh: "第2条建议：记下你的好点子。" },
+        { id: "q6c", group: "g2", promptNl: "Wat betekent tip 5: 'Ook al denk je dat het nergens op slaat'?", promptZh: "第5条建议里的 het slaat nergens op 是什么意思？",
+          choices: [
+            { label: "Dat iets onzin lijkt of nergens goed voor is.", wrongNl: "", wrongZh: "" },
+            { label: "Dat iets heel duur is.", wrongNl: "'Ergens op slaan' = ergens over gaan / zin hebben; 'nergens op slaan' = onzin zijn!", wrongZh: "nergens op slaan 是荷兰语常用口语，意思是“毫无意义/胡说八道”。" }
+          ], answer: "Dat iets onzin lijkt of nergens goed voor is.", ruleNl: "Spreektaal: 'dat slaat nergens op' = dat is onzin / heeft geen zin.", ruleZh: "地道口语：nergens op slaan = 没道理、胡扯。" },
+        { id: "q8b", group: "g3", promptNl: "Wat is de hoofdboodschap van Tekst 6?", promptZh: "Tekst 6 最核心的中心思想是什么？",
+          choices: [
+            { label: "Iedereen heeft een beetje creativiteit in zich en kan dat met oefening en tips ontwikkelen.", wrongNl: "", wrongZh: "" },
+            { label: "Alleen wereldberoemde kunstenaars kunnen creatief zijn.", wrongNl: "De schrijver bewijst juist het tegenovergestelde: 'iedereen kan creatief zijn'!", wrongZh: "文章中心思想正好相反：每个人都有创造力，都可以培养！" }
+          ], answer: "Iedereen heeft een beetje creativiteit in zich en kan dat met oefening en tips ontwikkelen.", ruleNl: "Regel 3 & 34: iedereen kan creatief zijn!", ruleZh: "首尾呼应：每个人内心都有点达芬奇，人人都能培养创造力！" },
+        { id: "q10b", group: "g4", promptNl: "'Daarnaast schilderde hij vele meesterwerken.' (r.15–16) Wat voor signaalwoord is 'Daarnaast'?", promptZh: "第15–16行的 Daarnaast 是什么信号词？",
+          choices: [
+            { label: "Opsomming / toevoeging (= bovendien / ook nog).", wrongNl: "", wrongZh: "" },
+            { label: "Voorwaarde (= mits).", wrongNl: "'Daarnaast' voegt een extra feit toe over Da Vinci (uitvindingen + schilderijen).", wrongZh: "daarnaast 表示补充列举（“除此之外”）。" }
+          ], answer: "Opsomming / toevoeging (= bovendien / ook nog).", ruleNl: "'Daarnaast' vooraan -> inversie ('schilderde hij').", ruleZh: "daarnaast 放句首，后面主句倒装（schilderde hij）。" },
+        { id: "q10c", group: "g4", promptNl: "'Op die manier word je echt goed in iets.' (r.32) Wat voor soort signaalwoord is 'Op die manier'?", promptZh: "第32行的 Op die manier（用这种方式）属于哪类表达？",
+          choices: [
+            { label: "Middel / wijze (hoe word je goed in iets?).", wrongNl: "", wrongZh: "" },
+            { label: "Tegenstelling.", wrongNl: "'Op die manier' legt uit HOE (middel/manier) je iets bereikt.", wrongZh: "op die manier 表示“方式/途径”。" }
+          ], answer: "Middel / wijze (hoe word je goed in iets?).", ruleNl: "'Op die manier' vooraan -> inversie ('word je')!", ruleZh: "op die manier 放句首，后面倒装 word je（不加 -t）！" }
       ],
       builds: [
         { id: "sb1", group: "g4", promptNl: "Bouw de zin uit Tekst 6: 如果你在某件事上有困难，这不意味着你永远学不会。", promptZh: "拼出句子：",
@@ -196,7 +233,15 @@
         { id: "sb2", group: "g4", promptNl: "Bouw de zin (Tip 1 - Gebiedende wijs): 关掉电视，把你的手机放一边。", promptZh: "拼出祈使句：",
           tokens: ["Zet", "de", "tv", "uit", "en", "leg", "je", "telefoon", "weg."],
           answer: "Zet de tv uit en leg je telefoon weg.",
-          ruleNl: "Twee scheidbare werkwoorden in de gebiedende wijs: 'Zet ... uit' en 'leg ... weg'!", ruleZh: "两个可分动词的祈使句：Zet ... uit 和 leg ... weg！" }
+          ruleNl: "Twee scheidbare werkwoorden in de gebiedende wijs: 'Zet ... uit' en 'leg ... weg'!", ruleZh: "两个可分动词的祈使句：Zet ... uit 和 leg ... weg！" },
+        { id: "sb3", group: "g4", promptNl: "Bouw de zin uit Tekst 6: 每个人内心都有一点创造力。", promptZh: "拼出核心句：",
+          tokens: ["Iedereen", "heeft", "wel", "een", "beetje", "creativiteit", "in", "zich."],
+          answer: "Iedereen heeft wel een beetje creativiteit in zich.",
+          ruleNl: "Hoofdzin: Onderwerp ('Iedereen') + PV ('heeft') + rest.", ruleZh: "主语 + 动词 + 宾语。" },
+        { id: "sb4", group: "g4", promptNl: "Bouw de zin uit Tekst 6: 用这种方式你真的会擅长某件事。", promptZh: "拼出倒装句：",
+          tokens: ["Op", "die", "manier", "word", "je", "echt", "goed", "in", "iets."],
+          answer: "Op die manier word je echt goed in iets.",
+          ruleNl: "Inversie met 'je' achter 'word' -> 'word' zonder -t!", ruleZh: "je 在动词 word 后面（倒装），word 不加 -t！" }
       ],
       levels: [
         { id: 1, icon: "🎨", titleNl: "Oriëntatie & Woorden", titleZh: "第1关：达芬奇热身与词汇", subNl: "Tekst lezen + 6 kernwoorden", subZh: "读原文 + 词汇配对 + 3题", showRead: true, teach: ["t6_woorden"], hasMatch: true, groups: ["g1"] },

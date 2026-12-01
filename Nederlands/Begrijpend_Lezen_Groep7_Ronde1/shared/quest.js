@@ -171,11 +171,11 @@ function initQuestApp(CFG) {
     if (lvl.showRead && TEKST) steps.push({ kind: "read", tekst: TEKST });
     (lvl.teach || []).forEach(tid => { if (TEACH_CARDS[tid]) steps.push({ kind: "teach", card: TEACH_CARDS[tid] }); });
     if (lvl.hasMatch && MATCH_PAIRS.length) {
-      steps.push({ kind: "match", pairs: shuffle(MATCH_PAIRS).slice(0, 6) });
+      steps.push({ kind: "match", pairs: shuffle(MATCH_PAIRS).slice(0, Math.min(8, MATCH_PAIRS.length)) });
     }
     if (lvl.type === "exam") {
-      shuffle(QUESTIONS).slice(0, 10).forEach(q => steps.push({ kind: "question", q, choicesShuffled: shuffle(q.choices) }));
-      shuffle(SENTENCE_BUILDS).slice(0, 2).forEach(sb => steps.push({ kind: "build", sb, bank: shuffle(sb.tokens) }));
+      shuffle(QUESTIONS).slice(0, 12).forEach(q => steps.push({ kind: "question", q, choicesShuffled: shuffle(q.choices) }));
+      shuffle(SENTENCE_BUILDS).slice(0, 3).forEach(sb => steps.push({ kind: "build", sb, bank: shuffle(sb.tokens) }));
       return steps;
     }
     QUESTIONS.filter(q => (lvl.groups || []).includes(q.group)).forEach(q => steps.push({ kind: "question", q, choicesShuffled: shuffle(q.choices) }));

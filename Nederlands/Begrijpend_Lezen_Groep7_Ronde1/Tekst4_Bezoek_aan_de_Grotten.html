@@ -143,7 +143,9 @@
         { nl: "de stalactieten", zh: "钟乳石（挂在洞顶）" },
         { nl: "de stalagmieten", zh: "石笋（从地面长起）" },
         { nl: "versperd", zh: "被堵住的 / 阻断的" },
-        { nl: "het puin", zh: "碎石 / 瓦砾" }
+        { nl: "het puin", zh: "碎石 / 瓦砾" },
+        { nl: "spookachtig", zh: "阴森恐怖的" },
+        { nl: "opgelucht", zh: "松了一口气的" }
       ],
       questions: [
         { id: "q1", group: "g1", promptNl: "Wie stelden voor om naar de grotten te gaan (alinea I)?", promptZh: "是谁提议去洞穴的（第 I 段）？",
@@ -216,6 +218,36 @@
             { label: "Doel (ze hielden elkaars hand vast met als doel niemand kwijt te raken).", wrongNl: "", wrongZh: "" },
             { label: "Gevolg zonder menselijke wil.", wrongNl: "Ze besloten zelf om elkaars hand vast te houden om dat te bereiken -> doel!", wrongZh: "这是他们主动采取措施想要达到的“目的（doel）”！" }
           ], answer: "Doel (ze hielden elkaars hand vast met als doel niemand kwijt te raken).", ruleNl: "Na 'zodat' komt de bijzin ('konden raken' achteraan). Hier is het duidelijk een doel!", ruleZh: "zodat 后是从句（动词放句末），这里是人为想要达到的目的。" }
+        { id: "q4b", group: "g1", promptNl: "Waarom dachten de ouders niet dat er iets mis was toen de jongens laat thuiskwamen (alinea II)?", promptZh: "为什么男生们晚回家，父母却不会起疑心（第 II 段）？",
+          choices: [
+            { label: "Omdat ze ieder jaar na de laatste wedstrijd voor de winterstop iets leuks deden en nooit op tijd thuis waren.", wrongNl: "", wrongZh: "" },
+            { label: "Omdat de jongens vanuit de grot een appje stuurden.", wrongNl: "In de grotten kun je niet bellen of appen (r.8–9)!", wrongZh: "洞里根本没信号，没法发消息！" }
+          ], answer: "Omdat ze ieder jaar na de laatste wedstrijd voor de winterstop iets leuks deden en nooit op tijd thuis waren.", ruleNl: "Regel 9–11: ouders wisten dat ze later zouden zijn.", ruleZh: "第9–11行：每年最后一场比赛后都会聚会晚归，父母习以为常。" },
+        { id: "q8b", group: "g2", promptNl: "Wie wist de route naar de binnenste grot (alinea IV)?", promptZh: "谁知道通往洞穴最深处的路线（第 IV 段）？",
+          choices: [
+            { label: "Joost", wrongNl: "", wrongZh: "" },
+            { label: "Ahmed", wrongNl: "Ahmed bedacht het plan om terug naar de ingang te lopen; Joost wist de route en later de uitgang!", wrongZh: "Ahmed 提出往回走，Joost 才是一开始带路并最后想到出口的人。" }
+          ], answer: "Joost", ruleNl: "Regel 17: 'Joost wist de route naar de binnenste grot.'", ruleZh: "第17行：Joost 知道去最里面洞穴的路线。" },
+        { id: "q11b", group: "g3", promptNl: "Wat betekent 'gezond en wel' in de laatste regel (r.48)?", promptZh: "最后一行 gezond en wel 是什么意思？",
+          choices: [
+            { label: "Veilig en ongedeerd (helemaal in orde).", wrongNl: "", wrongZh: "" },
+            { label: "Heel ziek en gewond.", wrongNl: "'Gezond en wel' betekent dat iedereen veilig en zonder problemen buiten stond!", wrongZh: "gezond en wel 意思是“安然无恙、平平安安”。" }
+          ], answer: "Veilig en ongedeerd (helemaal in orde).", ruleNl: "Vaste uitdrukking: 'gezond en wel' = veilig en ongedeerd.", ruleZh: "固定搭配：安然无恙。" },
+        { id: "q11c", group: "g3", promptNl: "Welk woord past bij 'luid gedonder' in alinea V?", promptZh: "第 V 段里的 luid gedonder 描述的是什么？",
+          choices: [
+            { label: "Een heel hard, rommelend geluid (alsof de grotten instortten).", wrongNl: "", wrongZh: "" },
+            { label: "Zacht gefluister.", wrongNl: "'Luid' betekent juist heel hard, en 'gedonder' klinkt als onweer/instorting!", wrongZh: "luid 是响亮的，gedonder 像打雷或坍塌的轰隆巨响。" }
+          ], answer: "Een heel hard, rommelend geluid (alsof de grotten instortten).", ruleNl: "Regel 27–28: 'luid gedonder. Het leek wel of de grotten instortten!'", ruleZh: "轰隆隆的巨响，像洞穴塌了一样。" },
+        { id: "q13b", group: "g4", promptNl: "'De schaduwen op de muur zagen er daardoor heel eng uit.' (r.41–42) Waarop slaat 'daardoor'?", promptZh: "第41–42行 daardoor 指的是前文的什么客观原因？",
+          choices: [
+            { label: "Op het feit dat ongeveer de helft van de mobieltjes was uitgevallen (oorzaak zonder wil).", wrongNl: "", wrongZh: "" },
+            { label: "Op de ingang van de grot (een plaats).", wrongNl: "'Daardoor' gaat nooit over een plaats, altijd over de situatie/oorzaak ervoor!", wrongZh: "daardoor 永远不指地点，指前面“一半手机灭了”的客观情况！" }
+          ], answer: "Op het feit dat ongeveer de helft van de mobieltjes was uitgevallen (oorzaak zonder wil).", ruleNl: "'Daardoor' verwijst naar de oorzaak in de zin ervoor.", ruleZh: "daardoor 指代前一句“大约一半手机灭了”这个原因。" },
+        { id: "q13c", group: "g4", promptNl: "'Gelukkig, niemand had ons gezien!' (r.14–15). Hoe maak je deze zin met mooie Nederlandse inversie?", promptZh: "第14–15行如果不用逗号隔开，直接把 Gelukkig 放句首，后面怎么倒装？",
+          choices: [
+            { label: "Gelukkig had niemand ons gezien!", wrongNl: "", wrongZh: "" },
+            { label: "Gelukkig niemand had ons gezien!", wrongNl: "Na een bijwoord vooraan ('Gelukkig') komt inversie: eerst PV ('had'), dan onderwerp ('niemand')!", wrongZh: "副词 Gelukkig 放句首直接接句子时要倒装：had niemand！" }
+          ], answer: "Gelukkig had niemand ons gezien!", ruleNl: "Gelukkig + PV ('had') + onderwerp ('niemand')!", ruleZh: "Gelukkig 放句首后倒装：had niemand！" }
       ],
       builds: [
         { id: "sb1", group: "g4", promptNl: "Bouw de zin (Verbeterde taalfout!): 当我们走进黑暗的洞穴时，大家还在愉快地聊天。", promptZh: "拼出改对后的句子（注意 aan het）：",
@@ -225,7 +257,15 @@
         { id: "sb2", group: "g4", promptNl: "Bouw de zin uit Tekst 4: 为了不走丢，我们必须拉着手。", promptZh: "拼出目的句（zodat）：",
           tokens: ["We", "moesten", "elkaars", "hand", "vasthouden,", "zodat", "we", "niemand", "kwijt", "konden", "raken."],
           answer: "We moesten elkaars hand vasthouden, zodat we niemand kwijt konden raken.",
-          ruleNl: "Na 'zodat' gaan de werkwoorden ('konden raken') naar het einde!", ruleZh: "zodat 引导从句，动词放句末。" }
+          ruleNl: "Na 'zodat' gaan de werkwoorden ('konden raken') naar het einde!", ruleZh: "zodat 引导从句，动词放句末。" },
+        { id: "sb3", group: "g4", promptNl: "Bouw de zin uit Tekst 4: 为了在洞里有光，每个人都用了手机。", promptZh: "拼出目的句（Om ... te）：",
+          tokens: ["Om", "in", "de", "grotten", "licht", "te", "hebben,", "gebruikte", "iedereen", "zijn", "mobieltje."],
+          answer: "Om in de grotten licht te hebben, gebruikte iedereen zijn mobieltje.",
+          ruleNl: "'Om ... te' vooraan -> daarna inversie: 'gebruikte iedereen'!", ruleZh: "Om ... te 放句首，后面主句倒装：gebruikte iedereen！" },
+        { id: "sb4", group: "g4", promptNl: "Bouw de zin uit Tekst 4: 幸好没有人看到我们！", promptZh: "拼出倒装句：",
+          tokens: ["Gelukkig", "had", "niemand", "ons", "gezien!"],
+          answer: "Gelukkig had niemand ons gezien!",
+          ruleNl: "'Gelukkig' vooraan -> inversie ('had niemand').", ruleZh: "Gelukkig 放句首，动词 had 在主语 niemand 前。" }
       ],
       levels: [
         { id: 1, icon: "🦇", titleNl: "Het Avontuur & Woorden", titleZh: "第1关：故事剧情与核心词", subNl: "Tekst + plaatje + 6 kernwoorden", subZh: "读故事看洞穴图 + 词汇配对 + 4题", showRead: true, teach: ["t4_woorden"], hasMatch: true, groups: ["g1"] },

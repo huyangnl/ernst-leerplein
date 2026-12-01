@@ -177,7 +177,9 @@
         { nl: "de aardkorst", zh: "地壳" },
         { nl: "het magma", zh: "岩浆（融化的岩石）" },
         { nl: "de breuklijn", zh: "断层线" },
-        { nl: "het epicentrum", zh: "震中" }
+        { nl: "het epicentrum", zh: "震中" },
+        { nl: "de seismograaf", zh: "地震仪" },
+        { nl: "de ondergrond", zh: "地下 / 地层" }
       ],
       questions: [
         // g1: Opbouw & Woordenschat
@@ -296,6 +298,36 @@
             { label: "越……越…… (Als het getal stijgt, wordt de aardbeving steeds krachtiger).", wrongNl: "", wrongZh: "" },
             { label: "Het is een vraag over de hoogte van een berg.", wrongNl: "'Hoe ... hoe ...' met vergrotende trap ('hoger', 'krachtiger') is geen vraag, maar '越…越…'!", wrongZh: "“hoe + 比较级，hoe + 比较级”表示“越……越……”，不是提问！" }
           ], answer: "越……越…… (Als het getal stijgt, wordt de aardbeving steeds krachtiger).", ruleNl: "'Hoe + vergrotende trap, hoe + vergrotende trap' = 越……越……!", ruleZh: "固定句型：hoe + 比较级, hoe + 比较级 = 越……越……！" }
+        { id: "q4b", group: "g1", promptNl: "Hoe heet worden het in de aardkern volgens regel 2–3?", promptZh: "根据第2–3行，地核有多热？",
+          choices: [
+            { label: "Wel 6000 graden!", wrongNl: "", wrongZh: "" },
+            { label: "Ongeveer 100 graden.", wrongNl: "Regel 3 zegt: 'Het kan er wel 6000 graden zijn!'", wrongZh: "第3行写着温度可达 6000 度！" }
+          ], answer: "Wel 6000 graden!", ruleNl: "Regel 2–3: 'In de aardkern is het heel erg heet. Het kan er wel 6000 graden zijn!'", ruleZh: "第2–3行：地核温度可达 6000 度。" },
+        { id: "q4c", group: "g1", promptNl: "Welke landen hebben meer kans op aardbevingen (r.14–15)?", promptZh: "哪些国家更容易发生地震（第14–15行）？",
+          choices: [
+            { label: "Landen die in de buurt van een breuklijn liggen.", wrongNl: "", wrongZh: "" },
+            { label: "Landen die heel ver van elke breuklijn liggen.", wrongNl: "Regel 14–15: landen in de buurt van een breuklijn hebben meer kans.", wrongZh: "靠近断层线（breuklijn）的国家地震概率更大。" }
+          ], answer: "Landen die in de buurt van een breuklijn liggen.", ruleNl: "Regel 14–15: 'Landen die in de buurt van een breuklijn liggen, hebben dus meer kans op aardbevingen.'", ruleZh: "靠近断层线的国家更容易发生地震。" },
+        { id: "q8b", group: "g2", promptNl: "Kijk in de tabel: bij welke kracht gaan glazen rinkelen en staan klokken stil?", promptZh: "查里氏震级表：几级时杯子会叮当响、钟表会停摆？",
+          choices: [
+            { label: "Kracht 4", wrongNl: "", wrongZh: "" },
+            { label: "Kracht 5", wrongNl: "Bij kracht 5 vallen stoelen en voorwerpen om; glazen rinkelen bij kracht 4!", wrongZh: "5级时椅子和物品倒下，杯子响、钟停摆在4级。" }
+          ], answer: "Kracht 4", ruleNl: "Tabel: kracht 4 -> 'Glazen rinkelen, klokken staan stil.'", ruleZh: "表格第4级。" },
+        { id: "q8c", group: "g2", promptNl: "Wat gebeurt er bij kracht 8 op de schaal van Richter?", promptZh: "里氏8级地震会有什么后果？",
+          choices: [
+            { label: "Grote verwoesting, spoorlijnen vernield.", wrongNl: "", wrongZh: "" },
+            { label: "Er zijn enkele trillingen voelbaar.", wrongNl: "Dat is kracht 3; kracht 8 geeft grote verwoesting en vernielde spoorlijnen!", wrongZh: "轻微震感是3级；8级是大面积破坏、铁轨被毁。" }
+          ], answer: "Grote verwoesting, spoorlijnen vernield.", ruleNl: "Tabel: kracht 8 -> 'Grote verwoesting, spoorlijnen vernield.'", ruleZh: "表格第8级：严重破坏，铁路线被毁。" },
+        { id: "q18b", group: "g4", promptNl: "Hoe komt het dat aardbevingen in Noord-Nederland (kracht 2–3) tóch goed te voelen zijn?", promptZh: "为什么荷兰北部的地震只有2–3级，却还是很容易感觉到？",
+          choices: [
+            { label: "Omdat ze relatief dicht onder het aardoppervlak ontstaan.", wrongNl: "", wrongZh: "" },
+            { label: "Omdat Nederland op een enorme oceaanbreuklijn ligt.", wrongNl: "Regel 26 zegt juist dat Nederland NIET bij grote actieve breuklijnen ligt!", wrongZh: "第26行明确说荷兰不在大型活跃断层附近。" }
+          ], answer: "Omdat ze relatief dicht onder het aardoppervlak ontstaan.", ruleNl: "Regel 31–33: dicht onder het aardoppervlak -> daardoor goed te voelen!", ruleZh: "第31–33行：因为震源离地表相对很近。" },
+        { id: "q18c", group: "g4", promptNl: "Welk lidwoord hoort bij 'aardbeving', 'breuklijn' en 'epicentrum'?", promptZh: "aardbeving、breuklijn 和 epicentrum 的冠词（de/het）分别是？",
+          choices: [
+            { label: "de aardbeving, de breuklijn, het epicentrum", wrongNl: "", wrongZh: "" },
+            { label: "het aardbeving, het breuklijn, de epicentrum", wrongNl: "Woorden op -ing ('aardbeving') zijn altijd 'de'; epicentrum is 'het' ('het epicentrum' in r.14).", wrongZh: "以 -ing 结尾的词都是 de 词（de aardbeving），第14行明确写了 het epicentrum。" }
+          ], answer: "de aardbeving, de breuklijn, het epicentrum", ruleNl: "Woorden op -ing zijn altijd 'de'! En in r.14 staat 'het epicentrum'.", ruleZh: "以 -ing 结尾的名词一律用 de；第14行出现 het epicentrum。" }
       ],
       builds: [
         { id: "sb1", group: "g4", promptNl: "Bouw de zin uit Tekst 1: 板块漂浮在岩浆上。", promptZh: "拼出句子：",
@@ -305,7 +337,15 @@
         { id: "sb2", group: "g4", promptNl: "Bouw de zin uit Tekst 1: 如果海啸到达海岸，陆地就会被淹没。", promptZh: "拼出条件句（注意主句倒装）：",
           tokens: ["Als", "een", "tsunami", "de", "kust", "bereikt,", "overstroomt", "het", "land."],
           answer: "Als een tsunami de kust bereikt, overstroomt het land.",
-          ruleNl: "Bijzin met 'Als' vooraan -> daarna inversie: 'overstroomt het land'!", ruleZh: "Als 从句放句首，后面主句倒装：overstroomt het land！" }
+          ruleNl: "Bijzin met 'Als' vooraan -> daarna inversie: 'overstroomt het land'!", ruleZh: "Als 从句放句首，后面主句倒装：overstroomt het land！" },
+        { id: "sb3", group: "g4", promptNl: "Bouw de zin uit Tekst 1: 因为板块移动，它们可能会相互挤压。", promptZh: "拼出原因句（omdat + 从句）：",
+          tokens: ["Omdat", "de", "platen", "bewegen,", "kunnen", "ze", "tegen", "elkaar", "aanschuiven."],
+          answer: "Omdat de platen bewegen, kunnen ze tegen elkaar aanschuiven.",
+          ruleNl: "Bijzin met 'Omdat' vooraan -> inversie: 'kunnen ze'!", ruleZh: "Omdat 从句放句首，后面主句倒装：kunnen ze！" },
+        { id: "sb4", group: "g4", promptNl: "Bouw de zin uit Tekst 1: 因此房屋也会出现损坏。", promptZh: "拼出结果句（Hierdoor + 倒装）：",
+          tokens: ["Hierdoor", "ontstaan", "ook", "beschadigingen", "aan", "huizen."],
+          answer: "Hierdoor ontstaan ook beschadigingen aan huizen.",
+          ruleNl: "'Hierdoor' vooraan -> inversie ('ontstaan ook beschadigingen').", ruleZh: "Hierdoor 放句首 -> 倒装。" }
       ],
       levels: [
         { id: 1, icon: "🌋", titleNl: "Opbouw & Woordenschat", titleZh: "第1关：地球结构与核心词", subNl: "Tekst lezen + 6 kernwoorden", subZh: "读原文配图 + 词汇连连看 + 4题", showRead: true, teach: ["t1_opbouw"], hasMatch: true, groups: ["g1"] },
