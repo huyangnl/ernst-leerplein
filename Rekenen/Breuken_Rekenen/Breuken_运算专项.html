@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Breuken Rekenen" />
+  <meta name="theme-color" content="#1cb0f6" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231cb0f6'/%3E%3Ctext x='90' y='122' font-size='100' text-anchor='middle'%3E%E2%9E%97%3C/text%3E%3C/svg%3E" />
+  <title>Ernst's Rekenen · Breuken: +, −, × en ÷</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --green-soft: #e9fad9;
+      --blue: #1cb0f6;
+      --blue-dark: #0095db;
+      --blue-soft: #e6f7ff;
+      --purple: #ce82ff;
+      --purple-dark: #9b51e0;
+      --gold: #ffc800;
+      --gold-dark: #e09f00;
+      --orange: #ff9600;
+      --orange-dark: #e07b00;
+      --red: #ff4b4b;
+      --red-dark: #d93636;
+      --red-soft: #ffecec;
+      --gray: #e5e5e5;
+      --gray-dark: #afafaf;
+      --text: #3c3c3c;
+      --muted: #777777;
+      --border: #e5e5e5;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Nunito", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .topbar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 2px solid var(--border); padding: 10px 16px; }
+    .topbar-inner { max-width: 780px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-mini { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 1.02rem; color: var(--blue-dark); }
+    .back-home { text-decoration: none; border: 2px solid var(--border); border-radius: 10px; padding: 4px 9px; font-size: 0.82rem; font-weight: 800; color: var(--text); background: #fff; }
+    .stats-row { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.88rem; }
+    .stat-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; }
+    .controls-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lang-group { display: inline-flex; background: #f1f5f9; border-radius: 10px; padding: 2px; }
+    .lang-btn { border: none; background: transparent; padding: 5px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer; color: var(--muted); }
+    .lang-btn.active { background: #fff; color: var(--blue-dark); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .icon-btn { border: 2px solid var(--border); background: #fff; border-radius: 10px; padding: 4px 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; color: var(--text); }
+    .icon-btn.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+
+    .map-container { max-width: 640px; margin: 20px auto 64px; padding: 0 16px; }
+    .unit-banner { color: #fff; border-radius: 20px; padding: 16px 20px; margin: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .unit-banner.sec1 { background: linear-gradient(135deg, #1cb0f6, #0095db); box-shadow: 0 5px 0 #0077b3; margin-top: 4px; }
+    .unit-banner.sec2 { background: linear-gradient(135deg, #9333ea, #7c3aed); box-shadow: 0 5px 0 #5b21b6; }
+    .unit-banner.sec3 { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 5px 0 #b45309; }
+    .unit-banner h2 { margin: 0; font-size: 1.12rem; }
+    .unit-banner p { margin: 3px 0 0; font-size: 0.84rem; opacity: 0.95; }
+    .unit-progress-pill { background: rgba(255,255,255,0.22); border-radius: 12px; padding: 6px 12px; font-weight: 900; font-size: 0.88rem; white-space: nowrap; }
+
+    .path-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0 8px; }
+    .path-step { display: flex; flex-direction: column; align-items: center; position: relative; }
+    .path-connector { width: 6px; height: 18px; border-radius: 99px; background: var(--gray); }
+    .path-connector.done { background: var(--green); }
+    .node-row { display: flex; align-items: center; gap: 14px; }
+    .node-btn {
+      width: 80px; height: 74px; border-radius: 50%; border: none; font-size: 1.9rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      position: relative; transition: transform 0.12s; user-select: none;
+    }
+    .node-btn:active:not(:disabled) { transform: translateY(4px); }
+    .node-btn.locked { background: var(--gray); box-shadow: 0 7px 0 #cfcfcf; color: #999; cursor: not-allowed; }
+    .node-btn.current { background: var(--blue); box-shadow: 0 7px 0 var(--blue-dark); color: #fff; animation: gentlePulse 1.8s infinite; }
+    .node-btn.current.exam { background: var(--gold); box-shadow: 0 7px 0 var(--gold-dark); }
+    .node-btn.done { background: var(--gold); box-shadow: 0 7px 0 var(--gold-dark); color: #fff; }
+    .node-check {
+      position: absolute; top: -4px; right: -4px; background: var(--green); color: #fff;
+      border: 3px solid #fff; width: 26px; height: 26px; border-radius: 50%;
+      font-size: 0.82rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .start-bubble {
+      position: absolute; top: -34px; background: #fff; color: var(--blue-dark);
+      border: 2px solid var(--border); border-radius: 12px; padding: 3px 12px;
+      font-size: 0.76rem; font-weight: 900; letter-spacing: 0.6px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08); white-space: nowrap; animation: floatY 1.6s ease-in-out infinite;
+    }
+    .node-label { margin-top: 9px; text-align: center; max-width: 260px; }
+    .node-title { font-weight: 900; font-size: 0.94rem; color: var(--text); }
+    .node-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .robot-buddy { font-size: 2.2rem; animation: floatY 2.2s ease-in-out infinite; }
+    @keyframes gentlePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    .parent-bar {
+      margin-top: 28px; padding: 12px 16px; background: #fff; border: 2px dashed var(--border);
+      border-radius: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 0.83rem; color: var(--muted);
+    }
+
+    .lesson-shell { display: none; min-height: 100vh; flex-direction: column; background: #fff; }
+    .lesson-shell.active { display: flex; }
+    .map-shell.hidden { display: none; }
+    .lesson-top { max-width: 720px; width: 100%; margin: 0 auto; padding: 18px 18px 10px; display: flex; align-items: center; gap: 14px; }
+    .close-btn { border: none; background: transparent; font-size: 1.5rem; font-weight: 900; color: var(--gray-dark); cursor: pointer; padding: 4px 8px; border-radius: 10px; }
+    .close-btn:hover { background: #f1f5f9; color: var(--text); }
+    .duo-bar-track { flex: 1; height: 16px; background: var(--gray); border-radius: 999px; overflow: hidden; }
+    .duo-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), #58cc02); border-radius: 999px; transition: width 0.3s ease; }
+    .lesson-counter { font-weight: 900; font-size: 0.9rem; color: var(--muted); min-width: 56px; text-align: right; }
+
+    .lesson-body { flex: 1; max-width: 680px; width: 100%; margin: 0 auto; padding: 14px 20px 185px; display: flex; flex-direction: column; justify-content: center; }
+    .step-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: var(--blue-dark); margin-bottom: 8px; }
+    .step-badge.retry { color: var(--red-dark); }
+    .q-title { font-size: 1.32rem; font-weight: 900; margin: 0 0 8px; color: var(--text); line-height: 1.45; }
+    .bilingual-zh { display: block; font-size: 0.82em; font-weight: 600; color: #64748b; margin-top: 4px; }
+
+    /* Stacked fraction rendering */
+    .math-box {
+      background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 16px;
+      padding: 16px; margin: 8px 0 16px; text-align: center; font-size: 1.45rem; font-weight: 900; color: #0c4a6e;
+    }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.05; font-size: 0.92em; }
+    .frac .num { border-bottom: 2.5px solid currentColor; padding: 0 4px 2px; }
+    .frac .den { padding: 2px 4px 0; }
+    .mixed { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; margin: 0 3px; }
+
+    .duo-btn {
+      border: none; border-radius: 16px; padding: 14px 26px; font-size: 1rem; font-weight: 900;
+      cursor: pointer; transition: transform 0.1s; color: #fff; background: var(--green); box-shadow: 0 5px 0 var(--green-dark);
+    }
+    .duo-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--green-dark); }
+    .duo-btn:disabled { background: var(--gray); box-shadow: 0 5px 0 #cfcfcf; color: #999; cursor: not-allowed; }
+    .duo-btn.red { background: var(--red); box-shadow: 0 5px 0 var(--red-dark); }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+    @media (max-width: 520px) { .choice-grid { grid-template-columns: 1fr; } }
+    .choice-tile {
+      border: 2px solid var(--border); border-bottom-width: 5px; background: #fff; border-radius: 16px;
+      padding: 14px 16px; font-size: 1.08rem; font-weight: 800; text-align: left; cursor: pointer;
+      color: var(--text); transition: all 0.12s; display: flex; align-items: center; gap: 10px;
+    }
+    .choice-tile:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
+    .choice-tile.selected { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+    .choice-tile.correct { border-color: var(--green); background: var(--green-soft); color: #2b7000; }
+    .choice-tile.wrong { border-color: var(--red); background: var(--red-soft); color: #a81c1c; }
+    .tile-num { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--muted); flex-shrink: 0; }
+
+    .teach-card { border: 2px solid #bae6fd; border-radius: 18px; padding: 18px; background: #f8fbff; }
+    .teach-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.94rem; line-height: 1.55; }
+    .teach-card li { margin-bottom: 8px; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 8px; font-weight: 900; font-size: 0.88rem; background: #dbeafe; color: #1e40af; }
+    .pill-warn { background: #fee2e2; color: #991b1b; }
+
+    .lesson-footer { position: fixed; bottom: 0; left: 0; right: 0; border-top: 2px solid var(--border); background: #fff; padding: 14px 20px; z-index: 30; }
+    .lesson-footer.ok { background: var(--green-soft); border-top-color: #b7eb8f; }
+    .lesson-footer.err { background: var(--red-soft); border-top-color: #ffa39e; }
+    .footer-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .fb-text { flex: 1; min-width: 220px; }
+    .fb-title { font-size: 1.08rem; font-weight: 900; margin-bottom: 3px; }
+    .lesson-footer.ok .fb-title { color: #2b7000; }
+    .lesson-footer.err .fb-title { color: #b91c1c; }
+    .fb-detail { font-size: 0.92rem; color: var(--text); font-weight: 700; }
+    .fb-why {
+      margin-top: 6px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(255,255,255,0.82); border-left: 4px solid var(--red);
+      font-size: 0.86rem; line-height: 1.45;
+    }
+    .lesson-footer.ok .fb-why { border-left-color: var(--green); }
+
+    .victory-box { text-align: center; padding: 16px 10px; }
+    .cijfer-circle {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 150px; height: 150px; border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #1cb0f6); color: #fff;
+      font-size: 2.7rem; font-weight: 900; margin: 14px 0; box-shadow: 0 10px 26px rgba(28,176,246,0.28);
+    }
+    .cijfer-circle span { font-size: 0.85rem; font-weight: 700; }
+    .review-list { text-align: left; margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .review-item { padding: 10px 14px; border-radius: 12px; border: 1.5px solid #fecaca; background: #fff5f5; font-size: 0.9rem; }
+
+    .guide-modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.55); padding: 16px; overflow-y: auto; align-items: flex-start; justify-content: center; }
+    .guide-modal.open { display: flex; }
+    .guide-sheet { background: #fff; border-radius: 22px; max-width: 720px; width: 100%; margin: 18px auto 36px; padding: 20px; box-shadow: 0 20px 48px rgba(15,23,42,0.25); }
+    .guide-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 2px solid var(--border); margin-bottom: 14px; }
+    .guide-sec { border: 2px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; background: #fafcff; }
+    .guide-sec h3 { margin: 0 0 6px; font-size: 0.98rem; color: #0369a1; }
+  </style>
+</head>
+<body>
+  <div class="map-shell" id="map-shell">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mini">
+          <a class="back-home" href="../../index.html">🏠</a>
+          <span>➗ <span id="brand-txt"></span></span>
+        </div>
+        <div class="stats-row">
+          <span class="stat-chip">⚡ <span id="stat-xp">0</span> XP</span>
+          <span class="stat-chip">🔥 <span id="stat-streak">0</span></span>
+        </div>
+        <div class="controls-row">
+          <div class="lang-group">
+            <button class="lang-btn active" id="lang-nl" onclick="setLang('nl')">🇳🇱 NL</button>
+            <button class="lang-btn" id="lang-both" onclick="setLang('both')">🌐 NL+中</button>
+            <button class="lang-btn" id="lang-zh" onclick="setLang('zh')">🇨🇳 中文</button>
+          </div>
+          <button class="icon-btn on" id="btn-sfx" onclick="toggleSfx()">🎵</button>
+          <button class="icon-btn" id="btn-guide-map" onclick="openGuide()">📘</button>
+          <button class="icon-btn" id="btn-cloud" onclick="openCloudSettings()">☁️</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <div id="map-sections"></div>
+      <div class="parent-bar">
+        <span id="parent-hint"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="icon-btn" id="btn-parent-mode" onclick="toggleParentMode()"></button>
+          <button class="icon-btn" id="btn-reset" onclick="resetProgress()"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-shell" id="lesson-shell">
+    <div class="lesson-top">
+      <button class="close-btn" onclick="exitLesson()" title="Terug">✕</button>
+      <div class="duo-bar-track"><div class="duo-bar-fill" id="duo-bar-fill"></div></div>
+      <div class="lesson-counter" id="lesson-counter">1 / 10</div>
+      <button class="icon-btn" id="btn-guide-lesson" onclick="openGuide()">📘</button>
+    </div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <div class="lesson-footer" id="lesson-footer"><div class="footer-inner" id="footer-inner"></div></div>
+  </div>
+
+  <div class="guide-modal" id="guide-modal" onclick="if(event.target===this) closeGuide()">
+    <div class="guide-sheet">
+      <div class="guide-head">
+        <h2 id="guide-modal-title" style="margin:0; font-size:1.15rem;"></h2>
+        <button class="close-btn" onclick="closeGuide()">✕</button>
+      </div>
+      <div id="guide-modal-body"></div>
+      <div style="text-align:right; margin-top:12px;">
+        <button class="duo-btn" onclick="closeGuide()" id="btn-guide-close">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // 1. 题库：真分数 -> 带分数/假分数 四则运算（含通分、交叉约分、除法倒数、借位）
+    // =====================================================
+    const QUESTIONS = [
+      // --- LEVEL 1: Echte breuken + & - (通分专项!) ---
+      { id: "l1_1", group: "l1", expr: "1/3 + 1/4",
+        promptNl: "Maak eerst gelijknamig (KGV) en tel op: 1/3 + 1/4 =",
+        promptZh: "先通分再相加：1/3 + 1/4 =",
+        choices: [
+          { label: "7/12", wrongNl: "", wrongZh: "" },
+          { label: "2/7", wrongNl: "FOUT! Je mag tellers en noemers NOOIT zomaar bij elkaar optellen (1+1 / 3+4). Maak eerst noemer 12!", wrongZh: "错！绝对不能分子加分子、分母加分母！3 和 4 的最小公倍数是 12：4/12 + 3/12 = 7/12。" },
+          { label: "5/12", wrongNl: "1/3 = 4/12 en 1/4 = 3/12. Tel goed op: 4 + 3 = 7, niet 5!", wrongZh: "1/3 = 4/12，1/4 = 3/12，相加是 7/12。" },
+          { label: "1/12", wrongNl: "Dat zou 1/3 - 1/4 zijn, maar hier staat een +!", wrongZh: "那是减法的结果，这里是加法！" }
+        ], answer: "7/12", ruleNl: "KGV van 3 en 4 is 12 -> 4/12 + 3/12 = 7/12.", ruleZh: "通分找最小公倍数 12：4/12 + 3/12 = 7/12。" },
+
+      { id: "l1_2", group: "l1", expr: "3/4 - 2/5",
+        promptNl: "Maak gelijknamig en trek af: 3/4 - 2/5 =",
+        promptZh: "通分后相减：3/4 - 2/5 =",
+        choices: [
+          { label: "7/20", wrongNl: "", wrongZh: "" },
+          { label: "1/1", wrongNl: "Je mag tellers en noemers niet los aftrekken (3-2 / 4-5)! Gebruik noemer 20.", wrongZh: "不能直接分子减分子、分母减分母！先通分到 20。" },
+          { label: "23/20", wrongNl: "Dat is 3/4 + 2/5 (15/20 + 8/20), maar hier staat min (−)!", wrongZh: "15/20 + 8/20 是加法，这里是减法：15/20 - 8/20 = 7/20。" },
+          { label: "1/20", wrongNl: "3/4 = 15/20 en 2/5 = 8/20 -> 15 - 8 = 7, niet 1!", wrongZh: "3/4 = 15/20，2/5 = 8/20，15 - 8 = 7。" }
+        ], answer: "7/20", ruleNl: "3/4 = 15/20 en 2/5 = 8/20 -> 15/20 - 8/20 = 7/20.", ruleZh: "通分到 20：15/20 - 8/20 = 7/20。" },
+
+      { id: "l1_3", group: "l1", expr: "5/6 + 1/4",
+        promptNl: "Kies de slimste noemer (KGV van 6 en 4) en reken uit (vereenvoudig!): 5/6 + 1/4 =",
+        promptZh: "用最小公倍数通分计算并约分（写成带分数）：5/6 + 1/4 =",
+        choices: [
+          { label: "1 1/12", wrongNl: "", wrongZh: "" },
+          { label: "6/10", wrongNl: "Noemers niet optellen! KGV van 6 en 4 is 12.", wrongZh: "分母不能直接相加！6 和 4 的最小公倍数是 12。" },
+          { label: "11/12", wrongNl: "5/6 = 10/12 en 1/4 = 3/12 -> 10 + 3 = 13/12 = 1 1/12!", wrongZh: "5/6 = 10/12，1/4 = 3/12，10 + 3 = 13/12 = 1 1/12。" },
+          { label: "1 2/12", wrongNl: "10 + 3 = 13, dus 13/12 = 1 1/12 (niet 1 2/12).", wrongZh: "10 + 3 = 13，13/12 = 1 1/12。" }
+        ], answer: "1 1/12", ruleNl: "Slimme KGV van 6 en 4 is 12 (sneller dan 24!): 10/12 + 3/12 = 13/12 = 1 1/12.", ruleZh: "6 和 4 的最小公倍数是 12（比用 24 更省事！）：10/12 + 3/12 = 13/12 = 1 1/12。" },
+
+      { id: "l1_4", group: "l1", expr: "7/10 - 1/4",
+        promptNl: "Reken uit (vereenvoudig!): 7/10 - 1/4 =",
+        promptZh: "通分相减（注意用 20 作公分母）：7/10 - 1/4 =",
+        choices: [
+          { label: "9/20", wrongNl: "", wrongZh: "" },
+          { label: "6/6", wrongNl: "Nooit tellers en noemers los aftrekken! KGV van 10 en 4 is 20.", wrongZh: "不能上下直接相减！10 和 4 的最小公倍数是 20。" },
+          { label: "19/20", wrongNl: "Dat zou + zijn (14/20 + 5/20); bij min doe je 14 - 5 = 9.", wrongZh: "那是加法，这里是减法：14/20 - 5/20 = 9/20。" },
+          { label: "11/20", wrongNl: "7/10 = 14/20 en 1/4 = 5/20 -> 14 - 5 = 9.", wrongZh: "14 - 5 = 9，不是 11。" }
+        ], answer: "9/20", ruleNl: "KGV van 10 en 4 is 20 -> 14/20 - 5/20 = 9/20.", ruleZh: "14/20 - 5/20 = 9/20。" },
+
+      { id: "l1_5", group: "l1", expr: "5/8 + 1/6",
+        promptNl: "Wat is het kleinste gemene veelvoud (KGV) van 8 en 6, en wat is 5/8 + 1/6?",
+        promptZh: "找 8 和 6 的最小公倍数并计算：5/8 + 1/6 =",
+        choices: [
+          { label: "19/24", wrongNl: "", wrongZh: "" },
+          { label: "17/24", wrongNl: "5/8 = 15/24 en 1/6 = 4/24 -> 15 + 4 = 19!", wrongZh: "5/8 = 15/24，1/6 = 4/24，15 + 4 = 19。" },
+          { label: "6/14", wrongNl: "Je mag noemers niet optellen (8+6=14 is fout).", wrongZh: "分母不能直接相加！" },
+          { label: "11/24", wrongNl: "15/24 - 4/24 = 11/24, maar hier staat een +!", wrongZh: "那是减法，这里是加法！" }
+        ], answer: "19/24", ruleNl: "KGV(8, 6) = 24 -> 15/24 + 4/24 = 19/24.", ruleZh: "8 和 6 的最小公倍数是 24：15/24 + 4/24 = 19/24。" },
+
+      { id: "l1_6", group: "l1", expr: "5/6 - 1/3",
+        promptNl: "Reken uit en vereenvoudig zo ver mogelijk: 5/6 - 1/3 =",
+        promptZh: "计算并化到最简：5/6 - 1/3 =",
+        choices: [
+          { label: "1/2", wrongNl: "", wrongZh: "" },
+          { label: "3/6", wrongNl: "3/6 is goed gerekend, maar nog NIET vereenvoudigd! Deel boven en onder door 3 -> 1/2.", wrongZh: "3/6 算对了但还没约分！分子分母同除以 3 得 1/2。" },
+          { label: "4/3", wrongNl: "Je moet eerst 1/3 omzetten naar 2/6 -> 5/6 - 2/6 = 3/6 = 1/2.", wrongZh: "先通分：1/3 = 2/6，5/6 - 2/6 = 3/6 = 1/2。" },
+          { label: "1/3", wrongNl: "5/6 - 2/6 = 3/6 = 1/2, niet 1/3.", wrongZh: "5/6 - 2/6 = 3/6 = 1/2。" }
+        ], answer: "1/2", ruleNl: "5/6 - 2/6 = 3/6 = 1/2 (altijd vereenvoudigen!).", ruleZh: "记得最后一定要约分：3/6 = 1/2！" },
+
+      { id: "l1_7", group: "l1", expr: "2/9 + 5/6",
+        promptNl: "Reken uit (KGV van 9 en 6 = 18): 2/9 + 5/6 =",
+        promptZh: "用 18 通分并写成带分数：2/9 + 5/6 =",
+        choices: [
+          { label: "1 1/18", wrongNl: "", wrongZh: "" },
+          { label: "19/18", wrongNl: "19/18 klopt, maar haal de hele eruit! 19/18 = 1 1/18.", wrongZh: "19/18 要化为带分数：1 1/18。" },
+          { label: "7/15", wrongNl: "Noemers niet optellen! 2/9 = 4/18 en 5/6 = 15/18.", wrongZh: "不能直接分母相加！先通分到 18。" },
+          { label: "17/18", wrongNl: "4/18 + 15/18 = 19/18 = 1 1/18.", wrongZh: "4 + 15 = 19，不是 17。" }
+        ], answer: "1 1/18", ruleNl: "4/18 + 15/18 = 19/18 = 1 1/18.", ruleZh: "4/18 + 15/18 = 19/18 = 1 1/18。" },
+
+      { id: "l1_8", group: "l1", expr: "11/12 - 3/8",
+        promptNl: "Reken uit (KGV van 12 en 8 = 24): 11/12 - 3/8 =",
+        promptZh: "用 24 通分相减：11/12 - 3/8 =",
+        choices: [
+          { label: "13/24", wrongNl: "", wrongZh: "" },
+          { label: "8/4", wrongNl: "Nooit tellers en noemers los aftrekken!", wrongZh: "不能分子减分子、分母减分母！" },
+          { label: "15/24", wrongNl: "11/12 = 22/24 en 3/8 = 9/24 -> 22 - 9 = 13!", wrongZh: "22/24 - 9/24 = 13/24，不是 15/24。" },
+          { label: "31/24", wrongNl: "22 + 9 = 31 is +, maar hier staat −!", wrongZh: "这里是减法，不是加法。" }
+        ], answer: "13/24", ruleNl: "22/24 - 9/24 = 13/24.", ruleZh: "22/24 - 9/24 = 13/24。" },
+
+      // --- LEVEL 2: Echte breuken × & Kruislings vereenvoudigen (提前交叉约分!) ---
+      { id: "l2_1", group: "l2", expr: "3/4 × 4/9",
+        promptNl: "Gebruik KRUISLINGS VEREENVOUDIGEN (niet eerst 12/36 uitrekenen!): 3/4 × 4/9 =",
+        promptZh: "使用【提前交叉约分】（不要死算 12/36！）：3/4 × 4/9 =",
+        choices: [
+          { label: "1/3", wrongNl: "", wrongZh: "" },
+          { label: "12/36", wrongNl: "Dat is 'doodrekenen' én nog niet vereenvoudigd! Streep 4 tegen 4 weg en deel 3 & 9 door 3 -> meteen 1/3!", wrongZh: "这就是“死算”且没约分！4 和 4 消掉，3 和 9 约分得 1 和 3，直接出 1/3！" },
+          { label: "7/13", wrongNl: "Bij × vermenigvuldig je, niet optellen!", wrongZh: "乘法不能相加！" },
+          { label: "3/9", wrongNl: "3/9 kun je nog verder vereenvoudigen (÷3) tot 1/3!", wrongZh: "3/9 还能继续约分（同除以 3）得到 1/3！" }
+        ], answer: "1/3", ruleNl: "4 en 4 vallen tegen elkaar weg (÷4 = 1); 3 en 9 deel je door 3 (1 en 3) -> 1/1 × 1/3 = 1/3!", ruleZh: "4 和 4 交叉消去，3 和 9 同除以 3，一步得出 1/3！" },
+
+      { id: "l2_2", group: "l2", expr: "6/7 × 14/15",
+        promptNl: "Kruislings vereenvoudigen! Hoe vereenvoudig je 6/7 × 14/15 VOORAF?",
+        promptZh: "提前交叉约分！6/7 × 14/15 约分后直接算出结果：",
+        choices: [
+          { label: "4/5", wrongNl: "", wrongZh: "" },
+          { label: "84/105", wrongNl: "84/105 is doodrekenen zonder vereenvoudigen! 14÷7=2, en 6 & 15 ÷3 -> 2 & 5 -> 2×2 / 1×5 = 4/5!", wrongZh: "84/105 没约分！14 和 7 约成 2 和 1，6 和 15 同除以 3 成 2 和 5 -> 4/5！" },
+          { label: "2/5", wrongNl: "Vergeet de 2 uit 14÷7 niet! (2 × 2) / (1 × 5) = 4/5.", wrongZh: "分子还有 14÷7 剩下的 2：2×2 = 4，所以是 4/5。" },
+          { label: "6/15", wrongNl: "Je bent vergeten 14 en 7 te delen én 6 en 15 te vereenvoudigen.", wrongZh: "漏掉了分子剩下的 2 且 6/15 还没约分。" }
+        ], answer: "4/5", ruleNl: "14 en 7 (÷7 -> 2 en 1); 6 en 15 (÷3 -> 2 en 5) -> (2×2)/(1×5) = 4/5!", ruleZh: "14÷7=2，6 和 15 同除 3 得 2 和 5 -> 2×2 / 1×5 = 4/5！" },
+
+      { id: "l2_3", group: "l2", expr: "5/12 × 8/15",
+        promptNl: "Kruislings vereenvoudigen en uitrekenen: 5/12 × 8/15 =",
+        promptZh: "先交叉约分再相乘：5/12 × 8/15 =",
+        choices: [
+          { label: "2/9", wrongNl: "", wrongZh: "" },
+          { label: "40/180", wrongNl: "Niet doodrekenen! Vereenvoudig vooraf: 5 & 15 (÷5 -> 1 & 3), 8 & 12 (÷4 -> 2 & 3) -> 2/9!", wrongZh: "千万别死算 40/180！5 和 15 约成 1 和 3，8 和 12 同除以 4 约成 2 和 3 -> 2/9！" },
+          { label: "4/9", wrongNl: "8 ÷ 4 = 2 en 12 ÷ 4 = 3 -> 1×2 / 3×3 = 2/9 (niet 4/9).", wrongZh: "8÷4=2，所以分子是 1×2=2，不是 4。" },
+          { label: "1/6", wrongNl: "Controleer: 1×2 = 2 en 3×3 = 9 -> 2/9.", wrongZh: "再核对一下：1×2=2，3×3=9，结果是 2/9。" }
+        ], answer: "2/9", ruleNl: "5 & 15 (÷5 -> 1 & 3); 8 & 12 (÷4 -> 2 & 3) -> (1×2)/(3×3) = 2/9.", ruleZh: "5 和 15 约去 5，8 和 12 约去 4 -> 2/9。" },
+
+      { id: "l2_4", group: "l2", expr: "9/10 × 5/12",
+        promptNl: "Kruislings vereenvoudigen: 9/10 × 5/12 =",
+        promptZh: "交叉约分计算：9/10 × 5/12 =",
+        choices: [
+          { label: "3/8", wrongNl: "", wrongZh: "" },
+          { label: "45/120", wrongNl: "Nog niet vereenvoudigd! 9 & 12 (÷3 -> 3 & 4), 5 & 10 (÷5 -> 1 & 2) -> 3/8.", wrongZh: "没约分！9 和 12 约成 3 和 4，5 和 10 约成 1 和 2 -> 3/8！" },
+          { label: "3/4", wrongNl: "Vergeet de 2 bij 10÷5 niet: 2 × 4 = 8 in de noemer!", wrongZh: "10 除以 5 还剩 2，分母是 2×4 = 8。" },
+          { label: "1/8", wrongNl: "9 ÷ 3 = 3 -> teller is 3×1 = 3, dus 3/8.", wrongZh: "9 除以 3 得 3，所以分子是 3。" }
+        ], answer: "3/8", ruleNl: "9 & 12 (÷3 -> 3 & 4); 5 & 10 (÷5 -> 1 & 2) -> 3/8!", ruleZh: "9 和 12 同除 3，5 和 10 同除 5 -> 3/8！" },
+
+      { id: "l2_5", group: "l2", expr: "7/16 × 8/21",
+        promptNl: "Kruislings vereenvoudigen: 7/16 × 8/21 =",
+        promptZh: "交叉约分计算：7/16 × 8/21 =",
+        choices: [
+          { label: "1/6", wrongNl: "", wrongZh: "" },
+          { label: "56/336", wrongNl: "Veel te grote getallen! 7 & 21 (÷7 -> 1 & 3), 8 & 16 (÷8 -> 1 & 2) -> 1/6!", wrongZh: "数字太大别死算！7 和 21 约成 1 和 3，8 和 16 约成 1 和 2 -> 直接得 1/6！" },
+          { label: "1/5", wrongNl: "Noemers bij × moet je vermenigvuldigen (2 × 3 = 6), niet optellen!", wrongZh: "乘法分母要相乘（2×3=6），不是相加！" },
+          { label: "2/3", wrongNl: "De 2 staat onderaan (16÷8) en de 3 ook onderaan -> 1 / (2×3) = 1/6.", wrongZh: "2 和 3 都在分母位置，所以是 1/6。" }
+        ], answer: "1/6", ruleNl: "7 & 21 -> 1 & 3; 8 & 16 -> 1 & 2 -> 1/(2×3) = 1/6!", ruleZh: "7/21 约成 1/3，8/16 约成 1/2 -> 1/6！" },
+
+      { id: "l2_6", group: "l2", expr: "4/9 × 3/8",
+        promptNl: "Reken handig uit: 4/9 × 3/8 =",
+        promptZh: "巧算：4/9 × 3/8 =",
+        choices: [
+          { label: "1/6", wrongNl: "", wrongZh: "" },
+          { label: "12/72", wrongNl: "12/72 is niet vereenvoudigd! 4 & 8 -> 1 & 2; 3 & 9 -> 1 & 3 -> 1/6.", wrongZh: "还没约分！交叉约分直接得 1/6。" },
+          { label: "1/3", wrongNl: "Vergeet 8÷4=2 niet: 2 × 3 = 6 -> 1/6.", wrongZh: "分母是 3×2 = 6。" },
+          { label: "7/17", wrongNl: "Nooit tellers en noemers optellen bij ×!", wrongZh: "乘法不能上下相加！" }
+        ], answer: "1/6", ruleNl: "4 & 8 (÷4 -> 1 & 2); 3 & 9 (÷3 -> 1 & 3) -> 1/6.", ruleZh: "交叉约分得 1/6。" },
+
+      { id: "l2_7", group: "l2", expr: "15/22 × 11/25",
+        promptNl: "Grote getallen? Juist makkelijk met kruislings vereenvoudigen! 15/22 × 11/25 =",
+        promptZh: "大数字别慌，用交叉约分秒杀：15/22 × 11/25 =",
+        choices: [
+          { label: "3/10", wrongNl: "", wrongZh: "" },
+          { label: "165/550", wrongNl: "Doodrekenen! 15 & 25 (÷5 -> 3 & 5); 11 & 22 (÷11 -> 1 & 2) -> 3/10.", wrongZh: "别死算 165/550！15 和 25 同除 5 得 3 和 5，11 和 22 同除 11 得 1 和 2 -> 3/10！" },
+          { label: "3/5", wrongNl: "Vergeet de 2 uit 22÷11 niet: 2 × 5 = 10.", wrongZh: "22÷11 剩 2，分母是 2×5 = 10。" },
+          { label: "5/10", wrongNl: "15 ÷ 5 = 3, dus 3/10.", wrongZh: "15÷5 = 3，分子是 3。" }
+        ], answer: "3/10", ruleNl: "15 & 25 -> 3 & 5; 11 & 22 -> 1 & 2 -> (3×1)/(2×5) = 3/10!", ruleZh: "15 和 25 约去 5，11 和 22 约去 11 -> 3/10！" },
+
+      { id: "l2_8", group: "l2", expr: "3/4 × 2/5 × 5/6",
+        promptNl: "3 breuken keer elkaar! Streep slim weg: 3/4 × 2/5 × 5/6 =",
+        promptZh: "三个分数连乘！先交叉约分再算：3/4 × 2/5 × 5/6 =",
+        choices: [
+          { label: "1/4", wrongNl: "", wrongZh: "" },
+          { label: "30/120", wrongNl: "Niet 30/120 laten staan! 5 en 5 weg, 3×2 = 6 valt weg tegen de noemer 6 -> blijft alleen 1/4 over!", wrongZh: "5 和 5 消掉，分子 3×2=6 和分母 6 直接消掉，瞬间只剩 1/4！" },
+          { label: "1/2", wrongNl: "De 4 in de noemer blijft staan -> 1/4!", wrongZh: "分母的 4 还在，结果是 1/4。" },
+          { label: "3/4", wrongNl: "2/5 × 5/6 = 1/3, en 3/4 × 1/3 = 1/4!", wrongZh: "3 和 6 约分了，不能还留着 3/4。" }
+        ], answer: "1/4", ruleNl: "5 en 5 weg; 3×2 = 6 valt weg tegen 6 -> meteen 1/4!", ruleZh: "5 与 5 消，3×2=6 与分母 6 消，直接得 1/4！" },
+
+      // --- LEVEL 3: Echte breuken ÷ (除以分数 = 乘以倒数 + 约分) ---
+      { id: "l3_1", group: "l3", expr: "2/3 ÷ 4/5",
+        promptNl: "Delen door een breuk = × het omgekeerde! Reken uit: 2/3 ÷ 4/5 =",
+        promptZh: "除以分数 = 乘以倒数！计算：2/3 ÷ 4/5 =",
+        choices: [
+          { label: "5/6", wrongNl: "", wrongZh: "" },
+          { label: "8/15", wrongNl: "Je hebt gewoon vermenigvuldigd (2/3 × 4/5) zonder om te keren!", wrongZh: "你直接乘了，忘了把第二个分数 4/5 倒过来变成 5/4！" },
+          { label: "6/5", wrongNl: "Pas op! Draai ALLEEN de tweede breuk om (2/3 × 5/4), niet de eerste (3/2 × 4/5)!", wrongZh: "经典陷阱！只能把第二个分数倒过来，不能倒第一个！" },
+          { label: "10/12", wrongNl: "10/12 klopt, maar vereenvoudig nog (÷2) -> 5/6!", wrongZh: "10/12 还没约分，除以 2 得 5/6！" }
+        ], answer: "5/6", ruleNl: "2/3 ÷ 4/5 = 2/3 × 5/4 -> vereenvoudig 2 & 4 (1 & 2) -> 5/6!", ruleZh: "2/3 × 5/4，2 和 4 交叉约分得 5/6！" },
+
+      { id: "l3_2", group: "l3", expr: "3/4 ÷ 3/8",
+        promptNl: "Omkeren + kruislings vereenvoudigen: 3/4 ÷ 3/8 =",
+        promptZh: "先倒数，再交叉约分：3/4 ÷ 3/8 =",
+        choices: [
+          { label: "2", wrongNl: "", wrongZh: "" },
+          { label: "9/32", wrongNl: "Dat is 3/4 × 3/8! Bij delen eerst 3/8 omkeren naar 8/3.", wrongZh: "那是乘法，除法要先把 3/8 变成 8/3！" },
+          { label: "1/2", wrongNl: "Je hebt de verkeerde breuk omgedraaid (4/3 × 3/8 = 1/2)! Draai de TWEEDE om: 3/4 × 8/3 = 2!", wrongZh: "倒错位置了！应该倒第二个分数：3/4 × 8/3 = 2！" },
+          { label: "24/12", wrongNl: "24/12 = 2 hele! Altijd zo ver mogelijk vereenvoudigen.", wrongZh: "24/12 就是整数 2！" }
+        ], answer: "2", ruleNl: "3/4 × 8/3 -> 3 en 3 weg, 8 ÷ 4 = 2!", ruleZh: "3/4 × 8/3，3 消去，8÷4 = 2！" },
+
+      { id: "l3_3", group: "l3", expr: "5/6 ÷ 10/9",
+        promptNl: "Omkeren + kruislings vereenvoudigen: 5/6 ÷ 10/9 =",
+        promptZh: "倒数 + 交叉约分计算：5/6 ÷ 10/9 =",
+        choices: [
+          { label: "3/4", wrongNl: "", wrongZh: "" },
+          { label: "4/3", wrongNl: "Je hebt de eerste breuk omgedraaid in plaats van de tweede!", wrongZh: "把第一个分数倒过来了！只能倒第二个分数。" },
+          { label: "45/60", wrongNl: "Niet vereenvoudigd! 5/6 × 9/10 -> 5 & 10 (1 & 2), 9 & 6 (3 & 2) -> 3/4!", wrongZh: "还没约分！5 和 10 约成 1 和 2，9 和 6 约成 3 和 2 -> 3/4！" },
+          { label: "25/27", wrongNl: "5/6 × 10/9 zonder omkeren geeft 25/27 — vergeet niet om te keren!", wrongZh: "忘了把 10/9 倒过来变成 9/10！" }
+        ], answer: "3/4", ruleNl: "5/6 × 9/10 -> 5 & 10 (1 & 2); 9 & 6 (3 & 2) -> (1×3)/(2×2) = 3/4!", ruleZh: "5/6 × 9/10 交叉约分后得 3/4！" },
+
+      { id: "l3_4", group: "l3", expr: "6 ÷ 2/3",
+        promptNl: "Geheel getal gedeeld door een breuk (6 = 6/1): 6 ÷ 2/3 =",
+        promptZh: "整数除以分数（把 6 看作 6/1）：6 ÷ 2/3 =",
+        choices: [
+          { label: "9", wrongNl: "", wrongZh: "" },
+          { label: "4", wrongNl: "4 is 6 × 2/3! Bij delen eerst 2/3 omkeren: 6 × 3/2 = 9!", wrongZh: "4 是 6 × 2/3 的结果！除法要乘以倒数：6 × 3/2 = 9！" },
+          { label: "1/9", wrongNl: "Je hebt 6 omgedraaid naar 1/6 in plaats van 2/3 om te draaien!", wrongZh: "你把 6 倒成了 1/6，应该倒第二个分数 2/3！" },
+          { label: "18/2", wrongNl: "18/2 is goed, maar 18 ÷ 2 = 9!", wrongZh: "18/2 可以化简成整数 9！" }
+        ], answer: "9", ruleNl: "6 ÷ 2/3 = 6/1 × 3/2 -> 6 ÷ 2 = 3, en 3 × 3 = 9! (Logisch: in 6 hele passen 9 stukjes van 2/3!)", ruleZh: "6 × 3/2 = 9！（6 里面有 9 个 2/3！）" },
+
+      { id: "l3_5", group: "l3", expr: "4/5 ÷ 2",
+        promptNl: "Breuk gedeeld door een heel getal (2 = 2/1, omgekeerde = 1/2): 4/5 ÷ 2 =",
+        promptZh: "分数除以整数（2 的倒数是 1/2）：4/5 ÷ 2 =",
+        choices: [
+          { label: "2/5", wrongNl: "", wrongZh: "" },
+          { label: "8/5", wrongNl: "8/5 is 4/5 × 2! Als je door 2 deelt, wordt het kleiner: 4/5 × 1/2 = 2/5.", wrongZh: "除以 2 会变小，不能乘以 2！4/5 × 1/2 = 2/5。" },
+          { label: "2/10", wrongNl: "Je hebt zowel de teller als de noemer veranderd; 4/5 ÷ 2 = 4/5 × 1/2 = 2/5.", wrongZh: "只需要 4/5 × 1/2 = 2/5。" },
+          { label: "5/2", wrongNl: "Draai 2 om (1/2), niet 4/5!", wrongZh: "是把 2 倒成 1/2，不是倒 4/5！" }
+        ], answer: "2/5", ruleNl: "4/5 ÷ 2 = 4/5 × 1/2 = 2/5 (4 vijfden gedeeld door 2 = 2 vijfden!).", ruleZh: "4/5 ÷ 2 = 4/5 × 1/2 = 2/5！" },
+
+      { id: "l3_6", group: "l3", expr: "7/8 ÷ 7/12",
+        promptNl: "Omkeren + kruislings vereenvoudigen: 7/8 ÷ 7/12 =",
+        promptZh: "倒数 + 交叉约分计算：7/8 ÷ 7/12 =",
+        choices: [
+          { label: "1 1/2", wrongNl: "", wrongZh: "" },
+          { label: "3/2", wrongNl: "3/2 klopt, maar haal de hele eruit -> 1 1/2!", wrongZh: "3/2 要化成带分数：1 1/2！" },
+          { label: "2/3", wrongNl: "Draai 7/12 om naar 12/7 (niet 7/8)! 7/8 × 12/7 = 12/8 = 1 1/2.", wrongZh: "你倒错分数了！7/8 × 12/7 = 12/8 = 1 1/2。" },
+          { label: "49/96", wrongNl: "Dat is × in plaats van ÷.", wrongZh: "那是乘法，这里是除法。" }
+        ], answer: "1 1/2", ruleNl: "7/8 × 12/7 -> 7 en 7 weg; 12 en 8 (÷4 -> 3 en 2) -> 3/2 = 1 1/2!", ruleZh: "7/8 × 12/7，7 消去，12 和 8 约去 4 得 3/2 = 1 1/2！" },
+
+      { id: "l3_7", group: "l3", expr: "3/10 ÷ 9/20",
+        promptNl: "Omkeren + kruislings vereenvoudigen: 3/10 ÷ 9/20 =",
+        promptZh: "倒数 + 交叉约分：3/10 ÷ 9/20 =",
+        choices: [
+          { label: "2/3", wrongNl: "", wrongZh: "" },
+          { label: "1 1/2", wrongNl: "Je hebt de eerste breuk omgedraaid! Doe 3/10 × 20/9.", wrongZh: "倒错成第一个分数了！应该是 3/10 × 20/9。" },
+          { label: "60/90", wrongNl: "60/90 moet je vereenvoudigen (÷30) -> 2/3!", wrongZh: "还没约分！约分后是 2/3。" },
+          { label: "27/200", wrongNl: "Dat is × zonder omkeren.", wrongZh: "忘了把第二个分数倒过来。" }
+        ], answer: "2/3", ruleNl: "3/10 × 20/9 -> 3 & 9 (1 & 3), 20 & 10 (2 & 1) -> 2/3!", ruleZh: "3/10 × 20/9 交叉约分得 2/3！" },
+
+      { id: "l3_8", group: "l3", expr: "5/9 ÷ 10/3",
+        promptNl: "Reken uit: 5/9 ÷ 10/3 =",
+        promptZh: "计算：5/9 ÷ 10/3 =",
+        choices: [
+          { label: "1/6", wrongNl: "", wrongZh: "" },
+          { label: "6", wrongNl: "Je hebt 5/9 omgedraaid in plaats van 10/3!", wrongZh: "倒成第一个分数了！" },
+          { label: "15/90", wrongNl: "Vereenvoudig 15/90 (÷15) -> 1/6!", wrongZh: "还没约分，15/90 = 1/6！" },
+          { label: "50/27", wrongNl: "Vergeet niet om te keren naar 3/10.", wrongZh: "忘了倒数！" }
+        ], answer: "1/6", ruleNl: "5/9 × 3/10 -> 5 & 10 (1 & 2); 3 & 9 (1 & 3) -> 1/6!", ruleZh: "5/9 × 3/10 交叉约分得 1/6！" },
+
+      // --- LEVEL 4: Echte breuken Mix (+, -, ×, ÷ + Rekenvolgorde) ---
+      { id: "l4_1", group: "l4", expr: "1/2 + 1/3 × 3/4",
+        promptNl: "Let op de rekensvolgorde (× gaat vóór +)! 1/2 + 1/3 × 3/4 =",
+        promptZh: "注意运算顺序（先乘除后加减！）：1/2 + 1/3 × 3/4 =",
+        choices: [
+          { label: "3/4", wrongNl: "", wrongZh: "" },
+          { label: "5/8", wrongNl: "Je hebt eerst 1/2 + 1/3 = 5/6 gedaan! Maar × gaat vóór +: eerst 1/3 × 3/4 = 1/4, dan 1/2 + 1/4 = 3/4!", wrongZh: "不能先算加法！先算 1/3 × 3/4 = 1/4，再算 1/2 + 1/4 = 3/4！" },
+          { label: "1/4", wrongNl: "1/4 is alleen het ×-stukje; tel er nog 1/2 (= 2/4) bij op!", wrongZh: "1/4 只是乘法部分的结果，还要加上 1/2！" }
+        ], answer: "3/4", ruleNl: "Eerst × (1/3 × 3/4 = 1/4), dan + (2/4 + 1/4 = 3/4)!", ruleZh: "先乘后加：1/3 × 3/4 = 1/4，再 1/2 + 1/4 = 3/4！" },
+
+      { id: "l4_2", group: "l4", expr: "3/4 - 1/2 ÷ 2",
+        promptNl: "Rekenvolgorde (÷ gaat vóór −): 3/4 - 1/2 ÷ 2 =",
+        promptZh: "先算除法再算减法：3/4 - 1/2 ÷ 2 =",
+        choices: [
+          { label: "1/2", wrongNl: "", wrongZh: "" },
+          { label: "1/8", wrongNl: "Dat zou (3/4 - 1/2) ÷ 2 zijn! Doe eerst 1/2 ÷ 2 = 1/4, dan 3/4 - 1/4 = 2/4 = 1/2.", wrongZh: "不能先算减法！先算 1/2 ÷ 2 = 1/4，再算 3/4 - 1/4 = 2/4 = 1/2！" },
+          { label: "2/4", wrongNl: "2/4 klopt, maar vereenvoudig nog -> 1/2!", wrongZh: "2/4 还要约分成 1/2！" }
+        ], answer: "1/2", ruleNl: "Eerst 1/2 ÷ 2 = 1/4; dan 3/4 - 1/4 = 2/4 = 1/2!", ruleZh: "先算 1/2 ÷ 2 = 1/4，再算 3/4 - 1/4 = 1/2！" },
+
+      { id: "l4_3", group: "l4", expr: "(1/2 + 1/3) × 6/5",
+        promptNl: "Haakjes gaan altijd eerst! (1/2 + 1/3) × 6/5 =",
+        promptZh: "先算括号里的通分加法，再交叉约分： (1/2 + 1/3) × 6/5 =",
+        choices: [
+          { label: "1", wrongNl: "", wrongZh: "" },
+          { label: "5/6", wrongNl: "5/6 is alleen de uitkomst tussen haakjes! Doe nog × 6/5 -> 5/6 × 6/5 = 1!", wrongZh: "5/6 只是括号里的结果，还要乘以 6/5 得 1！" },
+          { label: "9/10", wrongNl: "Als je de haakjes vergeet, krijg je 1/2 + 2/5 = 9/10. Haakjes eerst!", wrongZh: "不能忽略括号！先算括号得 5/6，再 5/6 × 6/5 = 1。" }
+        ], answer: "1", ruleNl: "(3/6 + 2/6) = 5/6; dan 5/6 × 6/5 = 1!", ruleZh: "括号内 = 5/6，5/6 × 6/5 = 1！" },
+
+      { id: "l4_4", group: "l4", expr: "5/8 × 4/5 ÷ 1/2",
+        promptNl: "Van links naar rechts (× en ÷): 5/8 × 4/5 ÷ 1/2 =",
+        promptZh: "乘除同级从左往右算：5/8 × 4/5 ÷ 1/2 =",
+        choices: [
+          { label: "1", wrongNl: "", wrongZh: "" },
+          { label: "1/4", wrongNl: "Je hebt op het eind × 1/2 gedaan in plaats van ÷ 1/2 (= × 2)!", wrongZh: "最后是 ÷ 1/2（相当于 × 2），不是 × 1/2！" },
+          { label: "1/2", wrongNl: "5/8 × 4/5 = 1/2, en daarna nog ÷ 1/2 (= × 2) = 1!", wrongZh: "前两步是 1/2，再除以 1/2 等于 1！" }
+        ], answer: "1", ruleNl: "5/8 × 4/5 = 1/2; en 1/2 ÷ 1/2 = 1!", ruleZh: "5/8 × 4/5 = 1/2，1/2 ÷ 1/2 = 1！" },
+
+      { id: "l4_5", group: "l4", expr: "3/5 + 2/5 × 5/6",
+        promptNl: "Pas op de valstrik: NIET eerst 3/5 + 2/5 = 1 doen! 3/5 + 2/5 × 5/6 =",
+        promptZh: "避开陷阱（不能先算 3/5 + 2/5！）：3/5 + 2/5 × 5/6 =",
+        choices: [
+          { label: "14/15", wrongNl: "", wrongZh: "" },
+          { label: "5/6", wrongNl: "Trap! Je hebt eerst 3/5 + 2/5 = 1 gedaan, maar × gaat vóór +!", wrongZh: "掉进陷阱啦！乘法优先，不能先算 3/5 + 2/5！" },
+          { label: "1/3", wrongNl: "1/3 is alleen 2/5 × 5/6; tel er 3/5 bij op (9/15 + 5/15 = 14/15)!", wrongZh: "1/3 只是乘法部分，还要加上 3/5（9/15 + 5/15 = 14/15）。" }
+        ], answer: "14/15", ruleNl: "Eerst 2/5 × 5/6 = 2/6 = 1/3; dan 3/5 + 1/3 = 9/15 + 5/15 = 14/15!", ruleZh: "先算 2/5 × 5/6 = 1/3，再通分 9/15 + 5/15 = 14/15！" },
+
+      { id: "l4_6", group: "l4", expr: "7/12 - 1/4",
+        promptNl: "Snelle check (+/−): 7/12 - 1/4 =",
+        promptZh: "快速通分减法：7/12 - 1/4 =",
+        choices: [
+          { label: "1/3", wrongNl: "", wrongZh: "" },
+          { label: "4/12", wrongNl: "4/12 is goed, maar vereenvoudig nog (÷4) -> 1/3!", wrongZh: "4/12 还没约分！同除以 4 得 1/3。" },
+          { label: "6/8", wrongNl: "Nooit tellers en noemers los aftrekken!", wrongZh: "不能分子分母各自相减！" }
+        ], answer: "1/3", ruleNl: "7/12 - 3/12 = 4/12 = 1/3.", ruleZh: "7/12 - 3/12 = 4/12 = 1/3。" },
+
+      // --- LEVEL 5: Gemengde getallen + & - (带分数加减 & 借位减法!) ---
+      { id: "l5_1", group: "l5", expr: "2 3/4 + 1 1/2",
+        promptNl: "Tel de gemengde getallen op (vergeet de nieuwe hele niet!): 2 3/4 + 1 1/2 =",
+        promptZh: "带分数相加（注意进位成整数！）：2 3/4 + 1 1/2 =",
+        choices: [
+          { label: "4 1/4", wrongNl: "", wrongZh: "" },
+          { label: "3 5/4", wrongNl: "5/4 is groter dan 1! Haal de hele uit 5/4 (= 1 1/4) -> 3 + 1 1/4 = 4 1/4.", wrongZh: "5/4 是假分数，要进位 1 到整数部分：3 + 1 1/4 = 4 1/4！" },
+          { label: "3 4/6", wrongNl: "Je hebt tellers en noemers opgeteld! Maak eerst 1/2 = 2/4.", wrongZh: "不能把分子分母直接相加！先把 1/2 通分成 2/4。" },
+          { label: "3 1/4", wrongNl: "Vergeet niet 1 bij de helen op te tellen toen 5/4 -> 1 1/4 werd!", wrongZh: "进位后整数部分 2 + 1 + 1 = 4，不是 3！" }
+        ], answer: "4 1/4", ruleNl: "2+1 = 3; 3/4 + 2/4 = 5/4 = 1 1/4 -> samen 4 1/4!", ruleZh: "整数 2+1=3，分数 3/4 + 2/4 = 5/4 = 1 1/4，合计 4 1/4！" },
+
+      { id: "l5_2", group: "l5", expr: "3 1/4 - 1 3/4",
+        promptNl: "Aftrekken met LENEN! (1/4 is te klein voor 3/4): 3 1/4 - 1 3/4 =",
+        promptZh: "退位借 1 减法！（1/4 不够减 3/4，向整数 3 借 1）：3 1/4 - 1 3/4 =",
+        choices: [
+          { label: "1 1/2", wrongNl: "", wrongZh: "" },
+          { label: "2 2/4", wrongNl: "Grote valstrik! Je hebt 3/4 - 1/4 omgedraaid! Leen 1 hele van 3: 3 1/4 = 2 5/4 -> 2 5/4 - 1 3/4 = 1 2/4 = 1 1/2!", wrongZh: "经典大陷阱！不能倒过来用 3/4 - 1/4！要向 3 借 1（= 4/4）：2 5/4 - 1 3/4 = 1 2/4 = 1 1/2！" },
+          { label: "1 2/4", wrongNl: "1 2/4 is goed gerekend, maar vereenvoudig nog -> 1 1/2!", wrongZh: "1 2/4 还没约分！化简得 1 1/2。" },
+          { label: "2 1/2", wrongNl: "Omdat je 1 hele hebt geleend van 3, blijft er 2 - 1 = 1 hele over, niet 2!", wrongZh: "3 被借走 1 后只剩 2，2 - 1 = 1！" }
+        ], answer: "1 1/2", ruleNl: "3 1/4 = 2 5/4; dan 2 5/4 - 1 3/4 = 1 2/4 = 1 1/2!", ruleZh: "借位：3 1/4 = 2 5/4，再减 1 3/4 得 1 2/4 = 1 1/2！" },
+
+      { id: "l5_3", group: "l5", expr: "4 1/3 - 1 1/2",
+        promptNl: "Eerst gelijknamig (noemer 6), dan lenen: 4 1/3 - 1 1/2 =",
+        promptZh: "先通分（分母 6），再向整数借位：4 1/3 - 1 1/2 =",
+        choices: [
+          { label: "2 5/6", wrongNl: "", wrongZh: "" },
+          { label: "3 1/6", wrongNl: "Je hebt 3/6 - 2/6 omgedraaid! 4 2/6 - 1 3/6 -> leen 1 hele: 3 8/6 - 1 3/6 = 2 5/6!", wrongZh: "不能倒过来减！4 2/6 借 1 变成 3 8/6，再减 1 3/6 得 2 5/6！" },
+          { label: "3 5/6", wrongNl: "Je bent vergeten 1 van 4 af te halen na het lenen!", wrongZh: "借位后 4 变成了 3，3 - 1 = 2！" },
+          { label: "2 1/6", wrongNl: "Als je 1 (= 6/6) leent bij 2/6, krijg je 8/6 -> 8/6 - 3/6 = 5/6.", wrongZh: "借来的 1 是 6/6，加上原来的 2/6 是 8/6，8 - 3 = 5。" }
+        ], answer: "2 5/6", ruleNl: "4 2/6 - 1 3/6 = 3 8/6 - 1 3/6 = 2 5/6!", ruleZh: "4 2/6 = 3 8/6，减去 1 3/6 得 2 5/6！" },
+
+      { id: "l5_4", group: "l5", expr: "5 - 2 3/8",
+        promptNl: "Heel getal min een gemengd getal (schrijf 5 als 4 8/8): 5 - 2 3/8 =",
+        promptZh: "整数减带分数（把 5 拆成 4 8/8）：5 - 2 3/8 =",
+        choices: [
+          { label: "2 5/8", wrongNl: "", wrongZh: "" },
+          { label: "3 3/8", wrongNl: "Fout! Je moet die 3/8 er nog vanaf trekken! 4 8/8 - 2 3/8 = 2 5/8.", wrongZh: "错！不能直接 5-2 再把 3/8 照抄下来，要把 5 拆成 4 8/8 去减！" },
+          { label: "3 5/8", wrongNl: "Van 5 heb je er 1 (= 8/8) geleend, dus 4 - 2 = 2, niet 3!", wrongZh: "5 借出 1 变成 4，4 - 2 = 2！" },
+          { label: "2 3/8", wrongNl: "8/8 - 3/8 = 5/8, niet 3/8.", wrongZh: "8/8 - 3/8 = 5/8。" }
+        ], answer: "2 5/8", ruleNl: "5 = 4 8/8 -> 4 8/8 - 2 3/8 = 2 5/8!", ruleZh: "把 5 改写成 4 8/8，再减 2 3/8 得 2 5/8！" },
+
+      { id: "l5_5", group: "l5", expr: "1 5/6 + 2 2/3",
+        promptNl: "Optellen + vereenvoudigen: 1 5/6 + 2 2/3 =",
+        promptZh: "带分数通分相加并化简：1 5/6 + 2 2/3 =",
+        choices: [
+          { label: "4 1/2", wrongNl: "", wrongZh: "" },
+          { label: "4 3/6", wrongNl: "4 3/6 klopt, maar vereenvoudig 3/6 -> 4 1/2!", wrongZh: "3/6 还没约分，化简得 4 1/2！" },
+          { label: "3 9/6", wrongNl: "Haal de hele uit 9/6 (= 1 3/6 = 1 1/2) -> 4 1/2!", wrongZh: "9/6 要进位并约分！" },
+          { label: "3 7/9", wrongNl: "Noemers niet optellen! 2/3 = 4/6.", wrongZh: "分母不能直接相加，先把 2/3 通分成 4/6。" }
+        ], answer: "4 1/2", ruleNl: "1+2=3; 5/6 + 4/6 = 9/6 = 1 3/6 = 1 1/2 -> 4 1/2!", ruleZh: "3 + 9/6 = 4 3/6 = 4 1/2！" },
+
+      { id: "l5_6", group: "l5", expr: "6 2/5 - 2 7/10",
+        promptNl: "Gelijknamig maken + lenen: 6 2/5 - 2 7/10 =",
+        promptZh: "通分并借位计算：6 2/5 - 2 7/10 =",
+        choices: [
+          { label: "3 7/10", wrongNl: "", wrongZh: "" },
+          { label: "4 3/10", wrongNl: "6 4/10 - 2 7/10: je kunt geen 7/10 van 4/10 aftrekken! Leen 1: 5 14/10 - 2 7/10 = 3 7/10.", wrongZh: "4/10 不够减 7/10，不能倒减！向 6 借 1 成 5 14/10，减去 2 7/10 得 3 7/10！" },
+          { label: "4 7/10", wrongNl: "Na het lenen wordt 6 een 5 -> 5 - 2 = 3, niet 4!", wrongZh: "6 借走 1 后是 5，5 - 2 = 3！" }
+        ], answer: "3 7/10", ruleNl: "6 4/10 = 5 14/10 -> 5 14/10 - 2 7/10 = 3 7/10!", ruleZh: "6 4/10 = 5 14/10，减 2 7/10 = 3 7/10！" },
+
+      // --- LEVEL 6: Gemengde getallen & Onechte breuken × ---
+      { id: "l6_1", group: "l6", expr: "2 1/2 × 1 3/5",
+        promptNl: "Maak EERST onechte breuken, vereenvoudig kruislings en reken uit: 2 1/2 × 1 3/5 =",
+        promptZh: "先化成假分数，再交叉约分：2 1/2 × 1 3/5 =",
+        choices: [
+          { label: "4", wrongNl: "", wrongZh: "" },
+          { label: "2 3/10", wrongNl: "VALSTRIK! Je mag bij × NOOIT apart 2×1 en 1/2 × 3/5 doen! Zet eerst om: 5/2 × 8/5 = 4!", wrongZh: "大陷阱！带分数乘法绝对不能“整数×整数 + 分数×分数”！必须先化假分数：5/2 × 8/5 = 4！" },
+          { label: "40/10", wrongNl: "40/10 = 4! Streep 5 en 5 weg en deel 8 ÷ 2 = 4.", wrongZh: "40/10 就是整数 4！" },
+          { label: "3 1/2", wrongNl: "5/2 × 8/5 -> 5 en 5 weg, 8 ÷ 2 = 4.", wrongZh: "5 消去，8÷2 = 4。" }
+        ], answer: "4", ruleNl: "2 1/2 = 5/2 en 1 3/5 = 8/5 -> 5/2 × 8/5 -> 5 & 5 weg, 8 ÷ 2 = 4!", ruleZh: "先化假分数 5/2 × 8/5，交叉约分秒出 4！" },
+
+      { id: "l6_2", group: "l6", expr: "2 1/2 × 2 1/2",
+        promptNl: "Pas op de valstrik (NIET 4 1/4!): 2 1/2 × 2 1/2 =",
+        promptZh: "避开陷阱（绝不是 4 1/4！）：2 1/2 × 2 1/2 =",
+        choices: [
+          { label: "6 1/4", wrongNl: "", wrongZh: "" },
+          { label: "4 1/4", wrongNl: "Fout! 2 × 2 = 4 en 1/2 × 1/2 = 1/4 mist alle kruisproducten! Gebruik onechte breuken: 5/2 × 5/2 = 25/4 = 6 1/4!", wrongZh: "错！拆开算会漏掉交叉项！必须化成假分数：5/2 × 5/2 = 25/4 = 6 1/4！" },
+          { label: "25/4", wrongNl: "25/4 klopt, maar haal de helen eruit -> 6 1/4!", wrongZh: "25/4 要化成带分数 6 1/4！" },
+          { label: "5", wrongNl: "Dat is 2 1/2 + 2 1/2, niet ×!", wrongZh: "5 是加法，这里是乘法！" }
+        ], answer: "6 1/4", ruleNl: "5/2 × 5/2 = 25/4 = 6 1/4.", ruleZh: "5/2 × 5/2 = 25/4 = 6 1/4。" },
+
+      { id: "l6_3", group: "l6", expr: "1 2/3 × 3/10",
+        promptNl: "Onechte breuk + kruislings vereenvoudigen: 1 2/3 × 3/10 =",
+        promptZh: "先化假分数再交叉约分：1 2/3 × 3/10 =",
+        choices: [
+          { label: "1/2", wrongNl: "", wrongZh: "" },
+          { label: "1 1/5", wrongNl: "Je liet de 1 hele staan en deed alleen 2/3 × 3/10! Zet 1 2/3 eerst om naar 5/3.", wrongZh: "不能把整数 1 晾在一边！先把 1 2/3 化成 5/3。" },
+          { label: "15/30", wrongNl: "Vereenvoudig 15/30 -> 1/2!", wrongZh: "15/30 约分得 1/2！" },
+          { label: "1/5", wrongNl: "5/3 × 3/10 -> 3 & 3 weg, 5 & 10 (1 & 2) -> 1/2!", wrongZh: "3 消去，5 和 10 约分得 1/2。" }
+        ], answer: "1/2", ruleNl: "1 2/3 = 5/3 -> 5/3 × 3/10 -> 3 weg, 5/10 = 1/2!", ruleZh: "5/3 × 3/10 交叉约分得 1/2！" },
+
+      { id: "l6_4", group: "l6", expr: "3 1/3 × 2 1/4",
+        promptNl: "Onechte breuken + kruislings vereenvoudigen: 3 1/3 × 2 1/4 =",
+        promptZh: "先化假分数，再交叉约分：3 1/3 × 2 1/4 =",
+        choices: [
+          { label: "7 1/2", wrongNl: "", wrongZh: "" },
+          { label: "6 1/12", wrongNl: "Je deed apart 3×2 en 1/3×1/4! Zet om: 10/3 × 9/4 -> 9 & 3 (3 & 1), 10 & 4 (5 & 2) -> 15/2 = 7 1/2!", wrongZh: "不能拆开乘！10/3 × 9/4 交叉约分：9÷3=3，10 和 4 同除 2 得 5 和 2 -> 15/2 = 7 1/2！" },
+          { label: "15/2", wrongNl: "15/2 klopt, maar haal de hele eruit -> 7 1/2!", wrongZh: "15/2 要化成带分数 7 1/2！" },
+          { label: "7 1/4", wrongNl: "15 ÷ 2 = 7 rest 1 -> 7 1/2.", wrongZh: "15/2 = 7 1/2。" }
+        ], answer: "7 1/2", ruleNl: "10/3 × 9/4 -> 5/1 × 3/2 = 15/2 = 7 1/2!", ruleZh: "10/3 × 9/4 = 15/2 = 7 1/2！" },
+
+      { id: "l6_5", group: "l6", expr: "4 × 2 3/8",
+        promptNl: "Heel getal × gemengd getal (4 = 4/1): 4 × 2 3/8 =",
+        promptZh: "整数乘带分数：4 × 2 3/8 =",
+        choices: [
+          { label: "9 1/2", wrongNl: "", wrongZh: "" },
+          { label: "8 3/8", wrongNl: "Vergeet niet 4 × 3/8 ook te doen (of 4/1 × 19/8 = 19/2 = 9 1/2)!", wrongZh: "不能只乘整数 4×2 忘了乘 3/8！4/1 × 19/8 = 19/2 = 9 1/2！" },
+          { label: "76/8", wrongNl: "Vereenvoudig 76/8 -> 19/2 = 9 1/2!", wrongZh: "要约分并化成带分数 9 1/2！" }
+        ], answer: "9 1/2", ruleNl: "4/1 × 19/8 -> 4 & 8 (1 & 2) -> 19/2 = 9 1/2!", ruleZh: "4/1 × 19/8，4 和 8 约去 4 得 19/2 = 9 1/2！" },
+
+      { id: "l6_6", group: "l6", expr: "7/4 × 12/21",
+        promptNl: "Onechte breuk × echte breuk (kruislings vereenvoudigen!): 7/4 × 12/21 =",
+        promptZh: "假分数乘法（先交叉约分）：7/4 × 12/21 =",
+        choices: [
+          { label: "1", wrongNl: "", wrongZh: "" },
+          { label: "84/84", wrongNl: "84/84 = 1 hele! 7 & 21 (1 & 3), 12 & 4 (3 & 1) -> 3/3 = 1!", wrongZh: "84/84 就是 1！7 和 21 约成 1 和 3，12÷4=3 -> 3/3 = 1！" },
+          { label: "1/3", wrongNl: "12 ÷ 4 = 3 in de teller, en 21 ÷ 7 = 3 in de noemer -> 3/3 = 1.", wrongZh: "分子剩 3，分母剩 3，结果是 1。" }
+        ], answer: "1", ruleNl: "7 & 21 (1 & 3); 12 & 4 (3 & 1) -> 3/3 = 1!", ruleZh: "交叉约分后得 3/3 = 1！" },
+
+      // --- LEVEL 7: Gemengde getallen & Onechte breuken ÷ ---
+      { id: "l7_1", group: "l7", expr: "1 1/2 ÷ 3/4",
+        promptNl: "Stap 1: onechte breuk -> Stap 2: omkeren -> Stap 3: vereenvoudigen! 1 1/2 ÷ 3/4 =",
+        promptZh: "先化假分数 -> 再乘倒数 -> 交叉约分：1 1/2 ÷ 3/4 =",
+        choices: [
+          { label: "2", wrongNl: "", wrongZh: "" },
+          { label: "1 1/8", wrongNl: "Dat is 1 1/2 × 3/4! Bij delen moet je 3/4 omkeren naar 4/3: 3/2 × 4/3 = 2!", wrongZh: "那是乘法！除法要把 3/4 倒成 4/3：3/2 × 4/3 = 2！" },
+          { label: "1/2", wrongNl: "Je hebt de eerste breuk omgedraaid in plaats van de tweede!", wrongZh: "倒错分数了！" }
+        ], answer: "2", ruleNl: "3/2 ÷ 3/4 = 3/2 × 4/3 -> 3 weg, 4 ÷ 2 = 2!", ruleZh: "3/2 × 4/3 = 2！（1 1/2 里面正好有 2 个 3/4！）" },
+
+      { id: "l7_2", group: "l7", expr: "2 1/4 ÷ 1 1/2",
+        promptNl: "Allebei eerst onechte breuken maken, dan omkeren! 2 1/4 ÷ 1 1/2 =",
+        promptZh: "两个带分数都先化假分数，再乘倒数：2 1/4 ÷ 1 1/2 =",
+        choices: [
+          { label: "1 1/2", wrongNl: "", wrongZh: "" },
+          { label: "2 1/2", wrongNl: "Niet apart 2÷1 en 1/4÷1/2 doen! 9/4 ÷ 3/2 = 9/4 × 2/3 -> 9÷3=3, 2/4=1/2 -> 3/2 = 1 1/2!", wrongZh: "绝对不能整数除以整数、分数除以分数！9/4 × 2/3 交叉约分得 3/2 = 1 1/2！" },
+          { label: "3/2", wrongNl: "3/2 klopt, maar haal de hele eruit -> 1 1/2!", wrongZh: "3/2 要化成带分数 1 1/2！" },
+          { label: "2/3", wrongNl: "Draai 3/2 om naar 2/3, niet andersom.", wrongZh: "要把第二个分数 3/2 倒成 2/3。" }
+        ], answer: "1 1/2", ruleNl: "9/4 ÷ 3/2 = 9/4 × 2/3 -> 9 & 3 (3 & 1); 2 & 4 (1 & 2) -> 3/2 = 1 1/2!", ruleZh: "9/4 × 2/3 交叉约分得 3/2 = 1 1/2！" },
+
+      { id: "l7_3", group: "l7", expr: "3 1/3 ÷ 5",
+        promptNl: "Gemengd getal ÷ heel getal (5 = 5/1, omgekeerde = 1/5): 3 1/3 ÷ 5 =",
+        promptZh: "带分数除以整数：3 1/3 ÷ 5 =",
+        choices: [
+          { label: "2/3", wrongNl: "", wrongZh: "" },
+          { label: "16 2/3", wrongNl: "Dat is 3 1/3 × 5! Bij ÷ 5 doe je × 1/5: 10/3 × 1/5 = 2/3!", wrongZh: "那是乘以 5！除以 5 要乘以 1/5：10/3 × 1/5 = 2/3！" },
+          { label: "10/15", wrongNl: "10/15 klopt, maar vereenvoudig (÷5) -> 2/3!", wrongZh: "10/15 约分得 2/3！" }
+        ], answer: "2/3", ruleNl: "3 1/3 = 10/3 -> 10/3 × 1/5 = 2/3!", ruleZh: "10/3 × 1/5 约去 5 得 2/3！" },
+
+      { id: "l7_4", group: "l7", expr: "7 ÷ 1 3/4",
+        promptNl: "Heel getal ÷ gemengd getal: 7 ÷ 1 3/4 =",
+        promptZh: "整数除以带分数：7 ÷ 1 3/4 =",
+        choices: [
+          { label: "4", wrongNl: "", wrongZh: "" },
+          { label: "12 1/4", wrongNl: "Dat is 7 × 1 3/4! Bij ÷ eerst 1 3/4 = 7/4, dan omkeren: 7 × 4/7 = 4!", wrongZh: "那是乘法！先把 1 3/4 化成 7/4，再倒过来：7 × 4/7 = 4！" },
+          { label: "1/4", wrongNl: "Draai 7/4 om naar 4/7, niet de 7!", wrongZh: "应该倒第二个分数 7/4，不是倒 7！" }
+        ], answer: "4", ruleNl: "7 ÷ 7/4 = 7/1 × 4/7 -> 7 & 7 weg -> 4!", ruleZh: "7 × 4/7，7 消去直接得 4！" },
+
+      { id: "l7_5", group: "l7", expr: "4 1/2 ÷ 1 1/8",
+        promptNl: "Reken handig uit: 4 1/2 ÷ 1 1/8 =",
+        promptZh: "先化假分数再倒数约分：4 1/2 ÷ 1 1/8 =",
+        choices: [
+          { label: "4", wrongNl: "", wrongZh: "" },
+          { label: "4 1/4", wrongNl: "Niet apart 4÷1 en 1/2÷1/8! 9/2 ÷ 9/8 = 9/2 × 8/9 = 4!", wrongZh: "不能拆开除！9/2 × 8/9，9 消去，8÷2 = 4！" },
+          { label: "1/4", wrongNl: "Je hebt de eerste breuk omgedraaid!", wrongZh: "倒错分数了！" }
+        ], answer: "4", ruleNl: "9/2 × 8/9 -> 9 en 9 weg, 8 ÷ 2 = 4!", ruleZh: "9/2 × 8/9 = 4！" },
+
+      { id: "l7_6", group: "l7", expr: "3 3/5 ÷ 2 2/5",
+        promptNl: "Reken uit: 3 3/5 ÷ 2 2/5 =",
+        promptZh: "计算：3 3/5 ÷ 2 2/5 =",
+        choices: [
+          { label: "1 1/2", wrongNl: "", wrongZh: "" },
+          { label: "2/3", wrongNl: "Draai 12/5 om naar 5/12 (niet 18/5)! 18/5 × 5/12 = 18/12 = 3/2 = 1 1/2.", wrongZh: "应该倒第二个分数：18/5 × 5/12 = 18/12 = 1 1/2。" },
+          { label: "18/12", wrongNl: "Vereenvoudig 18/12 (÷6) -> 3/2 = 1 1/2!", wrongZh: "18/12 约分化成带分数是 1 1/2！" }
+        ], answer: "1 1/2", ruleNl: "18/5 × 5/12 -> 5 weg, 18 & 12 (÷6 -> 3 & 2) -> 3/2 = 1 1/2!", ruleZh: "18/5 × 5/12 约分得 3/2 = 1 1/2！" },
+
+      // --- LEVEL 8: Omzetten & Fouten opsporen ---
+      { id: "l8_1", group: "l8", expr: "5 3/8 = ?/8",
+        promptNl: "Zet het gemengde getal om in één onechte breuk: 5 3/8 =",
+        promptZh: "把带分数化成假分数：5 3/8 =",
+        choices: [
+          { label: "43/8", wrongNl: "", wrongZh: "" },
+          { label: "53/8", wrongNl: "Je mag de 5 en 3 niet gewoon naast elkaar plakken (53)! Doe 5 × 8 + 3 = 43 -> 43/8.", wrongZh: "不能把 5 和 3 直接拼成 53！算法是 5 × 8 + 3 = 43 -> 43/8。" },
+          { label: "16/8", wrongNl: "5 × 8 = 40, plus 3 = 43 (niet 5 + 8 + 3).", wrongZh: "5 × 8 + 3 = 43，不是 5 + 8 + 3。" }
+        ], answer: "43/8", ruleNl: "5 × 8 + 3 = 43 -> 43/8!", ruleZh: "整数 × 分母 + 分子：5 × 8 + 3 = 43/8！" },
+
+      { id: "l8_2", group: "l8", expr: "29/6 = ?",
+        promptNl: "Haal de helen uit de onechte breuk: 29/6 =",
+        promptZh: "把假分数化成带分数：29/6 =",
+        choices: [
+          { label: "4 5/6", wrongNl: "", wrongZh: "" },
+          { label: "5 1/6", wrongNl: "5 × 6 = 30, dat is te veel voor 29! 4 × 6 = 24, rest 5 -> 4 5/6.", wrongZh: "5×6=30 超过了 29！4×6=24，余 5，所以是 4 5/6。" },
+          { label: "4 1/6", wrongNl: "29 - 24 = 5 (rest is 5, niet 1).", wrongZh: "29 - 24 = 5，余数是 5。" }
+        ], answer: "4 5/6", ruleNl: "29 ÷ 6 = 4 rest 5 -> 4 5/6!", ruleZh: "29 ÷ 6 = 4 余 5 -> 4 5/6！" },
+
+      { id: "l8_3", group: "l8", expr: "Fout opsporen: 2/5 + 1/3 = 3/8 ?",
+        promptNl: "Een klasgenoot schrijft: '2/5 + 1/3 = 3/8'. Wat is de fout?",
+        promptZh: "有同学算 2/5 + 1/3 = 3/8，他错在哪里？",
+        choices: [
+          { label: "Hij heeft de tellers en noemers los opgeteld zonder eerst gelijknamig te maken (het moet 11/15 zijn!).", wrongNl: "", wrongZh: "" },
+          { label: "Hij had eerst moeten omdraaien.", wrongNl: "Omdraaien doe je alleen bij delen (÷), bij + moet je eerst gelijknamig maken!", wrongZh: "倒数只用于除法；加法必须先通分！" }
+        ], answer: "Hij heeft de tellers en noemers los opgeteld zonder eerst gelijknamig te maken (het moet 11/15 zijn!).", ruleNl: "2/5 + 1/3 = 6/15 + 5/15 = 11/15!", ruleZh: "必须先通分：6/15 + 5/15 = 11/15！" },
+
+      { id: "l8_4", group: "l8", expr: "Fout opsporen: 3/4 ÷ 2/5 = 4/3 × 2/5 ?",
+        promptNl: "Een klasgenoot schrijft: '3/4 ÷ 2/5 = 4/3 × 2/5'. Wat ging er mis?",
+        promptZh: "有同学算 3/4 ÷ 2/5 = 4/3 × 2/5，他犯了什么错？",
+        choices: [
+          { label: "Hij heeft de EERSTE breuk omgedraaid in plaats van de TWEEDE! Het moet 3/4 × 5/2 = 15/8 = 1 7/8 zijn.", wrongNl: "", wrongZh: "" },
+          { label: "Hij had 4/3 × 5/2 moeten doen.", wrongNl: "Als je ze allebei omdraait klopt het ook niet! Draai alleen de tweede breuk om.", wrongZh: "不能两个都倒，只能把第二个分数倒过来！" }
+        ], answer: "Hij heeft de EERSTE breuk omgedraaid in plaats van de TWEEDE! Het moet 3/4 × 5/2 = 15/8 = 1 7/8 zijn.", ruleNl: "Bij ÷ draai je ALTIJD alleen de tweede breuk om!", ruleZh: "分数除法永远只把第二个分数倒过来！" },
+
+      { id: "l8_5", group: "l8", expr: "Welke som is groter dan 1?",
+        promptNl: "Zonder precies uit te rekenen: welke som is GROTER dan 1?",
+        promptZh: "不用死算，估算一下哪个算式的结果【大于 1】？",
+        choices: [
+          { label: "3/4 + 2/5", wrongNl: "", wrongZh: "" },
+          { label: "3/4 × 2/5", wrongNl: "Als je twee echte breuken (<1) met elkaar vermenigvuldigt, wordt het antwoord altijd KLEINER dan 1!", wrongZh: "两个小于 1 的真分数相乘，结果一定小于 1！" },
+          { label: "1/3 + 1/4", wrongNl: "Beide breuken zijn kleiner dan 1/2, dus samen zijn ze kleiner dan 1!", wrongZh: "两个都小于 1/2，加起来肯定小于 1！" }
+        ], answer: "3/4 + 2/5", ruleNl: "3/4 is al 0,75 en 2/5 = 0,40 -> samen meer dan 1 (1 3/20)!", ruleZh: "3/4 = 0.75，2/5 = 0.40，加起来明显大于 1！" },
+
+      // --- LEVEL 9: Verhaaltjessommen (应用题) ---
+      { id: "l9_1", group: "l9", expr: "Plank 3 1/2 m ÷ 7/10 m",
+        promptNl: "Een plank is 3 1/2 meter lang. Ernst zaagt er stukjes van 7/10 meter van. Hoeveel stukjes krijgt hij?",
+        promptZh: "一块木板长 3 1/2 米，Ernst 把它锯成每段 7/10 米的小段，一共能锯成几段？",
+        choices: [
+          { label: "5 stukjes", wrongNl: "", wrongZh: "" },
+          { label: "2 9/20 stukjes", wrongNl: "Je moet delen (3 1/2 ÷ 7/10), niet vermenigvuldigen! 7/2 × 10/7 = 5!", wrongZh: "求“能分成几段”要用除法，不是乘法：7/2 ÷ 7/10 = 7/2 × 10/7 = 5！" },
+          { label: "4 stukjes", wrongNl: "7/2 × 10/7 -> 7 & 7 weg, 10 ÷ 2 = 5!", wrongZh: "7 消去，10 ÷ 2 = 5 段！" }
+        ], answer: "5 stukjes", ruleNl: "3 1/2 ÷ 7/10 = 7/2 × 10/7 = 5 stukjes!", ruleZh: "3 1/2 ÷ 7/10 = 7/2 × 10/7 = 5 段！" },
+
+      { id: "l9_2", group: "l9", expr: "Recept: 1 1/3 kop × 1 1/2",
+        promptNl: "Voor een taart heb je 1 1/3 kopje suiker nodig. Mama maakt 1 1/2 keer het recept. Hoeveel suiker is dat?",
+        promptZh: "做一个蛋糕需要 1 1/3 杯糖，妈妈要做 1 1/2 倍的量，一共需要多少杯糖？",
+        choices: [
+          { label: "2 kopjes", wrongNl: "", wrongZh: "" },
+          { label: "1 1/6 kopjes", wrongNl: "Niet apart 1×1 en 1/3×1/2 doen! 4/3 × 3/2 -> 3 weg, 4÷2 = 2!", wrongZh: "不能拆开乘！先化假分数：4/3 × 3/2 = 2 杯！" },
+          { label: "2 5/6 kopjes", wrongNl: "2 5/6 is optellen (1 1/3 + 1 1/2), maar hier staat '1 1/2 keer' (×)!", wrongZh: "那是加法，题目是“1 1/2 倍”（乘法）！" }
+        ], answer: "2 kopjes", ruleNl: "1 1/3 × 1 1/2 = 4/3 × 3/2 = 2 kopjes!", ruleZh: "4/3 × 3/2 交叉约分得 2 杯！" },
+
+      { id: "l9_3", group: "l9", expr: "Rechthoek: 2 2/5 m × 1 1/4 m",
+        promptNl: "Een tuin is 2 2/5 meter lang en 1 1/4 meter breed. Wat is de oppervlakte (lengte × breedte)?",
+        promptZh: "一块长方形菜地长 2 2/5 米、宽 1 1/4 米，面积（长×宽）是多少平方米？",
+        choices: [
+          { label: "3 m²", wrongNl: "", wrongZh: "" },
+          { label: "2 2/20 m²", wrongNl: "Zet eerst om naar onechte breuken! 12/5 × 5/4 -> 5 weg, 12÷4 = 3!", wrongZh: "先化成假分数：12/5 × 5/4，5 消去，12÷4 = 3 平方米！" },
+          { label: "3 13/20 m²", wrongNl: "Dat is optellen, voor oppervlakte doe je lengte × breedte.", wrongZh: "面积要用乘法。" }
+        ], answer: "3 m²", ruleNl: "12/5 × 5/4 -> 5 en 5 weg, 12 ÷ 4 = 3 m²!", ruleZh: "12/5 × 5/4 交叉约分直接得 3 m²！" },
+
+      { id: "l9_4", group: "l9", expr: "4 1/3 L − 1 5/6 L",
+        promptNl: "Een kan bevat 4 1/3 liter sap. Er wordt 1 5/6 liter uit geschonken. Hoeveel liter blijft er over?",
+        promptZh: "水壶里有 4 1/3 升果汁，倒出了 1 5/6 升，还剩多少升？",
+        choices: [
+          { label: "2 1/2 liter", wrongNl: "", wrongZh: "" },
+          { label: "3 3/6 liter", wrongNl: "4 2/6 - 1 5/6: je moet 1 hele lenen van 4 -> 3 8/6 - 1 5/6 = 2 3/6 = 2 1/2!", wrongZh: "2/6 不够减 5/6，要向 4 借 1 成 3 8/6，减 1 5/6 得 2 3/6 = 2 1/2！" },
+          { label: "2 3/6 liter", wrongNl: "2 3/6 klopt, maar vereenvoudig 3/6 -> 2 1/2!", wrongZh: "2 3/6 还要约分成 2 1/2！" }
+        ], answer: "2 1/2 liter", ruleNl: "4 2/6 = 3 8/6 -> 3 8/6 - 1 5/6 = 2 3/6 = 2 1/2 liter!", ruleZh: "借位减法并约分得 2 1/2 升！" },
+
+      { id: "l9_5", group: "l9", expr: "3/4 van 2/3 van € 24",
+        promptNl: "Ernst krijgt 2/3 van € 24, en spaart daarvan 3/4 deel. Hoeveel euro spaart hij?",
+        promptZh: "Ernst 拿到 24 欧元的 2/3，并把其中的 3/4 存起来。他存了多少欧元？",
+        choices: [
+          { label: "€ 12", wrongNl: "", wrongZh: "" },
+          { label: "€ 18", wrongNl: "€ 18 is 3/4 van 24 (en € 16 is 2/3 van 24). Samen: 3/4 × 2/3 × 24 = 1/2 × 24 = € 12!", wrongZh: "3/4 × 2/3 交叉约分就是 1/2，24 的 1/2 是 12 欧元！" },
+          { label: "€ 6", wrongNl: "3/4 × 2/3 = 1/2, en de helft van € 24 is € 12!", wrongZh: "3/4 × 2/3 = 1/2，24 的一半是 12 欧元。" }
+        ], answer: "€ 12", ruleNl: "Slim rekenen: 3/4 × 2/3 = 1/2 -> 1/2 × 24 = € 12!", ruleZh: "先约分 3/4 × 2/3 = 1/2，再算 24 × 1/2 = 12 欧元！" },
+
+      { id: "l9_6", group: "l9", expr: "(2 1/2 + 1 1/4) ÷ 3/4",
+        promptNl: "Tweestaps-puzzel! (2 1/2 + 1 1/4) ÷ 3/4 =",
+        promptZh: "两步挑战！先算括号加法，再除以 3/4：(2 1/2 + 1 1/4) ÷ 3/4 =",
+        choices: [
+          { label: "5", wrongNl: "", wrongZh: "" },
+          { label: "3 3/4", wrongNl: "3 3/4 (= 15/4) is alleen het stuk tussen haakjes! Deel dat nog door 3/4: 15/4 × 4/3 = 5!", wrongZh: "3 3/4 只是括号里的结果，还要除以 3/4：15/4 × 4/3 = 5！" },
+          { label: "45/16", wrongNl: "Je hebt op het eind × 3/4 gedaan in plaats van ÷ 3/4 (= × 4/3)!", wrongZh: "最后是除以 3/4，要乘以倒数 4/3！" }
+        ], answer: "5", ruleNl: "2 2/4 + 1 1/4 = 3 3/4 = 15/4; daarna 15/4 × 4/3 = 5!", ruleZh: "括号内 = 15/4，再乘 4/3 交叉约分得 5！" }
+    ];
+
+    // =====================================================
+    // 2. 课前秘籍 & 全局秘籍
+    // =====================================================
+    const TEACH_CARDS = {
+      t_l1: {
+        badgeNl: "📘 Stap 1 · Echte breuken + en −", badgeZh: "📘 第1步 · 真分数加减与通分",
+        titleNl: "Noemers gelijknamig maken (KGV)", titleZh: "一定要先通分，绝对不能分母直接相加减！",
+        htmlNl: `<ul>
+          <li><span class="pill-warn pill">NOOIT:</span> 1/3 + 1/4 = 2/7!</li>
+          <li><span class="pill">ALTIJD:</span> Zoek het kleinste gemene veelvoud (KGV) van de noemers.</li>
+          <li>Voorbeeld: 1/3 + 1/4 -> noemer <b>12</b> -> 4/12 + 3/12 = <b>7/12</b>.</li>
+          <li>En aan het eind: <b>vereenvoudigen</b>!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><span class="pill-warn pill">绝对禁止：</span> 1/3 + 1/4 = 2/7（分子加分子、分母加分母）！</li>
+          <li><span class="pill">正确做法：</span> 先找分母的<b>最小公倍数（KGV）</b>通分！</li>
+          <li>例：1/3 + 1/4 -> 公分母 <b>12</b> -> 4/12 + 3/12 = <b>7/12</b>。</li>
+          <li>最后别忘了把结果<b>约分到最简</b>！</li>
+        </ul>`
+      },
+      t_l2: {
+        badgeNl: "📘 Stap 2 · Echte breuken ×", badgeZh: "📘 第2步 · 真分数乘法【提前交叉约分】",
+        titleNl: "Kruislings vereenvoudigen VOORAF!", titleZh: "先交叉约分再相乘，拒绝死算！",
+        htmlNl: `<ul>
+          <li>Bij × mag je een teller en een noemer (ook schuin/kruislings!) eerst door hetzelfde getal delen!</li>
+          <li>Voorbeeld: <b>6/7 × 14/15</b> -> 14 en 7 (÷7 -> 2 en 1); 6 en 15 (÷3 -> 2 en 5) -> meteen <b>4/5</b>!</li>
+          <li>Veel sneller dan 84/105 uitrekenen!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li>分数相乘时，任何分子和分母（包括斜对角！）只要有公因数，<b>先约分再乘</b>！</li>
+          <li>例：<b>6/7 × 14/15</b> -> 14 和 7 约成 2 和 1；6 和 15 约成 2 和 5 -> 瞬间得出 <b>4/5</b>！</li>
+          <li>比先死算成 84/105 再慢慢约分快十倍、也不容易算错！</li>
+        </ul>`
+      },
+      t_l3: {
+        badgeNl: "📘 Stap 3 · Echte breuken ÷", badgeZh: "📘 第3步 · 真分数除法【乘以倒数】",
+        titleNl: "Delen = × het omgekeerde!", titleZh: "除以一个分数 = 乘以它的倒数",
+        htmlNl: `<ul>
+          <li><b>Gouden regel:</b> draai ALLEEN de <b>tweede</b> breuk om en maak van ÷ een ×!</li>
+          <li>Voorbeeld: <b>2/3 ÷ 4/5</b> = <b>2/3 × 5/4</b> -> kruislings (2 &amp; 4 -> 1 &amp; 2) = <b>5/6</b>!</li>
+          <li>Heel getal? Zet er <b>/1</b> onder: <b>4/5 ÷ 2</b> = 4/5 × 1/2 = <b>2/5</b>.</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><b>黄金法则：</b>除号变乘号，<b>只把第二个分数倒过来</b>（第一个绝对不动）！</li>
+          <li>例：<b>2/3 ÷ 4/5</b> = <b>2/3 × 5/4</b> -> 交叉约分得 <b>5/6</b>！</li>
+          <li>遇到整数先写成分母 1：<b>4/5 ÷ 2</b> = 4/5 × 1/2 = <b>2/5</b>。</li>
+        </ul>`
+      },
+      t_l5: {
+        badgeNl: "📘 Stap 5 · Gemengde getallen + en −", badgeZh: "📘 第5步 · 带分数加减与【借位法】",
+        titleNl: "Lenen bij aftrekken!", titleZh: "不够减时向整数借 1",
+        htmlNl: `<ul>
+          <li><b>Optellen:</b> wordt de breuk ≥ 1 (bijv. 5/4 = 1 1/4)? Tel die hele bij de helen op!</li>
+          <li><b>Aftrekken met lenen:</b> <b>3 1/4 − 1 3/4</b> -> 1/4 is te klein! Leen 1 (= 4/4) van 3: <b>2 5/4 − 1 3/4 = 1 2/4 = 1 1/2</b>!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><b>加法进位：</b>分数部分满 1（如 5/4 = 1 1/4），把 1 进位给整数部分！</li>
+          <li><b>减法借位：</b><b>3 1/4 − 1 3/4</b> -> 1/4 不够减 3/4！向整数 3 借 1（= 4/4）变成 <b>2 5/4</b>，再减 1 3/4 得 <b>1 2/4 = 1 1/2</b>！</li>
+        </ul>`
+      },
+      t_l6: {
+        badgeNl: "📘 Stap 6 · Gemengde getallen ×", badgeZh: "📘 第6步 · 带分数乘法【先化假分数】",
+        titleNl: "ALTIJD eerst onechte breuken maken!", titleZh: "乘除带分数，必须先全部化成假分数！",
+        htmlNl: `<ul>
+          <li><span class="pill-warn pill">VALSTRIK:</span> 2 1/2 × 2 1/2 is <b>NIET</b> 4 1/4!</li>
+          <li><span class="pill">GOED:</span> Zet eerst om: <b>5/2 × 5/2 = 25/4 = 6 1/4</b>!</li>
+          <li>En daarna: meteen <b>kruislings vereenvoudigen</b> (bijv. 5/2 × 8/5 = 4)!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><span class="pill-warn pill">大陷阱：</span> 2 1/2 × 2 1/2 <b>绝不是</b> 4 1/4！</li>
+          <li><span class="pill">正确步骤：</span> 必须先化假分数：<b>5/2 × 5/2 = 25/4 = 6 1/4</b>！</li>
+          <li>化成假分数后，一样可以用<b>交叉约分</b>（如 5/2 × 8/5 = 4）！</li>
+        </ul>`
+      },
+      t_l7: {
+        badgeNl: "📘 Stap 7 · Gemengde getallen ÷", badgeZh: "📘 第7步 · 带分数除法三步走",
+        titleNl: "Onechte breuk -> Omkeren -> Vereenvoudigen", titleZh: "化假分数 -> 乘倒数 -> 交叉约分",
+        htmlNl: `<ul>
+          <li>1. Maak onechte breuken: <b>2 1/4 ÷ 1 1/2</b> -> <b>9/4 ÷ 3/2</b>.</li>
+          <li>2. Keer de tweede om: <b>9/4 × 2/3</b>.</li>
+          <li>3. Kruislings vereenvoudigen: 9÷3=3, 2/4=1/2 -> <b>3/2 = 1 1/2</b>!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li>1. 先全化成假分数：<b>2 1/4 ÷ 1 1/2</b> -> <b>9/4 ÷ 3/2</b>。</li>
+          <li>2. 除号变乘号，第二个倒过来：<b>9/4 × 2/3</b>。</li>
+          <li>3. 交叉约分：9÷3=3，2 和 4 约成 1 和 2 -> <b>3/2 = 1 1/2</b>！</li>
+        </ul>`
+      }
+    };
+
+    const GUIDE_SECTIONS = [
+      { titleNl: "1. Optellen & Aftrekken (+ / −)", titleZh: "1. 加减法核心（通分 & 借位）",
+        htmlNl: "<p>Altijd eerst <b>gelijknamig maken</b> (KGV). Bij gemengde getallen: bij te kleine breuk eerst <b>1 hele lenen</b> (bijv. 3 1/4 = 2 5/4)!</p>",
+        htmlZh: "<p>加减法必须先<b>通分</b>（找最小公倍数）。带分数不够减时向整数<b>借 1</b>（如 3 1/4 = 2 5/4）！</p>" },
+      { titleNl: "2. Vermenigvuldigen (×)", titleZh: "2. 乘法核心（化假分数 & 提前交叉约分）",
+        htmlNl: "<p>Gemengde getallen altijd eerst <b>onechte breuken</b> maken! Daarna <b>kruislings vereenvoudigen</b> vóórdat je teller×teller en noemer×noemer doet.</p>",
+        htmlZh: "<p>带分数先化<b>假分数</b>，然后分子与分母（含对角线）<b>提前交叉约分</b>，再相乘！</p>" },
+      { titleNl: "3. Delen (÷)", titleZh: "3. 除法核心（乘以倒数）",
+        htmlNl: "<p>Onechte breuken maken -> draai <b>alleen de tweede breuk</b> om -> kruislings vereenvoudigen!</p>",
+        htmlZh: "<p>先化假分数 -> <b>只把第二个分数倒过来</b>变乘法 -> 交叉约分！</p>" }
+    ];
+
+    // =====================================================
+    // 3. 关卡路径 (10 Levels across 3 Sections)
+    // =====================================================
+    const SECTIONS = [
+      { id: "s1", cls: "sec1", titleNl: "Sectie 1 · Echte breuken (+, −, ×, ÷)", titleZh: "第一单元 · 真分数四则运算", descNl: "Gelijknamig maken (KGV), kruislings vereenvoudigen & omkeren", descZh: "重点训练通分、交叉约分防死算与除法变倒数" },
+      { id: "s2", cls: "sec2", titleNl: "Sectie 2 · Gemengde getallen & Onechte breuken", titleZh: "第二单元 · 带分数与假分数运算", descNl: "Lenen bij aftrekken, onechte breuken bij × en ÷ & foutensporen", descZh: "退位借1减法、先化假分数再约分与排错" },
+      { id: "s3", cls: "sec3", titleNl: "Sectie 3 · Toepassing & Grote Eindtoets", titleZh: "第三单元 · 综合应用与期末大考", descNl: "Verhaaltjessommen & 15-vragen Eindtoets (Cijfer 1–10)", descZh: "生活应用题、两步混合算式与 15 题综合期末考" }
+    ];
+
+    const LEVELS = [
+      { id: 1, sec: "s1", icon: "➕", titleNl: "Echte breuken: + en − (KGV)", titleZh: "第1关：真分数加减与通分", subNl: "8 sommen · Gelijknamig maken", subZh: "8 题 · 找最小公倍数通分", teach: ["t_l1"], group: "l1" },
+      { id: 2, sec: "s1", icon: "✖️", titleNl: "Echte breuken: × (Kruislings!)", titleZh: "第2关：真分数乘法（提前约分）", subNl: "8 sommen · Niet doodrekenen!", subZh: "8 题 · 交叉约分秒杀大数", teach: ["t_l2"], group: "l2" },
+      { id: 3, sec: "s1", icon: "➗", titleNl: "Echte breuken: ÷ (Omkeren)", titleZh: "第3关：真分数除法（倒数技巧）", subNl: "8 sommen · × het omgekeerde", subZh: "8 题 · 只倒第二个分数+约分", teach: ["t_l3"], group: "l3" },
+      { id: 4, sec: "s1", icon: "🔄", titleNl: "Echte breuken: Mix & Volgorde", titleZh: "第4关：真分数四则混合与顺序", subNl: "6 sommen · ×/÷ gaat vóór +/−", subZh: "6 题 · 先乘除后加减与括号", teach: [], group: "l4" },
+      { id: 5, sec: "s2", icon: "➖", titleNl: "Gemengd: + en − (Lenen!)", titleZh: "第5关：带分数加减与借位法", subNl: "6 sommen · Lenen van de hele", subZh: "6 题 · 退位借 1 技巧与进位", teach: ["t_l5"], group: "l5" },
+      { id: 6, sec: "s2", icon: "⚡", titleNl: "Gemengd & Onecht: ×", titleZh: "第6关：带分数与假分数乘法", subNl: "6 sommen · Eerst onecht maken!", subZh: "6 题 · 避开拆乘陷阱+交叉约分", teach: ["t_l6"], group: "l6" },
+      { id: 7, sec: "s2", icon: "🔁", titleNl: "Gemengd & Onecht: ÷", titleZh: "第7关：带分数与假分数除法", subNl: "6 sommen · Onecht -> Omkeren", subZh: "6 题 · 化假分数+倒数+约分", teach: ["t_l7"], group: "l7" },
+      { id: 8, sec: "s2", icon: "🎯", titleNl: "Omzetten & Fouten opsporen", titleZh: "第8关：互化、估算与排错", subNl: "5 sommen · Cito-valstrikken", subZh: "5 题 · 避开经典算错陷阱", teach: [], group: "l8" },
+      { id: 9, sec: "s3", icon: "🧩", titleNl: "Verhaaltjessommen & Puzzels", titleZh: "第9关：生活应用题与复合算式", subNl: "6 sommen · Plank, recept & tuin", subZh: "6 题 · 锯木板、食谱与面积", teach: [], group: "l9" },
+      { id: 10, sec: "s3", icon: "🏆", titleNl: "Grote Eindtoets Breuken", titleZh: "第10关：分数四则运算期末大考", subNl: "15 vragen · Cijfer 1–10", subZh: "15 题综合挑战 · 1–10 分制", type: "exam", teach: [] }
+    ];
+
+    // =====================================================
+    // 4. 运行时引擎 + 叠式分数排版 + 云端同步
+    // =====================================================
+    const STORAGE_KEY = "ernst_rekenen_breuken_op_v1";
+    const PROFILE_KEY = "ernst_rekenen_breuken_op_profile_v1";
+    const SUPABASE_URL = "https://ejemztgsopsrzyhvrppo.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVqZW16dGdzb3Bzcnp5aHZycHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MTcxODcsImV4cCI6MjExMTE5MzE4N30.8JA6psNYdWTi3td3xizOsEchFg7vZEKRHeXqFDcqTKQ";
+
+    let state = {
+      lang: "nl", xp: 0, streak: 0, unlockedLevel: 1, completedLevels: {},
+      mistakes: {}, parentMode: false, sfxOn: true, bestCijfer: null, updatedAt: 0
+    };
+    let cloudStatus = "syncing", pushTimer = null, lesson = null;
+
+    function getProfileId() { try { return localStorage.getItem(PROFILE_KEY) || "ernst-rekenen-breuken-op"; } catch (e) { return "ernst-rekenen-breuken-op"; } }
+    function healUnlockedLevel() {
+      let u = 1;
+      while (state.completedLevels[u] && u < LEVELS.length) u++;
+      if (u > (state.unlockedLevel || 1)) state.unlockedLevel = u;
+      if (state.unlockedLevel > LEVELS.length) state.unlockedLevel = LEVELS.length;
+    }
+    function updateCloudBadge() {
+      const btn = document.getElementById("btn-cloud");
+      if (!btn) return;
+      if (cloudStatus === "synced") { btn.textContent = t("☁️ Opgeslagen", "☁️ 已云端同步"); btn.classList.add("on"); }
+      else if (cloudStatus === "syncing") { btn.textContent = t("☁️ Bezig...", "☁️ 同步中..."); btn.classList.remove("on"); }
+      else { btn.textContent = t("☁️ Lokaal", "☁️ 仅本机"); btn.classList.remove("on"); }
+    }
+    async function syncCloudPull() {
+      if (typeof fetch !== "function") return;
+      cloudStatus = "syncing"; updateCloudBadge();
+      const pid = encodeURIComponent(getProfileId());
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/ernst_progress?profile_id=eq.${pid}&select=data,updated_at`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = await res.json();
+        if (rows && rows.length && rows[0].data) {
+          const cd = rows[0].data, cts = cd.updatedAt || Date.parse(rows[0].updated_at) || 0;
+          if (cts > (state.updatedAt || 0) || (state.xp === 0 && (cd.xp || 0) > 0)) {
+            state = { ...state, ...cd, updatedAt: cts }; healUnlockedLevel();
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            cloudStatus = "synced"; renderMap(); return;
+          }
+        }
+        if (state.xp > 0 || Object.keys(state.completedLevels).length > 0) await syncCloudPush(true);
+        else { cloudStatus = "synced"; updateCloudBadge(); }
+      } catch (e) { cloudStatus = "offline"; updateCloudBadge(); }
+    }
+    async function syncCloudPush(immediate) {
+      if (typeof fetch !== "function") return;
+      if (!immediate) { clearTimeout(pushTimer); pushTimer = setTimeout(() => syncCloudPush(true), 600); return; }
+      cloudStatus = "syncing"; updateCloudBadge();
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/ernst_progress?on_conflict=profile_id`, {
+          method: "POST",
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+          body: JSON.stringify({ profile_id: getProfileId(), data: state, updated_at: new Date().toISOString() })
+        });
+        cloudStatus = res.ok ? "synced" : "offline";
+      } catch (e) { cloudStatus = "offline"; }
+      updateCloudBadge();
+    }
+    function openCloudSettings() {
+      const cur = getProfileId();
+      const next = prompt(t(`Huidige Cloud-code: ${cur}\nTyp een nieuwe code of klik OK:`, `当前同步码：${cur}\n输入新同步码或点确定同步：`), cur);
+      if (next === null) return;
+      const clean = next.trim();
+      if (clean && clean !== cur) {
+        try { localStorage.setItem(PROFILE_KEY, clean); } catch (e) {}
+        state.xp = 0; state.streak = 0; state.unlockedLevel = 1; state.completedLevels = {}; state.mistakes = {}; state.bestCijfer = null; state.updatedAt = 0;
+      }
+      syncCloudPull();
+    }
+
+    function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { state = { ...state, ...JSON.parse(raw) }; healUnlockedLevel(); } } catch (e) {} }
+    function saveState(imm) { state.updatedAt = Date.now(); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} syncCloudPush(!!imm); }
+    function t(nl, zh) { return state.lang === "nl" ? nl : (state.lang === "zh" ? zh : `${nl} / ${zh}`); }
+    function tBlock(nl, zh) { return state.lang === "nl" ? escapeHtml(nl) : (state.lang === "zh" ? escapeHtml(zh) : `${escapeHtml(nl)}<span class="bilingual-zh">${escapeHtml(zh)}</span>`); }
+    function escapeHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    function formatMathHtml(str) {
+      let s = escapeHtml(str);
+      s = s.replace(/(\d+)\s+(\d+)\/(\d+)/g, '<span class="mixed">$1<span class="frac"><span class="num">$2</span><span class="den">$3</span></span></span>');
+      s = s.replace(/(?<![\d>])(\d+)\/(\d+)/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+      return s;
+    }
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sfxOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const freqs = type === "ok" ? [523.25, 659.25, 783.99] : (type === "win" ? [523.25, 659.25, 783.99, 1046.5] : [220, 185]);
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = type === "err" ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(f, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.11, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.16);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.18);
+        });
+      } catch (e) {}
+    }
+
+    function setLang(l) { state.lang = l; saveState(); renderMap(); }
+    function toggleSfx() { state.sfxOn = !state.sfxOn; saveState(); renderMap(); }
+    function toggleParentMode() { state.parentMode = !state.parentMode; saveState(); renderMap(); }
+    function resetProgress() {
+      if (!confirm(t("Alle voortgang wissen?", "确定要重置本模块所有进度吗？"))) return;
+      state.xp = 0; state.streak = 0; state.unlockedLevel = 1; state.completedLevels = {}; state.mistakes = {}; state.bestCijfer = null;
+      saveState(true); renderMap();
+    }
+
+    function renderMap() {
+      document.getElementById("brand-txt").textContent = t("Rekenen · Breuken (+, −, ×, ÷)", "数学 · 分数四则运算专项");
+      document.getElementById("stat-xp").textContent = state.xp;
+      document.getElementById("stat-streak").textContent = state.streak;
+      document.getElementById("lang-nl").classList.toggle("active", state.lang === "nl");
+      document.getElementById("lang-both").classList.toggle("active", state.lang === "both");
+      document.getElementById("lang-zh").classList.toggle("active", state.lang === "zh");
+      document.getElementById("btn-sfx").classList.toggle("on", state.sfxOn);
+      document.getElementById("btn-guide-map").textContent = t("📘 Uitleg", "📘 秘籍");
+      document.getElementById("btn-guide-lesson").textContent = t("📘 Uitleg", "📘 秘籍");
+      document.getElementById("parent-hint").textContent = t("Best Cijfer: " + (state.bestCijfer || "—"), "历史最高分：" + (state.bestCijfer || "—"));
+      document.getElementById("btn-parent-mode").textContent = state.parentMode ? t("🔓 Ouder: Alles open", "🔓 家长模式：全解锁") : t("🔒 Ouder-modus", "🔒 家长模式");
+      document.getElementById("btn-reset").textContent = t("🗑️ Opnieuw", "🗑️ 重置");
+      updateCloudBadge();
+
+      const offsets = [0, 42, 58, -28, -50, -24, 34, 50, -20, 0];
+      const container = document.getElementById("map-sections");
+      container.innerHTML = "";
+      SECTIONS.forEach(sec => {
+        const secLevels = LEVELS.filter(l => l.sec === sec.id);
+        const doneCount = secLevels.filter(l => state.completedLevels[l.id]).length;
+        const banner = document.createElement("div");
+        banner.className = `unit-banner ${sec.cls}`;
+        banner.innerHTML = `<div><h2>${escapeHtml(t(sec.titleNl, sec.titleZh))}</h2><p>${escapeHtml(t(sec.descNl, sec.descZh))}</p></div><div class="unit-progress-pill">${doneCount} / ${secLevels.length}</div>`;
+        container.appendChild(banner);
+
+        const pathWrap = document.createElement("div");
+        pathWrap.className = "path-wrap";
+        secLevels.forEach((lvl, idx) => {
+          const isDone = !!state.completedLevels[lvl.id];
+          const isUnlocked = state.parentMode || lvl.id <= state.unlockedLevel;
+          const isCurrent = !isDone && isUnlocked && lvl.id === state.unlockedLevel;
+          const stepDiv = document.createElement("div");
+          stepDiv.className = "path-step";
+          stepDiv.style.transform = `translateX(${offsets[lvl.id - 1] || 0}px)`;
+          if (idx > 0) {
+            const conn = document.createElement("div");
+            conn.className = "path-connector" + (state.completedLevels[secLevels[idx - 1].id] ? " done" : "");
+            stepDiv.appendChild(conn);
+          }
+          const row = document.createElement("div");
+          row.className = "node-row";
+          const btn = document.createElement("button");
+          btn.className = "node-btn " + (isDone ? "done" : (isCurrent ? "current" : (isUnlocked ? "current" : "locked")));
+          if (lvl.type === "exam" && !isDone && isUnlocked) btn.classList.add("exam");
+          btn.disabled = !isUnlocked;
+          btn.innerHTML = isUnlocked ? lvl.icon : "🔒";
+          if (isDone) btn.innerHTML += `<span class="node-check">✓</span>`;
+          if (isCurrent) btn.innerHTML += `<span class="start-bubble">${escapeHtml(t("START!", "开始!"))}</span>`;
+          btn.onclick = () => startLevel(lvl.id);
+          row.appendChild(btn);
+          if (isCurrent) {
+            const buddy = document.createElement("div");
+            buddy.className = "robot-buddy"; buddy.textContent = "🤖";
+            row.appendChild(buddy);
+          }
+          stepDiv.appendChild(row);
+          const lbl = document.createElement("div");
+          lbl.className = "node-label";
+          lbl.innerHTML = `<div class="node-title">${escapeHtml(t(lvl.titleNl, lvl.titleZh))}</div><div class="node-sub">${escapeHtml(t(lvl.subNl, lvl.subZh))}</div>`;
+          stepDiv.appendChild(lbl);
+          pathWrap.appendChild(stepDiv);
+        });
+        container.appendChild(pathWrap);
+      });
+    }
+
+    function buildLevelSteps(lvl) {
+      const steps = [];
+      (lvl.teach || []).forEach(tid => { if (TEACH_CARDS[tid]) steps.push({ kind: "teach", card: TEACH_CARDS[tid] }); });
+      if (lvl.type === "exam") {
+        shuffle(QUESTIONS).slice(0, 15).forEach(q => steps.push({ kind: "question", q, choicesShuffled: shuffle(q.choices) }));
+        return steps;
+      }
+      QUESTIONS.filter(q => q.group === lvl.group).forEach(q => steps.push({ kind: "question", q, choicesShuffled: shuffle(q.choices) }));
+      return steps;
+    }
+
+    function startLevel(lvlId) {
+      const lvl = LEVELS.find(l => l.id === lvlId);
+      if (!lvl) return;
+      const steps = buildLevelSteps(lvl);
+      lesson = { lvl, steps, idx: 0, totalInitial: steps.filter(s => s.kind === "question").length, wrongFirstTry: 0, missedLog: [], status: "idle", selected: null, lastFeedback: null };
+      document.getElementById("map-shell").classList.add("hidden");
+      document.getElementById("lesson-shell").classList.add("active");
+      renderCurrentStep();
+    }
+    function exitLesson() {
+      lesson = null;
+      document.getElementById("lesson-shell").classList.remove("active");
+      document.getElementById("map-shell").classList.remove("hidden");
+      renderMap();
+    }
+
+    function renderCurrentStep() {
+      if (!lesson) return;
+      if (lesson.idx >= lesson.steps.length) { renderVictoryScreen(); return; }
+      const step = lesson.steps[lesson.idx];
+      const pct = Math.round((lesson.idx / Math.max(1, lesson.steps.length)) * 100);
+      document.getElementById("duo-bar-fill").style.width = pct + "%";
+      document.getElementById("lesson-counter").textContent = `${lesson.idx + 1} / ${lesson.steps.length}`;
+      const body = document.getElementById("lesson-body");
+      lesson.status = "idle"; lesson.selected = null; lesson.lastFeedback = null;
+
+      if (step.kind === "teach") {
+        const c = step.card;
+        body.innerHTML = `<div class="step-badge">${escapeHtml(t(c.badgeNl, c.badgeZh))}</div>
+          <h1 class="q-title">${tBlock(c.titleNl, c.titleZh)}</h1>
+          <div class="teach-card">${state.lang === "zh" ? c.htmlZh : (state.lang === "nl" ? c.htmlNl : c.htmlNl + "<hr style='border:none;border-top:1px dashed #cbd5e1;margin:10px 0'>" + c.htmlZh)}</div>`;
+      } else if (step.kind === "question") {
+        const q = step.q;
+        let h = `${step.isRetry ? `<div class="step-badge retry">🔁 ${escapeHtml(t("Nog een keer!", "错题重练"))}</div>` : `<div class="step-badge">🧮 ${escapeHtml(t("Reken uit", "分数计算"))}</div>`}`;
+        h += `<h1 class="q-title">${tBlock(q.promptNl, q.promptZh)}</h1>`;
+        if (q.expr) h += `<div class="math-box">${formatMathHtml(q.expr)}</div>`;
+        h += `<div class="choice-grid">`;
+        step.choicesShuffled.forEach((ch, idx) => {
+          h += `<button class="choice-tile" data-idx="${idx}" onclick="selectChoice(${idx})"><span class="tile-num">${idx + 1}</span><span>${formatMathHtml(ch.label)}</span></button>`;
+        });
+        h += `</div>`;
+        body.innerHTML = h;
+      }
+      renderFooter();
+    }
+
+    function selectChoice(idx) {
+      if (!lesson || lesson.status !== "idle") return;
+      lesson.selected = idx;
+      document.querySelectorAll(".choice-tile").forEach((el, i) => el.classList.toggle("selected", i === idx));
+      renderFooter();
+    }
+
+    function renderFooter() {
+      const footer = document.getElementById("lesson-footer"), inner = document.getElementById("footer-inner");
+      if (!lesson || lesson.idx >= lesson.steps.length) { footer.style.display = "none"; return; }
+      footer.style.display = "block";
+      const step = lesson.steps[lesson.idx];
+      footer.className = "lesson-footer";
+
+      if (step.kind === "teach") {
+        inner.innerHTML = `<div class="fb-text"><div class="fb-title">💡 ${escapeHtml(t("Lees de truc goed!", "先看懂技巧再做题！"))}</div></div>
+          <button class="duo-btn" onclick="nextStep()">${escapeHtml(t("BEGREPEN! VERDER", "明白了，开始练习"))}</button>`;
+        return;
+      }
+      if (lesson.status === "idle") {
+        const ready = lesson.selected !== null;
+        inner.innerHTML = `<div class="fb-text"></div><button class="duo-btn" ${ready ? "" : "disabled"} onclick="checkCurrentStep()">${escapeHtml(t("CONTROLEER", "检查答案"))}</button>`;
+      } else {
+        const ok = lesson.status === "ok";
+        footer.classList.add(ok ? "ok" : "err");
+        const fb = lesson.lastFeedback || { title: "", detail: "", why: "" };
+        inner.innerHTML = `<div class="fb-text">
+            <div class="fb-title">${escapeHtml(fb.title)}</div>
+            <div class="fb-detail">${escapeHtml(fb.detail)}</div>
+            ${fb.why ? `<div class="fb-why">${escapeHtml(fb.why)}</div>` : ""}
+          </div>
+          <button class="duo-btn ${ok ? "" : "red"}" onclick="nextStep()">${escapeHtml(t("DOORGAAN", "继续"))}</button>`;
+      }
+    }
+
+    function checkCurrentStep() {
+      const step = lesson.steps[lesson.idx];
+      if (lesson.status !== "idle" || step.kind !== "question") return;
+      const q = step.q, chosen = step.choicesShuffled[lesson.selected];
+      const ok = chosen.label === q.answer;
+      document.querySelectorAll(".choice-tile").forEach((el, i) => {
+        el.disabled = true;
+        const lbl = step.choicesShuffled[i].label;
+        if (lbl === q.answer) el.classList.add("correct");
+        else if (i === lesson.selected && !ok) el.classList.add("wrong");
+      });
+      const why = ok ? t(q.ruleNl, q.ruleZh) : `${t(chosen.wrongNl || "", chosen.wrongZh || "")} 💡 ${t(q.ruleNl, q.ruleZh)}`;
+      lesson.status = ok ? "ok" : "err";
+      if (!ok && !step.isRetry) {
+        lesson.wrongFirstTry++;
+        lesson.missedLog.push({ label: q.expr || q.promptNl, answer: q.answer, why });
+        lesson.steps.push({ ...step, isRetry: true });
+      }
+      playTone(ok ? "ok" : "err");
+      lesson.lastFeedback = {
+        title: ok ? t("Top gerekend! ✨", "算得真棒！✨") : t("Bijna! Let op de rekenfout:", "差一点！看错因解析："),
+        detail: ok ? `${t("Antwoord:", "答案：")} ${q.answer}` : `${t("Juiste antwoord:", "正确答案：")} ${q.answer}`,
+        why
+      };
+      renderFooter();
+    }
+
+    function nextStep() { if (!lesson) return; lesson.idx++; renderCurrentStep(); }
+
+    function renderVictoryScreen() {
+      document.getElementById("duo-bar-fill").style.width = "100%";
+      document.getElementById("lesson-counter").textContent = "✓";
+      document.getElementById("lesson-footer").style.display = "none";
+      playTone("win");
+      const lvl = lesson.lvl, earnedXp = lvl.type === "exam" ? 50 : 25;
+      state.xp += earnedXp; state.streak++; state.completedLevels[lvl.id] = true;
+      if (state.unlockedLevel <= lvl.id && lvl.id < LEVELS.length) state.unlockedLevel = lvl.id + 1;
+      healUnlockedLevel();
+      const total = Math.max(1, lesson.totalInitial);
+      const cijfer = Math.max(1, Math.min(10, 1 + ((total - lesson.wrongFirstTry) / total) * 9)).toFixed(1);
+      if (lvl.type === "exam" && (!state.bestCijfer || parseFloat(cijfer) > parseFloat(state.bestCijfer))) state.bestCijfer = cijfer;
+      saveState(true);
+
+      let html = `<div class="victory-box"><div style="font-size:3.5rem;">🎉</div>
+        <h1 class="q-title">${escapeHtml(t("Level gehaald!", "闯关成功！"))}</h1>
+        <p class="q-sub">${escapeHtml(t(lvl.titleNl, lvl.titleZh))} · +${earnedXp} XP</p>
+        ${lvl.type === "exam" ? `<div class="cijfer-circle">${cijfer}<span>CIJFER</span></div>` : ""}
+        <div style="margin:18px 0;"><button class="duo-btn" onclick="exitLesson()">${escapeHtml(t("TERUG NAAR KAART", "返回地图"))}</button></div>`;
+      if (lesson.missedLog.length > 0) {
+        html += `<div class="review-list"><strong>📌 ${escapeHtml(t("Even herhalen:", "错题回顾："))}</strong>`;
+        lesson.missedLog.forEach(m => { html += `<div class="review-item"><b>${escapeHtml(m.label)}</b><br/>✅ ${escapeHtml(m.answer)}<br/><span style="color:#64748b">${escapeHtml(m.why)}</span></div>`; });
+        html += `</div>`;
+      }
+      html += `</div>`;
+      document.getElementById("lesson-body").innerHTML = html;
+    }
+
+    function openGuide() {
+      document.getElementById("guide-modal-title").textContent = t("📘 Breuken-Operaties — Uitleg", "📘 分数四则运算秘籍");
+      document.getElementById("btn-guide-close").textContent = t("Begrepen!", "知道了！");
+      document.getElementById("guide-modal-body").innerHTML = GUIDE_SECTIONS.map(sec => {
+        const content = state.lang === "zh" ? sec.htmlZh : (state.lang === "nl" ? sec.htmlNl : sec.htmlNl + "<hr style='border:none;border-top:1px dashed #cbd5e1;margin:8px 0'>" + sec.htmlZh);
+        return `<div class="guide-sec"><h3>${escapeHtml(t(sec.titleNl, sec.titleZh))}</h3>${content}</div>`;
+      }).join("");
+      document.getElementById("guide-modal").classList.add("open");
+    }
+    function closeGuide() { document.getElementById("guide-modal").classList.remove("open"); }
+
+    loadState(); renderMap(); syncCloudPull();
+  </script>
+</body>
+</html>
