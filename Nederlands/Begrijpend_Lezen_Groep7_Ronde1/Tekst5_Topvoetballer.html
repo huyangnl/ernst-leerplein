@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Tekst 5 · Topvoetballer" />
+  <meta name="theme-color" content="#ff9600" />
+  <title>Ernst's Nederlands · Tekst 5: Hoe word je een topvoetballer?</title>
+  <link rel="stylesheet" href="shared/quest.css" />
+</head>
+<body>
+  <div class="map-shell" id="map-shell">
+    <div class="topbar"><div class="topbar-inner">
+      <div class="brand-mini"><a class="back-home" href="../../index.html">🏠</a><span>⚽ <span id="brand-txt"></span></span></div>
+      <div class="stats-row"><span class="stat-chip">⚡ <span id="stat-xp">0</span> XP</span><span class="stat-chip">🔥 <span id="stat-streak">0</span></span></div>
+      <div class="controls-row">
+        <div class="lang-group">
+          <button class="lang-btn active" id="lang-nl" onclick="setLang('nl')">🇳🇱 NL</button>
+          <button class="lang-btn" id="lang-both" onclick="setLang('both')">🌐 NL+中</button>
+          <button class="lang-btn" id="lang-zh" onclick="setLang('zh')">🇨🇳 中文</button>
+        </div>
+        <button class="icon-btn on" id="btn-speech" onclick="toggleSpeech()">🔊</button>
+        <button class="icon-btn on" id="btn-sfx" onclick="toggleSfx()">🎵</button>
+        <button class="icon-btn" id="btn-library-map" onclick="openLibrary()">📖</button>
+        <button class="icon-btn" id="btn-cloud" onclick="openCloudSettings()">☁️</button>
+      </div>
+    </div></div>
+    <div class="map-container">
+      <div id="map-sections"></div>
+      <div class="parent-bar">
+        <span id="parent-hint"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="icon-btn" id="btn-parent-mode" onclick="toggleParentMode()"></button>
+          <button class="icon-btn" id="btn-reset" onclick="resetProgress()"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-shell" id="lesson-shell">
+    <div class="lesson-top">
+      <button class="close-btn" onclick="exitLesson()">✕</button>
+      <div class="duo-bar-track"><div class="duo-bar-fill" id="duo-bar-fill"></div></div>
+      <div class="lesson-counter" id="lesson-counter">1 / 10</div>
+      <button class="icon-btn" id="btn-library-lesson" onclick="openLibrary()">📖</button>
+    </div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <div class="lesson-footer" id="lesson-footer"><div class="footer-inner" id="footer-inner"></div></div>
+  </div>
+
+  <div class="guide-modal" id="library-modal" onclick="if(event.target===this) closeLibrary()">
+    <div class="guide-sheet">
+      <div class="guide-head"><h2 id="library-title" style="margin:0; font-size:1.15rem;"></h2><button class="close-btn" onclick="closeLibrary()">✕</button></div>
+      <div id="library-body"></div>
+      <div style="text-align:right; margin-top:14px;"><button class="duo-btn" onclick="closeLibrary()" id="btn-library-close">OK</button></div>
+    </div>
+  </div>
+
+  <script src="shared/quest.js"></script>
+  <script>
+    initQuestApp({
+      storageKey: "ernst_nl_g7_tekst5_v1",
+      profileKey: "ernst_nl_g7_tekst5_profile",
+      defaultProfileId: "ernst-nl-g7-tekst5",
+      brandNl: "Tekst 5 · Topvoetballer",
+      brandZh: "第5篇 · 成为顶级球员",
+      bannerTitleNl: "Tekst 5 · Hoe word je een topvoetballer?",
+      bannerTitleZh: "第5篇《如何成为顶级球员？》· 5关精练",
+      bannerDescNl: "Alinea's ordenen (A–G), instructietekst, gebiedende wijs & vraagzin-voorwaarde",
+      bannerDescZh: "7段排序逻辑、祈使句与说明文识别、疑问句条件句",
+      tekst: {
+        title: "Hoe word je een topvoetballer? (Tekst 5 · Hussel)",
+        typeNl: "Instructieve tekst", typeZh: "说明指导文",
+        html: `<p style="color:#b45309;font-weight:800;">De alinea's A t/m G staan hieronder nog door elkaar!</p>
+          <p><b>A – Ontdekt worden door scouting:</b> Als je ontdekt wilt worden, dan moet je opvallen. Ga daarvoor naar de talentendagen bij jou in de buurt. Je kunt dan aan scouts van grote voetbalclubs laten zien hoe goed je kunt voetballen. Wie weet ben je een voetbaltalent en word je ontdekt door een scout! Word je ontdekt, dan kun je naar een voetbalschool gaan.</p>
+          <p><b>B – Succes:</b> Het volgen van de voetbalschool is echter geen garantie voor succes. Als je je onvoldoende ontwikkelt, dan kun je zomaar afvallen. Je moet dan een andere opleiding gaan volgen. Dat is ook niet zo erg, want dan heb je al veel nuttige dingen geleerd. Dat zorgt er ook voor dat je later in je werk succesvol kunt zijn. Lukt het je om de top in het voetbal te bereiken, weet dan dat je een echte uitzondering bent. Slechts enkele jongens en meiden bereiken de top.</p>
+          <p><b>C – Tot slot:</b> Wil je heel ver komen met het schoppen tegen een bal? Dan geef ik je een laatste tip: zorg ervoor dat je haar altijd goed zit. Kijk maar naar Christiano Ronaldo. Misschien niet de meest serieuze tip, maar toch.</p>
+          <p><b>D – Train bij je club, maar voetbal ook op straat:</b> Denk je dat je er met drie keer per week trainen bij je club komt? Welnee joh, je moet naast de training ook lekker op straat voetballen met je vrienden. Daar leer je ook veel van. Dus voetbal elke dag een uurtje of meer op straat.</p>
+          <p><b>E –</b> Heb je altijd al topvoetballer willen worden? Heb je geen idee hoe je dat moet aanpakken? Hieronder lees je wat je in ieder geval moet doen. Of het je lukt? Dat ligt aan jou.</p>
+          <p><b>F – Voetbalscholen:</b> Veel grote clubs, zoals PSV en Feyenoord, hebben een eigen voetbalschool. Soms wordt die school academie genoemd. Niet alleen jongens, maar ook meisjes zijn van harte welkom. Op zo'n school train je het ene deel van de dag. Het andere deel van de dag ga je naar school om de lessen te volgen en huiswerk te maken. Je moet wel oppassen, want maak je op zo'n school je huiswerk niet, dan ben je vaak ook niet welkom op de training.</p>
+          <p><b>G – Hoe moet je beginnen?</b> Word lid van een voetbalclub als je jong bent. Train iedere week zeker drie keer bij je club en speel mee in de competitie. Zorg dat je zo vaak mogelijk een bal aan je voeten hebt. Het hebben van talent is ook belangrijk, maar veel oefenen en spelen is misschien nog wel belangrijker. Ik hoorde eens een topvoetballer zeggen: 'Ik had misschien niet het meeste talent, maar ik heb er wel het hardst voor gewerkt.'</p>`
+      },
+      teachCards: {
+        t5_woorden: {
+          badgeNl: "📘 Kernwoorden", badgeZh: "📘 足球词汇",
+          titleNl: "Van straatvoetbal naar de academie", titleZh: "从街头踢球到职业足校",
+          htmlNl: `<ul><li><b>Scouts / scouting</b>: mensen die op zoek gaan naar nieuwe voetbaltalenten.</li><li><b>Academie</b>: een ander woord voor voetbalschool (bijv. bij PSV of Feyenoord).</li><li><b>Geen garantie</b>: het is niet zeker dat het lukt — alleen echte <b>uitzonderingen</b> bereiken de top!</li></ul>`,
+          htmlZh: `<ul><li><b>球探（scouts / scouting）</b>：专门寻找足球天才的人。</li><li><b>足校/学院（academie）</b>：大俱乐部（如 PSV、Feyenoord）自己的足球学校。</li><li><b>没有保证（geen garantie）</b>：进足校不保证一定成功，只有极少数<b>例外（uitzonderingen）</b>能登顶！</li></ul>`
+        },
+        t5_volgorde: {
+          badgeNl: "📘 Alinea's ordenen", badgeZh: "📘 段落排序秘诀",
+          titleNl: "Zo vind je de juiste volgorde!", titleZh: "找前后文“钩子词”！",
+          htmlNl: `<ul><li>Zoek <b>verwijswoorden</b> en herhalingen!</li><li>G zegt: <i>"Train iedere week zeker <b>drie keer</b>"</i> -> D zegt: <i>"met <b>drie keer per week</b> trainen..."</i>!</li><li>A eindigt met <i>"naar een <b>voetbalschool</b> gaan"</i> -> F begint met <i>"<b>Voetbalscholen</b>..."</i> -> B zegt <i>"Het volgen van de <b>voetbalschool</b>..."</i>!</li></ul>`,
+          htmlZh: `<ul><li>找前后段的<b>指代词和重复关键词</b>！</li><li>G 段说“每周至少练<b>三次</b>” -> D 段立刻接“你以为每周练<b>三次</b>就够了吗？”</li><li>A 段末尾说“去<b>足球学校</b>” -> F 段讲“<b>足球学校</b>的生活” -> B 段承接“上<b>足球学校</b>不保证成功”！</li></ul>`
+        },
+        t5_gebiedend: {
+          badgeNl: "📘 Gebiedende wijs & Voorwaarde", badgeZh: "📘 祈使句与条件句",
+          titleNl: "Instructietekst & Vraagzin-voorwaarde", titleZh: "说明文的两大法宝",
+          htmlNl: `<ul><li><b>Gebiedende wijs:</b> begint met de <b>stam</b> zonder onderwerp (<i>Word lid, Train, Zorg, Ga</i>) -> zo herken je een <b>instructietekst</b>!</li><li><b>Vraagzin + dan:</b> <i>"Word je ontdekt, dan kun je..."</i> = <i>"Als je ontdekt wordt, dan..."</i></li></ul>`,
+          htmlZh: `<ul><li><b>祈使句：</b>动词词干开头 + 无主语（<i>Word lid, Train, Zorg, Ga</i>）-> 一眼认出<b>说明指导文（instructietekst）</b>！</li><li><b>疑问句 + dan：</b><i>"Word je ontdekt, dan..."</i> = <i>"Als je ontdekt wordt, dan..."</i></li></ul>`
+        }
+      },
+      matches: [
+        { nl: "de scouting", zh: "球探发掘" },
+        { nl: "de talentendagen", zh: "天才选拔日" },
+        { nl: "de academie", zh: "足球学院（足校）" },
+        { nl: "de competitie", zh: "联赛 / 竞赛" },
+        { nl: "geen garantie", zh: "没有保证" },
+        { nl: "een uitzondering", zh: "例外 / 极少数" }
+      ],
+      questions: [
+        { id: "q1", group: "g1", promptNl: "Wat is volgens een topvoetballer in alinea G nog belangrijker dan talent?", promptZh: "根据 G 段一位顶级球员的话，什么比天赋（talent）甚至更重要？",
+          choices: [
+            { label: "Veel oefenen en er heel hard voor werken.", wrongNl: "", wrongZh: "" },
+            { label: "Dat je haar altijd goed zit.", wrongNl: "Dat is een grapje aan het eind (alinea C), geen serieuze regel uit G!", wrongZh: "那是 C 段结尾的玩笑，不是 G 段的认真经验。" }
+          ], answer: "Veel oefenen en er heel hard voor werken.", ruleNl: "Alinea G: 'Ik had misschien niet het meeste talent, maar ik heb er wel het hardst voor gewerkt.'", ruleZh: "G 段引用名言：我或许不是最有天赋的，但我是最努力的。" },
+        { id: "q2", group: "g1", promptNl: "Wat gebeurt er als je op een voetbalschool je huiswerk NIET maakt (alinea F)?", promptZh: "在足球学校如果没完成作业，会怎么样（F 段）？",
+          choices: [
+            { label: "Dan ben je vaak ook niet welkom op de training.", wrongNl: "", wrongZh: "" },
+            { label: "Dan hoef je helemaal niet meer naar school.", wrongNl: "Juist het tegenovergestelde: school en huiswerk zijn verplicht!", wrongZh: "正好相反，文化和作业是硬性要求！" }
+          ], answer: "Dan ben je vaak ook niet welkom op de training.", ruleNl: "Alinea F: 'maak je op zo'n school je huiswerk niet, dan ben je vaak ook niet welkom op de training.'", ruleZh: "F 段：不做作业，通常也别想参加训练。" },
+        { id: "q3", group: "g1", promptNl: "Wat is een 'academie' in de voetbalwereld?", promptZh: "足球界里的 academie 是指什么？",
+          choices: [
+            { label: "De eigen voetbalschool van een grote club (zoals PSV of Feyenoord).", wrongNl: "", wrongZh: "" },
+            { label: "Een winkel waar je voetbalschoenen koopt.", wrongNl: "Lees alinea F: 'Soms wordt die school academie genoemd.'", wrongZh: "F 段明确解释：足校有时也被称为 academie。" }
+          ], answer: "De eigen voetbalschool van een grote club (zoals PSV of Feyenoord).", ruleNl: "Alinea F: 'Veel grote clubs hebben een eigen voetbalschool. Soms wordt die school academie genoemd.'", ruleZh: "大俱乐部的足球学校有时被称为 academie。" },
+        { id: "q4", group: "g1", promptNl: "Mogen meisjes ook naar de voetbalschool?", promptZh: "女生也可以去足球学校吗？",
+          choices: [
+            { label: "Ja, niet alleen jongens, maar ook meisjes zijn van harte welkom.", wrongNl: "", wrongZh: "" },
+            { label: "Nee, alleen jongens mogen meedoen.", wrongNl: "Alinea F zegt duidelijk dat meisjes ook van harte welkom zijn!", wrongZh: "F 段明确说明女生也非常欢迎！" }
+          ], answer: "Ja, niet alleen jongens, maar ook meisjes zijn van harte welkom.", ruleNl: "Alinea F: 'Niet alleen jongens, maar ook meisjes zijn van harte welkom.'", ruleZh: "不仅男生，女生也非常受欢迎。" },
+
+        { id: "q5", group: "g2", promptNl: "Vraag 1: Welke alinea is de INLEIDING (alinea 1) en welke is het BEGIN van de stappen (alinea 2)?", promptZh: "排序题 1：哪一段是开头引子（第1段），紧接着哪一段是起步（第2段）？",
+          choices: [
+            { label: "Alinea 1 = E -> Alinea 2 = G ('Hoe moet je beginnen?')", wrongNl: "", wrongZh: "" },
+            { label: "Alinea 1 = A -> Alinea 2 = B", wrongNl: "E stelt eerst de hoofdvraag ('Heb je altijd al topvoetballer willen worden? Hieronder lees je...'), en G begint met 'Hoe moet je beginnen?'.", wrongZh: "E 段先引出“一直想成为顶级球员吗？下面教你怎么做”，然后 G 段讲“如何开始”。" }
+          ], answer: "Alinea 1 = E -> Alinea 2 = G ('Hoe moet je beginnen?')", ruleNl: "E is de inleiding; G geeft de eerste stap ('Hoe moet je beginnen?').", ruleZh: "第1段 E，第2段 G。" },
+        { id: "q6", group: "g2", promptNl: "Vraag 1: Welke alinea hoort op plek 3 (direct ná G)?", promptZh: "排序题 2：紧接在 G 段后面的第3段是哪一段？",
+          choices: [
+            { label: "D ('Denk je dat je er met drie keer per week trainen... komt? Welnee joh...')", wrongNl: "", wrongZh: "" },
+            { label: "A ('Ontdekt worden door scouting')", wrongNl: "Kijk naar de link: G zegt 'Train iedere week zeker drie keer' -> D pakt precies 'drie keer per week trainen' op!", wrongZh: "G 段刚说“每周至少练三次”，D 段紧接着反问“你以为每周练三次就够了吗？”" }
+          ], answer: "D ('Denk je dat je er met drie keer per week trainen... komt? Welnee joh...')", ruleNl: "D reageert direct op 'drie keer per week' uit G!", ruleZh: "D 段直接承接 G 段的“每周三次”。" },
+        { id: "q7", group: "g2", promptNl: "Vraag 1: Wat is de juiste volgorde voor de plekken 4, 5, 6 en 7?", promptZh: "排序题 3：第4、5、6、7段的正确顺序是？",
+          choices: [
+            { label: "4 = A (scouting) -> 5 = F (voetbalscholen) -> 6 = B (succes/geen garantie) -> 7 = C (tot slot)", wrongNl: "", wrongZh: "" },
+            { label: "4 = F -> 5 = A -> 6 = C -> 7 = B", wrongNl: "A eindigt met 'naar een voetbalschool gaan', dus F ('Voetbalscholen') komt ná A, en C ('Tot slot') is altijd de laatste!", wrongZh: "A 段末尾才引出足校，所以 F 在 A 之后；C（Tot slot）永远在最后！" }
+          ], answer: "4 = A (scouting) -> 5 = F (voetbalscholen) -> 6 = B (succes/geen garantie) -> 7 = C (tot slot)", ruleNl: "Volledige volgorde: E -> G -> D -> A -> F -> B -> C!", ruleZh: "完整顺序：E -> G -> D -> A -> F -> B -> C！" },
+
+        { id: "q8", group: "g3", promptNl: "Vraag 2 & 3: Wat voor soort tekst is Tekst 5 en wat is het doel?", promptZh: "课后题 2 & 3：Tekst 5 是什么文体？写作目的是什么？",
+          choices: [
+            { label: "C. Een instructieve tekst — doel: tips en instructies geven hoe je topvoetballer kunt worden.", wrongNl: "", wrongZh: "" },
+            { label: "B. Een informatieve tekst — doel: alleen cijfers over voetbalclubs geven.", wrongNl: "Kijk naar de gebiedende wijs ('Word lid', 'Train', 'Zorg', 'Ga'): dat is een instructieve tekst!", wrongZh: "满篇都是祈使句，是典型的说明指导文（instructieve tekst）！" },
+            { label: "A. Een biografie.", wrongNl: "Een biografie is het levensverhaal van één echt persoon.", wrongZh: "传记是写某一个真实人物的生平。" }
+          ], answer: "C. Een instructieve tekst — doel: tips en instructies geven hoe je topvoetballer kunt worden.", ruleNl: "Veel gebiedende wijs = instructieve tekst!", ruleZh: "大量祈使句 = 说明指导文。" },
+        { id: "q9", group: "g3", promptNl: "Welke zin uit Tekst 5 staat in de GEBIEDENDE WIJS?", promptZh: "以下哪一句出自 Tekst 5 的祈使句（gebiedende wijs）？",
+          choices: [
+            { label: "Zorg dat je zo vaak mogelijk een bal aan je voeten hebt.", wrongNl: "", wrongZh: "" },
+            { label: "Je kunt dan aan scouts laten zien hoe goed je kunt voetballen.", wrongNl: "Hier staat het onderwerp 'Je' vooraan; gebiedende wijs heeft GEEN onderwerp!", wrongZh: "这句有主语 Je，不是祈使句！" }
+          ], answer: "Zorg dat je zo vaak mogelijk een bal aan je voeten hebt.", ruleNl: "Begint met stam ('Zorg') + geen onderwerp = gebiedende wijs!", ruleZh: "词干开头（Zorg）+ 无主语 = 祈使句！" },
+
+        { id: "q10", group: "g4", promptNl: "'Word je ontdekt, dan kun je naar een voetbalschool gaan.' Wat voor zin is 'Word je ontdekt' hier?", promptZh: "“Word je ontdekt, dan kun je naar een voetbalschool gaan.”前半句是什么结构？",
+          choices: [
+            { label: "Een vraagzin die een voorwaarde aangeeft (= Als je ontdekt wordt, dan...).", wrongNl: "", wrongZh: "" },
+            { label: "Een gebiedende wijs.", wrongNl: "Er staat wel een onderwerp ('je') in! Dus het is geen gebiedende wijs, maar een voorwaarde.", wrongZh: "这里有主语 je，所以不是祈使句，而是疑问句语序表条件！" }
+          ], answer: "Een vraagzin die een voorwaarde aangeeft (= Als je ontdekt wordt, dan...).", ruleNl: "Vraagzin + , + dan + hoofdzin = voorwaarde!", ruleZh: "疑问句 + dan = 条件句！" },
+        { id: "q11", group: "g4", promptNl: "'Het volgen van de voetbalschool is echter geen garantie voor succes.' (B) Wat betekent 'echter'?", promptZh: "B 段里的 echter 是什么意思？",
+          choices: [
+            { label: "Maar / toch (tegenstelling).", wrongNl: "", wrongZh: "" },
+            { label: "Daarom (gevolg).", wrongNl: "'Echter' geeft een tegenstelling aan, net als 'maar'!", wrongZh: "echter 表示转折（= maar，“然而/不过”）。" }
+          ], answer: "Maar / toch (tegenstelling).", ruleNl: "'Echter' = maar (schrijftaalwoord voor tegenstelling).", ruleZh: "echter 是书面语转折词（相当于 maar）。" }
+      ],
+      builds: [
+        { id: "sb1", group: "g4", promptNl: "Bouw de zin uit Tekst 5 (Vraagzin-voorwaarde): 如果你不做作业，训练就不欢迎你。", promptZh: "拼出条件句：",
+          tokens: ["Maak", "je", "je", "huiswerk", "niet,", "dan", "ben", "je", "niet", "welkom."],
+          answer: "Maak je je huiswerk niet, dan ben je niet welkom.",
+          ruleNl: "Vraagzin ('Maak je...') + , + 'dan' + inversie ('ben je')!", ruleZh: "疑问句条件 + dan + 倒装主句！" },
+        { id: "sb2", group: "g4", promptNl: "Bouw de zin (Gebiedende wijs): 每周至少在你的俱乐部训练三次。", promptZh: "拼出祈使句：",
+          tokens: ["Train", "iedere", "week", "zeker", "drie", "keer", "bij", "je", "club."],
+          answer: "Train iedere week zeker drie keer bij je club.",
+          ruleNl: "Gebiedende wijs begint met de stam ('Train') zonder onderwerp.", ruleZh: "祈使句以动词词干 Train 开头，没有主语。" }
+      ],
+      levels: [
+        { id: 1, icon: "⚽", titleNl: "Voetbalwereld & Woorden", titleZh: "第1关：足球世界与核心词", subNl: "Tekst lezen + 6 kernwoorden", subZh: "读文章 + 词汇配对 + 4题", showRead: true, teach: ["t5_woorden"], hasMatch: true, groups: ["g1"] },
+        { id: 2, icon: "🧩", titleNl: "Alinea's Ordenen (A–G)", titleZh: "第2关：7段文章排序（第1题）", subNl: "Vraag 1: E -> G -> D -> A -> F -> B -> C", subZh: "找衔接线索排对7个段落", teach: ["t5_volgorde"], groups: ["g2"] },
+        { id: 3, icon: "📣", titleNl: "Gebiedende Wijs & Doel", titleZh: "第3关：祈使句与文体识别", subNl: "Vraag 2 & 3: instructietekst herkennen", subZh: "课后题2-3与祈使句特征", teach: ["t5_gebiedend"], groups: ["g3"] },
+        { id: 4, icon: "🔗", titleNl: "Voorwaarde & Zinnen bouwen", titleZh: "第4关：条件句与拼句", subNl: "Vraagzin-voorwaarde & echter", subZh: "疑问句表条件与祈使句拼写", groups: ["g4"] },
+        { id: 5, icon: "🏆", titleNl: "Eindtoets Tekst 5", titleZh: "第5关：Tekst 5 综合小测", subNl: "10 vragen + 2 zinnen · Cijfer 1–10", subZh: "本篇总测 · 1–10分制评分", type: "exam" }
+      ]
+    });
+  </script>
+</body>
+</html>

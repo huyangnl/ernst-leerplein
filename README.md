@@ -17,8 +17,13 @@
   - [Signaalwoorden_互动训练.html](./Nederlands/Signaalwoorden_Doel_en_Middel/Signaalwoorden_互动训练.html) —— 10 关闯关（`om...te`、`opdat`/`zodat`、固定搭配与结果陷阱、`met`/`door middel van`/`met behulp van`/`door`/`daarmee`/`waarmee`、文本核心词汇、可分动词、倒装与 `de/het`）。
 - **Signaalwoorden van voorwaarde, oorzaak/reden & gevolg（条件、因果信号词与祈使句）**
   - [Voorwaarde_Oorzaak_互动训练.html](./Nederlands/Signaalwoorden_Voorwaarde_Oorzaak_Gevolg/Voorwaarde_Oorzaak_互动训练.html) —— 10 关闯关（`als`/`indien`/`tenzij`/`mits`/`aangenomen dat`/`gesteld dat`、疑问句表条件、祈使句、`oorzaak` vs `reden`、`want`/`omdat`/`doordat`/`door`/`vanwege`/`wegens`/`namelijk`、`daarom`/`dus`/`daardoor`/`zodat`、语序倒装与拼句）。
-- **Begrijpend Lezen · Groep 7 1e Ronde（6 篇阅读理解精练 + 原文配图库）**
-  - [Teksten_1_tm_6_互动训练.html](./Nederlands/Begrijpend_Lezen_Groep7_Ronde1/Teksten_1_tm_6_互动训练.html) —— 8 关闯关（完整收录 Tekst 1–6 原文、地球结构/板块碰撞 SVG 图、里氏震级表、洞穴实景插图，覆盖完形填空、段落排序、语法改错、文体识别与成语表达）。
+- **Begrijpend Lezen · Groep 7 1e Ronde（每篇独立 5 关课程 + 原文配图库）**
+  - [Tekst1_Aardbevingen.html](./Nederlands/Begrijpend_Lezen_Groep7_Ronde1/Tekst1_Aardbevingen.html) —— Tekst 1《地震》（地球剖面图/板块碰撞图/震级表 + 完形填空）
+  - [Tekst2_Middeleeuwen.html](./Nederlands/Begrijpend_Lezen_Groep7_Ronde1/Tekst2_Middeleeuwen.html) —— Tekst 2《中世纪的贵族孩子》（历史分期 + 贵族成长路径）
+  - [Tekst3_Leeuw_en_Sjamaan.html](./Nederlands/Begrijpend_Lezen_Groep7_Ronde1/Tekst3_Leeuw_en_Sjamaan.html) —— Tekst 3《狮子与萨满》（虚构寓言 + 地道成语）
+  - [Tekst4_Bezoek_aan_de_Grotten.html](./Nederlands/Begrijpend_Lezen_Groep7_Ronde1/Tekst4_Bezoek_aan_de_Grotten.html) —— Tekst 4《洞穴探险》（实景洞穴插图 + 语法改错）
+  - [Tekst5_Topvoetballer.html](./Nederlands/Begrijpend_Lezen_Groep7_Ronde1/Tekst5_Topvoetballer.html) —— Tekst 5《如何成为顶级球员？》（7段排序 + 祈使句）
+  - [Tekst6_Da_Vinci.html](./Nederlands/Begrijpend_Lezen_Groep7_Ronde1/Tekst6_Da_Vinci.html) —— Tekst 6《发现心中的达芬奇》（热身填空 + 概括删句）
 
 ### 3. 数学（Rekenen）
 - **Breuken · Groep 6 Basis（分数 8 大基础专项）**

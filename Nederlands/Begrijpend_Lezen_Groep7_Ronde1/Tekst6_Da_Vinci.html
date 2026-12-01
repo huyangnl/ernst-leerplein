@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Tekst 6 · Da Vinci" />
+  <meta name="theme-color" content="#ff9600" />
+  <title>Ernst's Nederlands · Tekst 6: Ontdek de Da Vinci in jezelf!</title>
+  <link rel="stylesheet" href="shared/quest.css" />
+</head>
+<body>
+  <div class="map-shell" id="map-shell">
+    <div class="topbar"><div class="topbar-inner">
+      <div class="brand-mini"><a class="back-home" href="../../index.html">🏠</a><span>🎨 <span id="brand-txt"></span></span></div>
+      <div class="stats-row"><span class="stat-chip">⚡ <span id="stat-xp">0</span> XP</span><span class="stat-chip">🔥 <span id="stat-streak">0</span></span></div>
+      <div class="controls-row">
+        <div class="lang-group">
+          <button class="lang-btn active" id="lang-nl" onclick="setLang('nl')">🇳🇱 NL</button>
+          <button class="lang-btn" id="lang-both" onclick="setLang('both')">🌐 NL+中</button>
+          <button class="lang-btn" id="lang-zh" onclick="setLang('zh')">🇨🇳 中文</button>
+        </div>
+        <button class="icon-btn on" id="btn-speech" onclick="toggleSpeech()">🔊</button>
+        <button class="icon-btn on" id="btn-sfx" onclick="toggleSfx()">🎵</button>
+        <button class="icon-btn" id="btn-library-map" onclick="openLibrary()">📖</button>
+        <button class="icon-btn" id="btn-cloud" onclick="openCloudSettings()">☁️</button>
+      </div>
+    </div></div>
+    <div class="map-container">
+      <div id="map-sections"></div>
+      <div class="parent-bar">
+        <span id="parent-hint"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="icon-btn" id="btn-parent-mode" onclick="toggleParentMode()"></button>
+          <button class="icon-btn" id="btn-reset" onclick="resetProgress()"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-shell" id="lesson-shell">
+    <div class="lesson-top">
+      <button class="close-btn" onclick="exitLesson()">✕</button>
+      <div class="duo-bar-track"><div class="duo-bar-fill" id="duo-bar-fill"></div></div>
+      <div class="lesson-counter" id="lesson-counter">1 / 10</div>
+      <button class="icon-btn" id="btn-library-lesson" onclick="openLibrary()">📖</button>
+    </div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <div class="lesson-footer" id="lesson-footer"><div class="footer-inner" id="footer-inner"></div></div>
+  </div>
+
+  <div class="guide-modal" id="library-modal" onclick="if(event.target===this) closeLibrary()">
+    <div class="guide-sheet">
+      <div class="guide-head"><h2 id="library-title" style="margin:0; font-size:1.15rem;"></h2><button class="close-btn" onclick="closeLibrary()">✕</button></div>
+      <div id="library-body"></div>
+      <div style="text-align:right; margin-top:14px;"><button class="duo-btn" onclick="closeLibrary()" id="btn-library-close">OK</button></div>
+    </div>
+  </div>
+
+  <script src="shared/quest.js"></script>
+  <script>
+    initQuestApp({
+      storageKey: "ernst_nl_g7_tekst6_v1",
+      profileKey: "ernst_nl_g7_tekst6_profile",
+      defaultProfileId: "ernst-nl-g7-tekst6",
+      brandNl: "Tekst 6 · Da Vinci",
+      brandZh: "第6篇 · 达芬奇",
+      bannerTitleNl: "Tekst 6 · Ontdek de Da Vinci in jezelf!",
+      bannerTitleZh: "第6篇《发现心中的达芬奇》· 5关精练",
+      bannerDescNl: "Oriëntatievraag, 5 tips voor creativiteit, samenvatten & signaalwoorden",
+      bannerDescZh: "热身填空、5条创意建议、概括删句题与连接词",
+      tekst: {
+        title: "Ontdek de Da Vinci in jezelf! (Tekst 6)",
+        typeNl: "Informatieve / activerende tekst", typeZh: "启发与指导文",
+        html: `<p><span class="line-num">1</span>Ik ben helemaal niet creatief, hoor je kinderen soms zeggen. Misschien zeg jij het ook<br/>
+          <span class="line-num">2</span>weleens. Het kan zelfs een reden zijn om helemaal niet meer creatief bezig te zijn. Dat<br/>
+          <span class="line-num">3</span>zou jammer zijn, want iedereen kan creatief zijn. Dat weet ik zeker!</p>
+          <p><span class="line-num">4</span>Goed zijn in sport, prachtig kunnen zingen, goed zijn in tekenen, dansen, taal of<br/>
+          <span class="line-num">5</span>rekenen. Je hebt van nature talent of aanleg om ergens goed in te zijn. Er zullen ook<br/>
+          <span class="line-num">6</span>vast dingen zijn waar je meer moeite mee hebt. Mensen die dat juist goed kunnen,<br/>
+          <span class="line-num">7</span>bewonder je dan vaak. Als je ergens moeite mee hebt, wil dat niet zeggen dat je het<br/>
+          <span class="line-num">8</span>nooit kunt leren. Je kunt het wel ontwikkelen. Dat geldt ook voor creatief zijn.</p>
+          <p><span class="line-num">9</span>Creatief zijn betekent: iets nieuws kunnen scheppen. Je denkt daarbij misschien eerst<br/>
+          <span class="line-num">10</span>aan het maken van een schilderij of een kunstwerk, maar je kunt ook op heel andere<br/>
+          <span class="line-num">11</span>gebieden creatief zijn. Je kunt creativiteit gebruiken om een goede spreekbeurt te<br/>
+          <span class="line-num">12</span>maken, om je kamer op te vrolijken, om een originele manier te bedenken om geld in<br/>
+          <span class="line-num">13</span>te zamelen voor een goed doel of om een gezellig klassenfeest te organiseren.</p>
+          <p><span class="line-num">14</span>Sommige mensen lijken vanzelf te barsten van de creatieve ideeën. Leonardo da Vinci<br/>
+          <span class="line-num">15</span>bijvoorbeeld. Hij deed de ene uitvinding na de andere. Daarnaast schilderde hij vele<br/>
+          <span class="line-num">16</span>meesterwerken. De Mona Lisa is hier een voorbeeld van. Je hoeft niet meteen een<br/>
+          <span class="line-num">17</span>wereldberoemde kunstenaar te worden, maar een beetje Da Vinci heb jij ook in je.<br/>
+          <span class="line-num">18</span>Hieronder volgen vijf tips om die creativiteit in jezelf te vinden en het te laten groeien.</p>
+          <h3>Tips om je creativiteit te laten groeien</h3>
+          <p>1. Doe eens een tijdje helemaal niets. Zet de tv uit, leg je telefoon weg, berg je tablet op. Laat je hersens ongedwongen hun werk doen.<br/>
+          2. Heb je een goed idee? Geef er aandacht aan. Onthoud ze, schrijf ze op. Dat is precies wat creatieve mensen ook vaak doen.<br/>
+          3. Begin gewoon. Pak een blaadje of gekleurd papier. Schrijf, teken en kleur er lekker op los.<br/>
+          4. Denk nog niet aan het resultaat. Je hoeft nog niet te weten hoe het er uiteindelijk uit komt te zien. Probeer niet te denken aan een cijfer of een beloning dat je voor je werk krijgt.<br/>
+          5. Denk positief! Ga ervan uit dat alles mogelijk is en dat alles mag. Ook al denk je dat het nergens op slaat en dat het toch niet gaat lukken.</p>
+          <p><span class="line-num">31</span>Van nature ergens heel goed in zijn, is maar een deel van het succes. Je zult veel<br/>
+          <span class="line-num">32</span>moeten oefenen en blijven doorzetten. Op die manier word je echt goed in iets.<br/>
+          <span class="line-num">33</span>Volgens mij geldt dat ook voor creativiteit. Dat is geen magische eigenschap die alleen<br/>
+          <span class="line-num">34</span>beroemde kunstenaars hebben. Iedereen heeft wel een beetje creativiteit in zich.</p>`
+      },
+      teachCards: {
+        t6_woorden: {
+          badgeNl: "📘 Oriëntatie & Woorden", badgeZh: "📘 热身与核心词",
+          titleNl: "Wie was Leonardo da Vinci?", titleZh: "达芬奇是谁？",
+          htmlNl: `<ul><li>Da Vinci was een <b>uitvinder</b> (发明家), <b>kunstenaar</b> (艺术家) en <b>creatieveling</b> (有创造力的人).</li><li><b>Creatief zijn</b> betekent: <b>iets nieuws kunnen scheppen</b> (创造新事物).</li><li>Talent/aanleg helpt, maar je kunt het ook <b>ontwikkelen</b> door veel te oefenen en <b>doorzetten</b>!</li></ul>`,
+          htmlZh: `<ul><li>达芬奇是一位<b>发明家（uitvinder）</b>、<b>艺术家（kunstenaar）</b>和<b>创意大师（creatieveling）</b>。</li><li><b>有创造力（creatief zijn）</b>的意思是：能创造出新事物（<b>iets nieuws kunnen scheppen</b>）。</li><li>天赋只是成功的一部分，更重要的是通过练习和<b>坚持（doorzetten）</b>去培养！</li></ul>`
+        },
+        t6_tips: {
+          badgeNl: "📘 De 5 Tips", badgeZh: "📘 激发创造力的 5 个小贴士",
+          titleNl: "Creativiteit laten groeien", titleZh: "如何让创造力成长",
+          htmlNl: `<ul><li>1. Doe even helemaal niets (schermen uit, <b>ongedwongen</b>).</li><li>2. Geef aandacht aan een goed idee (schrijf het op!).</li><li>3. Begin gewoon. 4. Denk nog niet aan het resultaat/cijfer. 5. Denk positief!</li></ul>`,
+          htmlZh: `<ul><li>1. 暂时什么都不做（关掉屏幕，让大脑<b>自由放松 ongedwongen</b>）。</li><li>2. 记下好点子。3. 立刻动手开始。4. 先别管结果和分数。5. 积极思考！</li></ul>`
+        },
+        t6_samenvatten: {
+          badgeNl: "📘 Samenvatten", badgeZh: "📘 阅读概括技巧",
+          titleNl: "Hoofdzaak vs Bijzaak (Detail)", titleZh: "区分核心主旨 vs 细节",
+          htmlNl: `<ul><li>Bij het samenvatten laat je <b>details / voorbeelden / geruststellingen</b> weg (zoals <i>"Je hoeft niet meteen een nieuwe Da Vinci te worden"</i>).</li><li>De <b>kern</b> blijft staan: wat creatief zijn is, dat iedereen het kan leren, en de 5 tips!</li></ul>`,
+          htmlZh: `<ul><li>写文章总结（samenvatten）时，要保留核心定义、中心思想和主要建议。</li><li>可以删掉的通常是<b>细节、具体例子或顺带的安慰句</b>（如“你不必立刻成为新的达芬奇”）。</li></ul>`
+        }
+      },
+      matches: [
+        { nl: "de aanleg", zh: "天赋 / 禀赋" },
+        { nl: "bewonderen", zh: "钦佩 / 佩服" },
+        { nl: "ontwikkelen", zh: "培养 / 发展" },
+        { nl: "scheppen", zh: "创造 / 创作" },
+        { nl: "ongedwongen", zh: "自由放松地" },
+        { nl: "doorzetten", zh: "坚持不懈" }
+      ],
+      questions: [
+        { id: "q1", group: "g1", promptNl: "Oriëntatievraag: 'Hij was een uit_ _ _ _ _r, een k_ _ _ _ _naar en een creatievel_ _ _.'", promptZh: "课前热身题：补全关于达芬奇的三个身份词：",
+          choices: [
+            { label: "uitvinder, kunstenaar, creatieveling", wrongNl: "", wrongZh: "" },
+            { label: "uitgever, kasteelheer, creatieveling", wrongNl: "Lees regel 15–17: hij deed de ene uitvinding na de andere (uitvinder) en schilderde meesterwerken (kunstenaar).", wrongZh: "第15–17行提到他做了很多发明（uitvinder）并画了名画（kunstenaar）。" }
+          ], answer: "uitvinder, kunstenaar, creatieveling", ruleNl: "uitvinder (发明家), kunstenaar (艺术家), creatieveling (富有创造力的人).", ruleZh: "uitvinder, kunstenaar, creatieveling。" },
+        { id: "q2", group: "g1", promptNl: "Wat betekent 'creatief zijn' volgens regel 9?", promptZh: "根据第9行，“有创造力（creatief zijn）”是什么意思？",
+          choices: [
+            { label: "Iets nieuws kunnen scheppen.", wrongNl: "", wrongZh: "" },
+            { label: "Alleen mooie schilderijen kunnen maken.", wrongNl: "Regel 10–11 zegt: je kunt ook op heel andere gebieden creatief zijn!", wrongZh: "第10–11行说不只是画画，在很多其他领域也能发挥创造力！" }
+          ], answer: "Iets nieuws kunnen scheppen.", ruleNl: "Regel 9: 'Creatief zijn betekent: iets nieuws kunnen scheppen.'", ruleZh: "第9行：能创造出新事物。" },
+        { id: "q3", group: "g1", promptNl: "Als je ergens moeite mee hebt, betekent dat dan dat je het nooit kunt leren (r.7–8)?", promptZh: "如果某件事对你来说很难，是不是就永远学不会了（第7–8行）？",
+          choices: [
+            { label: "Nee, je kunt het wel ontwikkelen (door te oefenen en door te zetten).", wrongNl: "", wrongZh: "" },
+            { label: "Ja, zonder talent heeft oefenen geen zin.", wrongNl: "Regel 7–8 en 31–32 zeggen juist dat je het kunt ontwikkelen door te oefenen!", wrongZh: "原文明确说可以培养（ontwikkelen）和通过练习变强。" }
+          ], answer: "Nee, je kunt het wel ontwikkelen (door te oefenen en door te zetten).", ruleNl: "Regel 7–8: 'Je kunt het wel ontwikkelen.'", ruleZh: "可以培养发展，并非学不会。" },
+
+        { id: "q4", group: "g2", promptNl: "Vraag 2: Welke voorbeelden van creativiteit geeft de schrijver in regel 10–13?", promptZh: "课后题 2（第10–13行）：作者举了哪些日常创造力的例子？",
+          choices: [
+            { label: "Schilderij/kunstwerk, goede spreekbeurt maken, kamer opvrolijken, geld inzamelen voor een goed doel, klassenfeest organiseren.", wrongNl: "", wrongZh: "" },
+            { label: "Alleen de Mona Lisa naschilderen.", wrongNl: "De Mona Lisa is een voorbeeld van Da Vinci's meesterwerk (r.16), niet de lijst uit r.10–13.", wrongZh: "蒙娜丽莎是第16行达芬奇的例子，第10–13行列举了这5个日常例子。" }
+          ], answer: "Schilderij/kunstwerk, goede spreekbeurt maken, kamer opvrolijken, geld inzamelen voor een goed doel, klassenfeest organiseren.", ruleNl: "Regel 10–13 noemt deze 5 voorbeelden.", ruleZh: "第10–13行一共列举了这5个例子。" },
+        { id: "q5", group: "g2", promptNl: "Waarom moet je volgens tip 1 de tv uitzetten en je telefoon/tablet wegleggen?", promptZh: "根据第1条建议，为什么要关掉电视并把手机/平板收起来？",
+          choices: [
+            { label: "Zodat je hersens ongedwongen (vrij en ontspannen) hun werk kunnen doen.", wrongNl: "", wrongZh: "" },
+            { label: "Zodat je meteen in slaap valt.", wrongNl: "Tip 1 wil dat je hersens rustig en ongedwongen nieuwe ideeën kunnen bedenken!", wrongZh: "是为了让大脑不受干扰地自由思考，产生灵感。" }
+          ], answer: "Zodat je hersens ongedwongen (vrij en ontspannen) hun werk kunnen doen.", ruleNl: "Tip 1: 'Laat je hersens ongedwongen hun werk doen.'", ruleZh: "让大脑自由放松地运转。" },
+        { id: "q6", group: "g2", promptNl: "Waar moet je volgens tip 4 juist NIET aan denken als je begint?", promptZh: "根据第4条建议，刚开始创作时**不要**去想什么？",
+          choices: [
+            { label: "Aan het resultaat, een cijfer of een beloning.", wrongNl: "", wrongZh: "" },
+            { label: "Aan je eigen goede ideeën.", wrongNl: "Tip 2 zegt juist dat je aan goede ideeën aandacht moet geven!", wrongZh: "第2条说要重视好点子；第4条说先别想结果、分数或奖励。" }
+          ], answer: "Aan het resultaat, een cijfer of een beloning.", ruleNl: "Tip 4: 'Denk nog niet aan het resultaat... een cijfer of een beloning.'", ruleZh: "先别管结果、分数或奖励。" },
+
+        { id: "q7", group: "g3", promptNl: "Vraag 1: Welk woord past het beste bij het onderwerp van deze tekst?", promptZh: "课后题 1：下面哪个词最贴合文章主题？",
+          choices: [
+            { label: "D. idee", wrongNl: "", wrongZh: "" },
+            { label: "A. schilderij", wrongNl: "Schilderen is maar één klein voorbeeld.", wrongZh: "画画只是其中一小个例子。" },
+            { label: "B. geschiedenis", wrongNl: "De tekst gaat niet over het verleden, maar over creatief denken!", wrongZh: "文章不是讲历史，而是讲创意。" },
+            { label: "C. kunst", wrongNl: "De schrijver benadrukt dat creativiteit op veel meer gebieden zit dan alleen kunst!", wrongZh: "作者强调创造力远不止艺术，核心在于新点子（idee）！" }
+          ], answer: "D. idee", ruleNl: "Creatieve ideeën bedenken is het hoofdonderwerp -> 'idee'!", ruleZh: "全文核心是“创意与点子（idee）”！" },
+        { id: "q8", group: "g3", promptNl: "Vraag 3: Welke zin kun je bij het samenvatten weglaten zonder dat belangrijke informatie verdwijnt?", promptZh: "课后题 3：总结文章时，哪句话可以删掉而不丢失核心信息？",
+          choices: [
+            { label: "D. Je hoeft niet meteen een nieuwe Da Vinci te worden.", wrongNl: "", wrongZh: "" },
+            { label: "A. Als je creatief bent, bedenk je makkelijk nieuwe dingen.", wrongNl: "Dat is de kern-definitie uit alinea 3.", wrongZh: "这是“创造力”的核心定义。" },
+            { label: "B. Iedereen kan creatief zijn, al heeft de een meer aanleg dan de ander.", wrongNl: "Dat is de hoofdboodschap van het hele artikel!", wrongZh: "这是全文的中心思想。" },
+            { label: "C. Er zijn tips en trucs waarmee je creativiteit bevordert.", wrongNl: "De 5 tips zijn een hoofdonderdeel van de tekst.", wrongZh: "5条建议是全文的主要部分。" }
+          ], answer: "D. Je hoeft niet meteen een nieuwe Da Vinci te worden.", ruleNl: "Zin D is een extra detail/geruststelling, niet de hoofdzaak!", ruleZh: "D 句只是顺带的安慰细节，概括时可省略。" },
+
+        { id: "q9", group: "g4", promptNl: "'Dat zou jammer zijn, want iedereen kan creatief zijn.' (r.2–3) Waarom staat 'kan' niet aan het einde?", promptZh: "第2–3行“want iedereen kan creatief zijn”里，为什么动词 kan 不放句末？",
+          choices: [
+            { label: "Omdat 'want' een hoofdzin begint (onderwerp + PV, nooit PV achteraan!).", wrongNl: "", wrongZh: "" },
+            { label: "Omdat 'want' een bijzin maakt.", wrongNl: "'Omdat' maakt een bijzin, maar 'want' maakt altijd een hoofdzin!", wrongZh: "omdat 才引导从句；want 永远接主句语序！" }
+          ], answer: "Omdat 'want' een hoofdzin begint (onderwerp + PV, nooit PV achteraan!).", ruleNl: "Hoofdzin + , + want + hoofdzin ('iedereen kan...').", ruleZh: "want 后面保持主语+动词的主句语序。" },
+        { id: "q10", group: "g4", promptNl: "'Je kunt creativiteit gebruiken om een goede spreekbeurt te maken...' (r.11–12). Wat doet 'om...te'?", promptZh: "第11–12行的 om ... te 表示什么？",
+          choices: [
+            { label: "Doel (waarvoor kun je creativiteit gebruiken?).", wrongNl: "", wrongZh: "" },
+            { label: "Oorzaak.", wrongNl: "'Om...te' geeft altijd een doel aan!", wrongZh: "om...te 表示目的。" }
+          ], answer: "Doel (waarvoor kun je creativiteit gebruiken?).", ruleNl: "'Om ... te' = doel!", ruleZh: "om ... te = 表示目的。" }
+      ],
+      builds: [
+        { id: "sb1", group: "g4", promptNl: "Bouw de zin uit Tekst 6: 如果你在某件事上有困难，这不意味着你永远学不会。", promptZh: "拼出句子：",
+          tokens: ["Als", "je", "ergens", "moeite", "mee", "hebt,", "kun", "je", "het", "wel", "leren."],
+          answer: "Als je ergens moeite mee hebt, kun je het wel leren.",
+          ruleNl: "Bijzin met 'Als' vooraan -> inversie in de hoofdzin: 'kun je'!", ruleZh: "Als 从句放句首，后面主句倒装：kun je！" },
+        { id: "sb2", group: "g4", promptNl: "Bouw de zin (Tip 1 - Gebiedende wijs): 关掉电视，把你的手机放一边。", promptZh: "拼出祈使句：",
+          tokens: ["Zet", "de", "tv", "uit", "en", "leg", "je", "telefoon", "weg."],
+          answer: "Zet de tv uit en leg je telefoon weg.",
+          ruleNl: "Twee scheidbare werkwoorden in de gebiedende wijs: 'Zet ... uit' en 'leg ... weg'!", ruleZh: "两个可分动词的祈使句：Zet ... uit 和 leg ... weg！" }
+      ],
+      levels: [
+        { id: 1, icon: "🎨", titleNl: "Oriëntatie & Woorden", titleZh: "第1关：达芬奇热身与词汇", subNl: "Tekst lezen + 6 kernwoorden", subZh: "读原文 + 词汇配对 + 3题", showRead: true, teach: ["t6_woorden"], hasMatch: true, groups: ["g1"] },
+        { id: 2, icon: "💡", titleNl: "De 5 Tips & Voorbeelden", titleZh: "第2关：5条创意建议与例子", subNl: "Vraag 2 & hoe je creativiteit groeit", subZh: "课后题2与5条建议精读", teach: ["t6_tips"], groups: ["g2"] },
+        { id: 3, icon: "📝", titleNl: "Onderwerp & Samenvatten", titleZh: "第3关：主题与概括删句题", subNl: "Vraag 1 ('idee') & Vraag 3", subZh: "课后题1与第3题主旨提炼", teach: ["t6_samenvatten"], groups: ["g3"] },
+        { id: 4, icon: "🔗", titleNl: "Grammatica & Zinnen bouwen", titleZh: "第4关：语法与可分动词祈使句", subNl: "Want, om...te, als & scheidbare werkwoorden", subZh: "连词辨析与可分动词拼句", groups: ["g4"] },
+        { id: 5, icon: "🏆", titleNl: "Eindtoets Tekst 6", titleZh: "第5关：Tekst 6 综合小测", subNl: "10 vragen + 2 zinnen · Cijfer 1–10", subZh: "本篇总测 · 1–10分制评分", type: "exam" }
+      ]
+    });
+  </script>
+</body>
+</html>

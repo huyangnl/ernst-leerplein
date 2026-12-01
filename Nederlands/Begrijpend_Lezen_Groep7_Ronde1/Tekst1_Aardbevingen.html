@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Tekst 1 · Aardbevingen" />
+  <meta name="theme-color" content="#ff9600" />
+  <title>Ernst's Nederlands · Tekst 1: Aardbevingen</title>
+  <link rel="stylesheet" href="shared/quest.css" />
+</head>
+<body>
+  <div class="map-shell" id="map-shell">
+    <div class="topbar"><div class="topbar-inner">
+      <div class="brand-mini"><a class="back-home" href="../../index.html">🏠</a><span>🌋 <span id="brand-txt"></span></span></div>
+      <div class="stats-row"><span class="stat-chip">⚡ <span id="stat-xp">0</span> XP</span><span class="stat-chip">🔥 <span id="stat-streak">0</span></span></div>
+      <div class="controls-row">
+        <div class="lang-group">
+          <button class="lang-btn active" id="lang-nl" onclick="setLang('nl')">🇳🇱 NL</button>
+          <button class="lang-btn" id="lang-both" onclick="setLang('both')">🌐 NL+中</button>
+          <button class="lang-btn" id="lang-zh" onclick="setLang('zh')">🇨🇳 中文</button>
+        </div>
+        <button class="icon-btn on" id="btn-speech" onclick="toggleSpeech()">🔊</button>
+        <button class="icon-btn on" id="btn-sfx" onclick="toggleSfx()">🎵</button>
+        <button class="icon-btn" id="btn-library-map" onclick="openLibrary()">📖</button>
+        <button class="icon-btn" id="btn-cloud" onclick="openCloudSettings()">☁️</button>
+      </div>
+    </div></div>
+    <div class="map-container">
+      <div id="map-sections"></div>
+      <div class="parent-bar">
+        <span id="parent-hint"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="icon-btn" id="btn-parent-mode" onclick="toggleParentMode()"></button>
+          <button class="icon-btn" id="btn-reset" onclick="resetProgress()"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-shell" id="lesson-shell">
+    <div class="lesson-top">
+      <button class="close-btn" onclick="exitLesson()">✕</button>
+      <div class="duo-bar-track"><div class="duo-bar-fill" id="duo-bar-fill"></div></div>
+      <div class="lesson-counter" id="lesson-counter">1 / 10</div>
+      <button class="icon-btn" id="btn-library-lesson" onclick="openLibrary()">📖</button>
+    </div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <div class="lesson-footer" id="lesson-footer"><div class="footer-inner" id="footer-inner"></div></div>
+  </div>
+
+  <div class="guide-modal" id="library-modal" onclick="if(event.target===this) closeLibrary()">
+    <div class="guide-sheet">
+      <div class="guide-head"><h2 id="library-title" style="margin:0; font-size:1.15rem;"></h2><button class="close-btn" onclick="closeLibrary()">✕</button></div>
+      <div id="library-body"></div>
+      <div style="text-align:right; margin-top:14px;"><button class="duo-btn" onclick="closeLibrary()" id="btn-library-close">OK</button></div>
+    </div>
+  </div>
+
+  <script src="shared/quest.js"></script>
+  <script>
+    const SVG_AARDE = `<svg viewBox="0 0 260 220" width="100%" style="max-width:250px;">
+      <circle cx="130" cy="110" r="95" fill="#38bdf8" stroke="#0284c7" stroke-width="4"/>
+      <circle cx="130" cy="110" r="88" fill="#a8a29e"/>
+      <circle cx="130" cy="110" r="80" fill="#ea580c"/>
+      <circle cx="130" cy="110" r="46" fill="#facc15"/>
+      <circle cx="130" cy="110" r="22" fill="#fef08a"/>
+      <text x="130" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">Aardkorst</text>
+      <text x="130" y="50" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">Aardmantel (magma)</text>
+      <text x="130" y="82" text-anchor="middle" font-size="10" font-weight="900" fill="#78350f">Buitenkern</text>
+      <text x="130" y="114" text-anchor="middle" font-size="10" font-weight="900" fill="#713f12">Binnenkern</text>
+      <text x="130" y="212" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">2900 km · 5200 km · 6370 km</text>
+    </svg>`;
+    const SVG_PLATEN = `<svg viewBox="0 0 280 160" width="100%" style="max-width:270px;">
+      <rect width="280" height="160" rx="12" fill="#e0f2fe"/>
+      <rect x="0" y="115" width="280" height="45" fill="#ea580c"/>
+      <polygon points="10,70 135,70 120,115 10,115" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+      <polygon points="138,62 270,62 270,115 125,115" fill="#78716c" stroke="#44403c" stroke-width="2"/>
+      <line x1="136" y1="55" x2="122" y2="120" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/>
+      <circle cx="136" cy="60" r="5" fill="#dc2626"/>
+      <text x="58" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Plaat 1 →</text>
+      <text x="210" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">← Plaat 2</text>
+      <text x="136" y="46" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">Epicentrum</text>
+      <text x="72" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Magma (aardmantel)</text>
+      <text x="215" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#fef08a">Breuklijn</text>
+    </svg>`;
+    const RICHTER_TABLE = `<table class="mini-table">
+      <tr><th>Schaal van Richter</th><th>Gevolgen</th></tr>
+      <tr><td><b>kracht 0 - 2</b></td><td>Mensen kunnen dit niet voelen.</td></tr>
+      <tr><td><b>kracht 3</b></td><td>Er zijn enkele trillingen voelbaar.</td></tr>
+      <tr><td><b>kracht 4</b></td><td>Glazen rinkelen, klokken staan stil. Er kunnen al scheuren in huizen ontstaan.</td></tr>
+      <tr><td><b>kracht 5</b></td><td>Stoelen en voorwerpen vallen om. Ook gebouwen beschadigen.</td></tr>
+      <tr><td><b>kracht 6</b></td><td>Gebouwen beschadigen, stenen vallen.</td></tr>
+      <tr><td><b>kracht 7</b></td><td>Gebouwen of wegen beschadigen zwaar.</td></tr>
+      <tr><td><b>kracht 8</b></td><td>Grote verwoesting, spoorlijnen vernield.</td></tr>
+      <tr><td><b>kracht 9</b></td><td>Enorme vernietiging van het landschap.</td></tr>
+      <tr><td><b>kracht 10 en hoger</b></td><td>Niets blijft overeind staan, alles gaat kapot. Dit is nog nooit gebeurd.</td></tr>
+    </table>`;
+
+    initQuestApp({
+      storageKey: "ernst_nl_g7_tekst1_v1",
+      profileKey: "ernst_nl_g7_tekst1_profile",
+      defaultProfileId: "ernst-nl-g7-tekst1",
+      brandNl: "Tekst 1 · Aardbevingen",
+      brandZh: "第1篇 · 地震",
+      bannerTitleNl: "Tekst 1 · Aardbevingen (Groep 7)",
+      bannerTitleZh: "第1篇《地震》· 5关精练",
+      bannerDescNl: "Opbouw van de aarde, Schaal van Richter, gatentekst & signaalwoorden",
+      bannerDescZh: "含地球剖面图、震级表、完形填空与信号词语法",
+      tekst: {
+        title: "Aardbevingen (Tekst 1)",
+        typeNl: "Informatieve tekst", typeZh: "科普信息文",
+        html: `<h3>De opbouw van de aarde</h3>
+          <p><span class="line-num">1</span>De aarde is een grote, ronde bol die uit verschillende lagen bestaat. In het midden van de aarde<br/>
+          <span class="line-num">2</span>zit de aardkern. Die bestaat uit twee delen <mark>[ ? ]</mark> de binnenkern en de buitenkern. In de aardkern is<br/>
+          <span class="line-num">3</span>het heel erg heet. Het kan er wel 6000 graden zijn! Om de kern heen zit de aardmantel. Dit is de<br/>
+          <span class="line-num">4</span>dikste laag van de aarde en die bestaat uit magma. Dat is gesmolten gesteente. De buitenste laag<br/>
+          <span class="line-num">5</span>van de aarde is de aardkorst. Dit is de laag van steen, waar mensen en dieren op leven. Ook de<br/>
+          <span class="line-num">6</span>zeebodem hoort bij de aardkorst.</p>
+          <div class="fig-grid"><div class="fig-box">${SVG_AARDE}<div class="fig-cap">Figuur 1 en 2: de opbouw van de aarde</div></div><div class="fig-box">${SVG_PLATEN}<div class="fig-cap">Figuur 3: twee botsende platen</div></div></div>
+          <p><span class="line-num">7</span>De aardkorst bestaat uit verschillende platen. Deze platen drijven op het magma van de<br/>
+          <span class="line-num">8</span>aardmantel. Hierdoor bewegen de platen, maar dat gaat zó langzaam, dat wij daar niets van<br/>
+          <span class="line-num">9</span>merken.</p>
+          <h3>Het ontstaan van een aardbeving</h3>
+          <p><span class="line-num">10</span>Omdat de platen bewegen, kunnen ze tegen elkaar aanschuiven. De plekken waar de platen<br/>
+          <span class="line-num">11</span>elkaar kunnen raken, heten breuklijnen. Soms botsen twee platen tegen elkaar. Er ontstaan dan<br/>
+          <span class="line-num">12</span>trillingen diep in de grond. Op die plek beeft de aarde. Dit heet een aardbeving. Recht boven de<br/>
+          <span class="line-num">13</span>plek waar de trillingen zijn ontstaan, voel je de aardbeving het krachtigst. Deze plek heet het<br/>
+          <span class="line-num">14</span>epicentrum. Aardbevingen ontstaan dus op plekken waar breuklijnen liggen. Landen die in de<br/>
+          <span class="line-num">15</span>buurt van een breuklijn liggen, hebben dus meer kans op aardbevingen.</p>
+          <h3>De schaal van Richter</h3>
+          <p><span class="line-num">16</span>Niet alle aardbevingen zijn even krachtig. Soms voel je een aardbeving bijna niet, terwijl andere<br/>
+          <span class="line-num">17</span>aardbevingen hele steden verwoesten. De kracht van een aardbeving kan gemeten worden met<br/>
+          <span class="line-num">18</span>een seismograaf. Dat apparaat meet de trillingen in de aarde. De kracht van een aardbeving<br/>
+          <span class="line-num">19</span>wordt weergegeven op de schaal van Richter. De schaal van Richter loopt van 0 tot en met 10.<br/>
+          <span class="line-num">20</span>Hoe hoger het getal, hoe krachtiger de aardbeving. Kijk maar eens in de tabel hieronder.</p>
+          ${RICHTER_TABLE}
+          <h3>Zeebevingen</h3>
+          <p><span class="line-num">21</span>Sommige breuklijnen liggen op de zeebodem. Als de platen bij deze breuklijn tegen elkaar<br/>
+          <span class="line-num">22</span>botsen, ontstaat er een zeebeving. De trillingen in de zeebodem zorgen voor trillingen in het<br/>
+          <span class="line-num">23</span>water. Daardoor ontstaan golven. Soms kunnen die golven wel tientallen meters hoog worden.<br/>
+          <span class="line-num">24</span>Zulke enorme golven noem je een tsunami. Als een tsunami de kust bereikt, overstroomt het<br/>
+          <span class="line-num">25</span>land.</p>
+          <h3>Aardbevingen in Nederland</h3>
+          <p><span class="line-num">26</span>Nederland ligt niet in de buurt van grote, actieve breuklijnen. <b>__1__</b> voor enorme <b>__2__</b> hoeven wij<br/>
+          <span class="line-num">27</span>gelukkig niet bang te zijn. <b>__3__</b> komen er soms wel aardbevingen voor. Dit komt onder andere<br/>
+          <span class="line-num">28</span>doordat mensen aardgas uit de ondergrond van met name Noord-Nederland hebben gehaald.<br/>
+          <span class="line-num">29</span>Daardoor is de ondergrond <b>__4__</b> geworden. Die kan dan naar beneden zakken. Dat gebeurt met<br/>
+          <span class="line-num">30</span>schokken: aardbevingen. Deze aardbevingen hebben vaak maar een kracht van 2 tot 3 op de<br/>
+          <span class="line-num">31</span>schaal van Richter. Normaal gesproken zijn die dus niet of nauwelijks voelbaar. <b>__5__</b> deze<br/>
+          <span class="line-num">32</span>aardbevingen relatief dicht onder het aardoppervlak ontstaan, zijn ze in Noord-Nederland wel<br/>
+          <span class="line-num">33</span>goed te voelen. Hierdoor ontstaan ook <b>__6__</b> aan huizen.</p>`
+      },
+      teachCards: {
+        t1_opbouw: {
+          badgeNl: "📘 Opbouw van de aarde", badgeZh: "📘 地球结构与板块",
+          titleNl: "3 Lagen van de aarde", titleZh: "地球的三层结构",
+          htmlNl: `<ul><li><b>Aardkern</b> (binnenkern + buitenkern): tot wel 6000 graden!</li><li><b>Aardmantel</b>: dikste laag, bestaat uit <b>magma</b> (gesmolten gesteente).</li><li><b>Aardkorst</b>: buitenste laag van steen (ook de zeebodem!), verdeeld in <b>platen</b>.</li></ul>`,
+          htmlZh: `<ul><li><b>地核（aardkern）</b>：分内核与外核，可达 6000 度！</li><li><b>地幔（aardmantel）</b>：最厚的一层，由<b>岩浆（magma）</b>构成。</li><li><b>地壳（aardkorst）</b>：最外层岩石（含海底！），分成多块板块。</li></ul>`
+        },
+        t1_richter: {
+          badgeNl: "📘 Schaal van Richter", badgeZh: "📘 里氏震级与海啸",
+          titleNl: "Hoe meet je een aardbeving?", titleZh: "如何测量地震？",
+          htmlNl: `<ul><li><b>Seismograaf</b>: het apparaat dat trillingen meet.</li><li><b>Schaal van Richter</b>: van 0 t/m 10 (hoe hoger, hoe krachtiger).</li><li><b>Zeebeving -> Tsunami</b>: enorme golven op zee kunnen het land laten overstromen.</li></ul>`,
+          htmlZh: `<ul><li><b>地震仪（seismograaf）</b>：测量震动的仪器。</li><li><b>里氏震级（schaal van Richter）</b>：0 到 10 级，数字越大威力越强。</li><li><b>海底地震 -> 海啸（tsunami）</b>：巨浪到达海岸会淹没陆地。</li></ul>`
+        },
+        t1_sig: {
+          badgeNl: "📘 Signaalwoorden in Tekst 1", badgeZh: "📘 本篇信号词与语法",
+          titleNl: "Hierdoor, Omdat, Doordat & Dubbele punt", titleZh: "因果信号词与冒号用法",
+          htmlNl: `<ul><li><b>Dubbele punt (:)</b>: kondigt een uitleg of opsomming aan (<i>twee delen: de binnenkern en...</i>).</li><li><b>Hierdoor / Daardoor</b>: gevolg zonder menselijke wil (<i>Hierdoor bewegen de platen...</i>).</li><li><b>Doordat</b>: oorzaak-bijzin (<i>doordat mensen aardgas... hebben gehaald</i>).</li></ul>`,
+          htmlZh: `<ul><li><b>冒号（:）</b>：用来引出解释或列举（如 <i>twee delen: ...</i>）。</li><li><b>Hierdoor / Daardoor</b>：表示客观结果（句首需倒装）。</li><li><b>Doordat</b>：引导客观原因从句，动词放句末。</li></ul>`
+        }
+      },
+      matches: [
+        { nl: "de aardkern", zh: "地核" },
+        { nl: "de aardmantel", zh: "地幔" },
+        { nl: "de aardkorst", zh: "地壳" },
+        { nl: "het magma", zh: "岩浆（融化的岩石）" },
+        { nl: "de breuklijn", zh: "断层线" },
+        { nl: "het epicentrum", zh: "震中" }
+      ],
+      questions: [
+        // g1: Opbouw & Woordenschat
+        { id: "q1", group: "g1", promptNl: "Wat is de dikste laag van de aarde (regel 3–4)?", promptZh: "地球最厚的一层是什么（第3–4行）？",
+          choices: [
+            { label: "De aardmantel", wrongNl: "", wrongZh: "" },
+            { label: "De aardkorst", wrongNl: "De aardkorst is de dunne buitenste laag van steen.", wrongZh: "地壳是最外层的岩石，不是最厚的。" },
+            { label: "De binnenkern", wrongNl: "De binnenkern zit in het midden en is heel heet, maar niet de dikste laag.", wrongZh: "内核在最中心，但不是最厚的一层。" }
+          ], answer: "De aardmantel", ruleNl: "Regel 3–4: 'Dit is de dikste laag van de aarde en die bestaat uit magma.'", ruleZh: "第3–4行：地幔是最厚的一层，由岩浆组成。" },
+        { id: "q2", group: "g1", promptNl: "Waar drijven de platen van de aardkorst op?", promptZh: "地壳板块漂浮在什么上面？",
+          choices: [
+            { label: "Op het magma van de aardmantel.", wrongNl: "", wrongZh: "" },
+            { label: "Op het water van de oceaan.", wrongNl: "Ook de zeebodem hoort bij de aardkorst; de platen drijven op magma!", wrongZh: "海底本身也属于地壳，板块漂浮在岩浆上。" },
+            { label: "Op de binnenkern.", wrongNl: "Tussen de korst en de kern zit de aardmantel.", wrongZh: "地壳下面是地幔，不是直接到内核。" }
+          ], answer: "Op het magma van de aardmantel.", ruleNl: "Regel 7–8: 'Deze platen drijven op het magma van de aardmantel.'", ruleZh: "第7–8行：这些板块漂浮在地幔的岩浆上。" },
+        { id: "q3", group: "g1", promptNl: "Wat is het 'epicentrum'?", promptZh: "什么是 epicentrum（震中）？",
+          choices: [
+            { label: "De plek recht boven waar de trillingen ontstaan (daar voel je de beving het krachtigst).", wrongNl: "", wrongZh: "" },
+            { label: "Het apparaat dat de aardbeving meet.", wrongNl: "Dat is een seismograaf.", wrongZh: "测量仪器叫 seismograaf（地震仪）。" },
+            { label: "Een grote golf op zee.", wrongNl: "Dat is een tsunami.", wrongZh: "海上巨浪叫 tsunami（海啸）。" }
+          ], answer: "De plek recht boven waar de trillingen ontstaan (daar voel je de beving het krachtigst).", ruleNl: "Regel 12–14: recht boven de trillingen voel je de beving het krachtigst = het epicentrum.", ruleZh: "震动源正上方震感最强的地方就是震中。" },
+        { id: "q4", group: "g1", promptNl: "Waarom merken wij niets van het bewegen van de platen?", promptZh: "为什么我们感觉不到板块的移动？",
+          choices: [
+            { label: "Omdat het bewegen zó langzaam gaat.", wrongNl: "", wrongZh: "" },
+            { label: "Omdat platen nooit bewegen.", wrongNl: "Regel 8 zegt juist dat ze WEL bewegen, maar heel langzaam.", wrongZh: "板块其实在动，只是非常慢。" },
+            { label: "Omdat de aardkorst van ijs is.", wrongNl: "De aardkorst is van steen (regel 5).", wrongZh: "地壳是岩石做的。" }
+          ], answer: "Omdat het bewegen zó langzaam gaat.", ruleNl: "Regel 8–9: 'maar dat gaat zó langzaam, dat wij daar niets van merken.'", ruleZh: "第8–9行：移动得太慢了，所以我们感觉不到。" },
+
+        // g2: Richter & Zeebevingen
+        { id: "q5", group: "g2", promptNl: "Met welk apparaat meet je de kracht van een aardbeving?", promptZh: "用什么仪器测量地震强度？",
+          choices: [
+            { label: "Een seismograaf", wrongNl: "", wrongZh: "" },
+            { label: "Een thermometer", wrongNl: "Een thermometer meet temperatuur, geen trillingen.", wrongZh: "温度计测温度，不测震动。" },
+            { label: "Een schaal van Richter", wrongNl: "De schaal van Richter is de maat/schaal (0–10), het apparaat heet seismograaf!", wrongZh: "里氏震级是刻度标准，仪器本身叫 seismograaf！" }
+          ], answer: "Een seismograaf", ruleNl: "Regel 17–18: 'gemeten worden met een seismograaf.'", ruleZh: "第17–18行：用地震仪（seismograaf）测量。" },
+        { id: "q6", group: "g2", promptNl: "Kijk in de tabel: bij welke kracht kunnen er al scheuren in huizen ontstaan?", promptZh: "查里氏震级表：几级开始房屋可能出现裂缝？",
+          choices: [
+            { label: "Kracht 4", wrongNl: "", wrongZh: "" },
+            { label: "Kracht 3", wrongNl: "Bij kracht 3 zijn alleen enkele trillingen voelbaar.", wrongZh: "3级只是有轻微震感。" },
+            { label: "Kracht 8", wrongNl: "Bij kracht 8 worden spoorlijnen vernield; scheuren ontstaan al bij kracht 4!", wrongZh: "8级铁轨都毁了，裂缝在4级就开始。" }
+          ], answer: "Kracht 4", ruleNl: "Tabel: kracht 4 -> 'Er kunnen al scheuren in huizen ontstaan.'", ruleZh: "表格：4级时房屋就可能出现裂缝。" },
+        { id: "q7", group: "g2", promptNl: "Wat is het verschil tussen kracht 0–2 en kracht 10?", promptZh: "0–2 级和 10 级地震在表格中有什么区别？",
+          choices: [
+            { label: "0–2 voelen mensen niet; 10 verwoest alles (maar dat is nog nooit gebeurd).", wrongNl: "", wrongZh: "" },
+            { label: "Kracht 10 komt elke week voor.", wrongNl: "In de tabel staat bij kracht 10: 'Dit is nog nooit gebeurd.'", wrongZh: "表格明确写了10级及以上“从未发生过（nog nooit gebeurd）”。" }
+          ], answer: "0–2 voelen mensen niet; 10 verwoest alles (maar dat is nog nooit gebeurd).", ruleNl: "Let op het detail bij kracht 10: 'Dit is nog nooit gebeurd.'", ruleZh: "注意10级那栏写着“从未发生过”。" },
+        { id: "q8", group: "g2", promptNl: "Hoe ontstaat een tsunami?", promptZh: "海啸（tsunami）是怎么形成的？",
+          choices: [
+            { label: "Door een zeebeving (platen op de zeebodem botsen -> trillingen in het water -> hoge golven).", wrongNl: "", wrongZh: "" },
+            { label: "Doordat een seismograaf in zee valt.", wrongNl: "Een zeebeving op de zeebodem veroorzaakt de golven.", wrongZh: "是海底板块碰撞引发的海底地震导致的。" }
+          ], answer: "Door een zeebeving (platen op de zeebodem botsen -> trillingen in het water -> hoge golven).", ruleNl: "Regel 21–24: breuklijn op zeebodem -> zeebeving -> hoge golven = tsunami.", ruleZh: "海底断层板块碰撞 -> 海底地震 -> 巨浪（海啸）。" },
+
+        // g3: Vraag 1 (leesteken) & Vraag 2 (gaten 1-6)
+        { id: "q9", group: "g3", promptNl: "Vraag 1 (regel 2): 'Die bestaat uit twee delen [ ? ] de binnenkern en de buitenkern.' Welk leesteken?", promptZh: "课后题 1（第2行）：此处填什么标点符号？",
+          choices: [
+            { label: ": (dubbele punt)", wrongNl: "", wrongZh: "" },
+            { label: "? (vraagteken)", wrongNl: "Het is geen vraag, maar een uitleg van de twee delen.", wrongZh: "不是疑问句，是引出两部分的具体说明。" },
+            { label: "! (uitroepteken)", wrongNl: "Geen uitroep; na een aankondiging komt een dubbele punt (:).", wrongZh: "不是感叹句，引出列举用冒号（:）。" }
+          ], answer: ": (dubbele punt)", ruleNl: "Na 'twee delen' volgt de uitleg -> dubbele punt (:).", ruleZh: "twee delen 后面引出具体内容用冒号（:）。" },
+        { id: "q10", group: "g3", promptNl: "Vraag 2 - Gat 1 (r.26): 'Nederland ligt niet in de buurt van grote breuklijnen. __1__ voor enorme __2__ hoeven wij niet bang te zijn.'", promptZh: "课后题 2 - 填空 1：荷兰不在大断层附近。__1__ 我们不必害怕……",
+          choices: [
+            { label: "Dus", wrongNl: "", wrongZh: "" },
+            { label: "Omdat", wrongNl: "Na 'Omdat' komt een bijzin (PV achteraan), geen inversie ('hoeven wij').", wrongZh: "omdat 引导从句（动词放句末），不接倒装主句。" },
+            { label: "Verder", wrongNl: "Dit is een logisch gevolg, geen opsomming.", wrongZh: "这里是因果推论，不是“此外”。" },
+            { label: "Doordat", wrongNl: "'Doordat' geeft een oorzaak aan in een bijzin.", wrongZh: "doordat 引导原因从句。" }
+          ], answer: "Dus", ruleNl: "Gevolg/conclusie -> 'Dus'.", ruleZh: "推论结果用 Dus。" },
+        { id: "q11", group: "g3", promptNl: "Vraag 2 - Gat 2 (r.26): 'Dus voor enorme ______ hoeven wij gelukkig niet bang te zijn.'", promptZh: "课后题 2 - 填空 2：所以我们不必害怕巨大的______。",
+          choices: [
+            { label: "verwoestingen", wrongNl: "", wrongZh: "" },
+            { label: "tornado's", wrongNl: "De tekst gaat over aardbevingen, niet over tornado's.", wrongZh: "文章讲的是地震，不是龙卷风。" },
+            { label: "lavastromen", wrongNl: "Lavastromen horen bij vulkanen.", wrongZh: "熔岩流属于火山。" },
+            { label: "vulkanen", wrongNl: "Het gaat over aardbevingen, niet over vulkanen.", wrongZh: "不是火山。" }
+          ], answer: "verwoestingen", ruleNl: "Aardbevingen veroorzaken 'verwoestingen' (zie ook r.17).", ruleZh: "地震带来的是“破坏/毁灭（verwoestingen）”。" },
+        { id: "q12", group: "g3", promptNl: "Vraag 2 - Gat 3 (r.27): '(Niet bang voor verwoestingen.) __3__ komen er soms wel aardbevingen voor.'", promptZh: "课后题 2 - 填空 3：__3__ 有时还是会发生地震。",
+          choices: [
+            { label: "Toch", wrongNl: "", wrongZh: "" },
+            { label: "Dus", wrongNl: "Het is een tegenstelling ('niet bang' <-> 'wel aardbevingen'), geen gevolg.", wrongZh: "前后是转折关系，不是结果。" },
+            { label: "Omdat", wrongNl: "Er staat inversie ('komen er'), geen bijzin.", wrongZh: "komen er 是主句倒装，不能用 omdat。" },
+            { label: "Terwijl", wrongNl: "'Terwijl' staat niet zo aan het begin van een losse hoofdzin.", wrongZh: "terwijl 不这样单独开主句。" }
+          ], answer: "Toch", ruleNl: "'Toch' geeft een tegenstelling aan!", ruleZh: "Toch 表示转折（“然而/尽管如此”）。" },
+        { id: "q13", group: "g3", promptNl: "Vraag 2 - Gat 4 (r.29): 'Daardoor is de ondergrond ______ geworden. Die kan dan naar beneden zakken.'", promptZh: "课后题 2 - 填空 4：地下变得______，所以可能会向下塌陷。",
+          choices: [
+            { label: "minder stevig", wrongNl: "", wrongZh: "" },
+            { label: "meestal keihard", wrongNl: "Als iets keihard is, zakt het niet naar beneden.", wrongZh: "太坚硬就不会塌陷了。" },
+            { label: "vaak moerassig", wrongNl: "Gas weghalen maakt de grond holler/zwakker, niet moerassig.", wrongZh: "抽天然气让地下变虚弱，不是变沼泽。" },
+            { label: "heel zoutig", wrongNl: "Zout heeft hier niets mee te maken.", wrongZh: "和咸无关。" }
+          ], answer: "minder stevig", ruleNl: "Gas weghalen -> ondergrond wordt 'minder stevig'.", ruleZh: "抽走天然气后地下变得“不够稳固（minder stevig）”。" },
+        { id: "q14", group: "g3", promptNl: "Vraag 2 - Gat 5 (r.31): '______ deze aardbevingen relatief dicht onder het aardoppervlak ontstaan, zijn ze wel goed te voelen.'", promptZh: "课后题 2 - 填空 5：______ 这些地震离地表很近，所以还是很容易感觉到。",
+          choices: [
+            { label: "Omdat", wrongNl: "", wrongZh: "" },
+            { label: "Hoewel", wrongNl: "Dicht bij het oppervlak zijn is juist de REDEN waarom je het goed voelt, geen tegenstelling!", wrongZh: "离地表近正是容易感觉到的原因，不是转折！" },
+            { label: "Dus", wrongNl: "Na 'Dus' staat het werkwoord niet achteraan ('ontstaan').", wrongZh: "dus 后动词不放句末。" },
+            { label: "Verder", wrongNl: "Hier is een oorzaak-gevolg relatie.", wrongZh: "这里是因果关系。" }
+          ], answer: "Omdat", ruleNl: "Oorzaak aan het begin van de zin -> 'Omdat' (bijzin + inversie 'zijn ze').", ruleZh: "句首原因从句 + 主句倒装 -> 用 Omdat。" },
+        { id: "q15", group: "g3", promptNl: "Vraag 2 - Gat 6 (r.33): 'Hierdoor ontstaan ook ______ aan huizen.'", promptZh: "课后题 2 - 填空 6：因此房屋也出现了______。",
+          choices: [
+            { label: "beschadigingen", wrongNl: "", wrongZh: "" },
+            { label: "verbeteringen", wrongNl: "Aardbevingen maken huizen niet beter!", wrongZh: "地震不会改善房子！" },
+            { label: "ophogingen", wrongNl: "De grond zakt juist naar beneden.", wrongZh: "地面在下陷，不是升高。" },
+            { label: "kleurveranderingen", wrongNl: "Huizen veranderen niet van kleur door trillingen.", wrongZh: "不会变色。" }
+          ], answer: "beschadigingen", ruleNl: "Trillingen dicht bij de grond zorgen voor 'beschadigingen' (schade).", ruleZh: "浅层震动会造成房屋“损坏（beschadigingen）”。" },
+
+        // g4: Signaalwoorden & Grammatica in Tekst 1
+        { id: "q16", group: "g4", promptNl: "'Hierdoor bewegen de platen' (r.8). Waar verwijst 'Hier' in 'Hierdoor' naar?", promptZh: "第8行“Hierdoor bewegen de platen”里的 Hier 指代什么？",
+          choices: [
+            { label: "Naar de situatie ervoor ('Deze platen drijven op het magma'), NOOIT naar een plaats!", wrongNl: "", wrongZh: "" },
+            { label: "Naar Nederland.", wrongNl: "In 'hierdoor' en 'daardoor' gaat het nooit over een plaats!", wrongZh: "hierdoor 里的 hier 永远不指地点！" }
+          ], answer: "Naar de situatie ervoor ('Deze platen drijven op het magma'), NOOIT naar een plaats!", ruleNl: "'Hierdoor/Daardoor' verwijst altijd naar een situatie of oorzaak, nooit naar een plaats.", ruleZh: "hierdoor/daardoor 永远指前一句的情况或原因，不指地点。" },
+        { id: "q17", group: "g4", promptNl: "'Dit komt onder andere doordat mensen aardgas... hebben gehaald' (r.27–28). Waarom staat 'hebben gehaald' achteraan?", promptZh: "第27–28行中 hebben gehaald 为什么放在句末？",
+          choices: [
+            { label: "Omdat 'doordat' een bijzin begint (alle werkwoorden gaan naar het einde van de bijzin).", wrongNl: "", wrongZh: "" },
+            { label: "Omdat het een vraagzin is.", wrongNl: "Het is geen vraagzin, maar een bijzin na 'doordat'.", wrongZh: "不是疑问句，是 doordat 引导的从句。" }
+          ], answer: "Omdat 'doordat' een bijzin begint (alle werkwoorden gaan naar het einde van de bijzin).", ruleNl: "Na 'doordat' en 'omdat' staan de werkwoorden aan het einde van de bijzin!", ruleZh: "在 doordat / omdat 引导的从句中，所有动词都要放到句末！" },
+        { id: "q18", group: "g4", promptNl: "'Hoe hoger het getal, hoe krachtiger de aardbeving' (r.20). Wat betekent deze constructie?", promptZh: "第20行“Hoe hoger het getal, hoe krachtiger de aardbeving”是什么意思？",
+          choices: [
+            { label: "越……越…… (Als het getal stijgt, wordt de aardbeving steeds krachtiger).", wrongNl: "", wrongZh: "" },
+            { label: "Het is een vraag over de hoogte van een berg.", wrongNl: "'Hoe ... hoe ...' met vergrotende trap ('hoger', 'krachtiger') is geen vraag, maar '越…越…'!", wrongZh: "“hoe + 比较级，hoe + 比较级”表示“越……越……”，不是提问！" }
+          ], answer: "越……越…… (Als het getal stijgt, wordt de aardbeving steeds krachtiger).", ruleNl: "'Hoe + vergrotende trap, hoe + vergrotende trap' = 越……越……!", ruleZh: "固定句型：hoe + 比较级, hoe + 比较级 = 越……越……！" }
+      ],
+      builds: [
+        { id: "sb1", group: "g4", promptNl: "Bouw de zin uit Tekst 1: 板块漂浮在岩浆上。", promptZh: "拼出句子：",
+          tokens: ["Deze", "platen", "drijven", "op", "het", "magma", "van", "de", "aardmantel."],
+          answer: "Deze platen drijven op het magma van de aardmantel.",
+          ruleNl: "Onderwerp ('Deze platen') + PV ('drijven') + plaats ('op het magma...').", ruleZh: "主语 + 动词 + 地点状语。" },
+        { id: "sb2", group: "g4", promptNl: "Bouw de zin uit Tekst 1: 如果海啸到达海岸，陆地就会被淹没。", promptZh: "拼出条件句（注意主句倒装）：",
+          tokens: ["Als", "een", "tsunami", "de", "kust", "bereikt,", "overstroomt", "het", "land."],
+          answer: "Als een tsunami de kust bereikt, overstroomt het land.",
+          ruleNl: "Bijzin met 'Als' vooraan -> daarna inversie: 'overstroomt het land'!", ruleZh: "Als 从句放句首，后面主句倒装：overstroomt het land！" }
+      ],
+      levels: [
+        { id: 1, icon: "🌋", titleNl: "Opbouw & Woordenschat", titleZh: "第1关：地球结构与核心词", subNl: "Tekst lezen + 6 kernwoorden", subZh: "读原文配图 + 词汇连连看 + 4题", showRead: true, teach: ["t1_opbouw"], hasMatch: true, groups: ["g1"] },
+        { id: 2, icon: "📊", titleNl: "Schaal van Richter & Tsunami", titleZh: "第2关：里氏震级与海啸", subNl: "Tabel lezen & zeebevingen", subZh: "看震级表答题 + 地震仪", teach: ["t1_richter"], groups: ["g2"] },
+        { id: 3, icon: "🕳️", titleNl: "Gatentekst Noord-Nederland", titleZh: "第3关：荷兰北部完形填空", subNl: "Vraag 1 (:) & Gaten 1 t/m 6", subZh: "标点题 + 6道原版完形填空", groups: ["g3"] },
+        { id: 4, icon: "🔗", titleNl: "Signaalwoorden & Grammatica", titleZh: "第4关：信号词与拼句", subNl: "Hierdoor, doordat, hoe...hoe & bouwen", subZh: "从句语序、固定句型与拼句", teach: ["t1_sig"], groups: ["g4"] },
+        { id: 5, icon: "🏆", titleNl: "Eindtoets Tekst 1", titleZh: "第5关：Tekst 1 综合小测", subNl: "10 vragen + 2 zinnen · Cijfer 1–10", subZh: "本篇总测 · 1–10分制评分", type: "exam" }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Tekst 3 · Leeuw & Sjamaan" />
+  <meta name="theme-color" content="#ff9600" />
+  <title>Ernst's Nederlands · Tekst 3: De leeuw en de sjamaan</title>
+  <link rel="stylesheet" href="shared/quest.css" />
+</head>
+<body>
+  <div class="map-shell" id="map-shell">
+    <div class="topbar"><div class="topbar-inner">
+      <div class="brand-mini"><a class="back-home" href="../../index.html">🏠</a><span>🦁 <span id="brand-txt"></span></span></div>
+      <div class="stats-row"><span class="stat-chip">⚡ <span id="stat-xp">0</span> XP</span><span class="stat-chip">🔥 <span id="stat-streak">0</span></span></div>
+      <div class="controls-row">
+        <div class="lang-group">
+          <button class="lang-btn active" id="lang-nl" onclick="setLang('nl')">🇳🇱 NL</button>
+          <button class="lang-btn" id="lang-both" onclick="setLang('both')">🌐 NL+中</button>
+          <button class="lang-btn" id="lang-zh" onclick="setLang('zh')">🇨🇳 中文</button>
+        </div>
+        <button class="icon-btn on" id="btn-speech" onclick="toggleSpeech()">🔊</button>
+        <button class="icon-btn on" id="btn-sfx" onclick="toggleSfx()">🎵</button>
+        <button class="icon-btn" id="btn-library-map" onclick="openLibrary()">📖</button>
+        <button class="icon-btn" id="btn-cloud" onclick="openCloudSettings()">☁️</button>
+      </div>
+    </div></div>
+    <div class="map-container">
+      <div id="map-sections"></div>
+      <div class="parent-bar">
+        <span id="parent-hint"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="icon-btn" id="btn-parent-mode" onclick="toggleParentMode()"></button>
+          <button class="icon-btn" id="btn-reset" onclick="resetProgress()"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-shell" id="lesson-shell">
+    <div class="lesson-top">
+      <button class="close-btn" onclick="exitLesson()">✕</button>
+      <div class="duo-bar-track"><div class="duo-bar-fill" id="duo-bar-fill"></div></div>
+      <div class="lesson-counter" id="lesson-counter">1 / 10</div>
+      <button class="icon-btn" id="btn-library-lesson" onclick="openLibrary()">📖</button>
+    </div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <div class="lesson-footer" id="lesson-footer"><div class="footer-inner" id="footer-inner"></div></div>
+  </div>
+
+  <div class="guide-modal" id="library-modal" onclick="if(event.target===this) closeLibrary()">
+    <div class="guide-sheet">
+      <div class="guide-head"><h2 id="library-title" style="margin:0; font-size:1.15rem;"></h2><button class="close-btn" onclick="closeLibrary()">✕</button></div>
+      <div id="library-body"></div>
+      <div style="text-align:right; margin-top:14px;"><button class="duo-btn" onclick="closeLibrary()" id="btn-library-close">OK</button></div>
+    </div>
+  </div>
+
+  <script src="shared/quest.js"></script>
+  <script>
+    initQuestApp({
+      storageKey: "ernst_nl_g7_tekst3_v1",
+      profileKey: "ernst_nl_g7_tekst3_profile",
+      defaultProfileId: "ernst-nl-g7-tekst3",
+      brandNl: "Tekst 3 · De leeuw en de sjamaan",
+      brandZh: "第3篇 · 狮子与萨满",
+      bannerTitleNl: "Tekst 3 · De leeuw en de sjamaan",
+      bannerTitleZh: "第3篇《狮子与萨满》· 5关精练",
+      bannerDescNl: "Fictief verhaal, vaste woordgroepen, hoofdpersonen & signaalwoorden",
+      bannerDescZh: "虚构寓言、课后题1-4、固定成语与信号词语法",
+      tekst: {
+        title: "De leeuw en de sjamaan (Tekst 3)",
+        typeNl: "Fictief verhaal", typeZh: "虚构寓言故事",
+        html: `<p><span class="line-num">1</span>Op een grote savanne in Afrika leefde een machtige leeuw. Hij was heerser van<br/>
+          <span class="line-num">2</span>zijn rijk en liet zich verzorgen als een god door alle dieren. De leeuw sprak<br/>
+          <span class="line-num">3</span>wekelijks tot zijn onderdanen vanaf zijn koninklijke rots. Hij vertelde verhalen over<br/>
+          <span class="line-num">4</span>gevaren, rivieren die overstroomden, rotsen die instortten en monsters van heinde<br/>
+          <span class="line-num">5</span>en verre. Al die gevaren hield hij tegen. Hij beschermde de dieren in ruil voor een<br/>
+          <span class="line-num">6</span>luizenleventje.</p>
+          <p><span class="line-num">7</span>Aan de andere kant van de rivier was er een mensendorp. Geen groot dorp maar<br/>
+          <span class="line-num">8</span>wel vredelievend. Iedereen hielp elkaar en zorgden ervoor dat het leven goed en<br/>
+          <span class="line-num">9</span>rustig verliep. In een van de hutjes leefde een sjamaan. Hij was de oudste en de<br/>
+          <span class="line-num">10</span>wijste maar nooit zou hij iemand anders zijn klusjes laten opknappen. Als hij water<br/>
+          <span class="line-num">11</span>moest halen dan strompelde hij naar de rivier. Kreeg hij honger dan ging hij zelf op<br/>
+          <span class="line-num">12</span>jacht. De mensen vonden hem edelmoedig en vonden het geen probleem om hem<br/>
+          <span class="line-num">13</span>wat werk uit handen te nemen. Ten slotte vertelde hij tijdens het eten ook altijd de<br/>
+          <span class="line-num">14</span>mooiste verhalen en had hij al die jaren voor ieder ander mens in het dorp gezorgd.</p>
+          <p><span class="line-num">15</span>De olifanten en gazelles die aan de rivier woonden zagen elke dag hoe de mensen<br/>
+          <span class="line-num">16</span>in liefde met elkaar samen leefden. Ze zagen ook elke dag hoe de leeuw alle dieren<br/>
+          <span class="line-num">17</span>voor zijn karretje spande.</p>
+          <p><span class="line-num">18</span>Toen er een droogte uitbrak verdween al het water uit de rivier. Er was geen<br/>
+          <span class="line-num">19</span>druppel meer te bekennen. En alle dieren in het rijk van de leeuw kregen dorst.<br/>
+          <span class="line-num">20</span>Maar de leeuw dronk alles alleen op. De dieren werden zwakker en toch wilde de<br/>
+          <span class="line-num">21</span>leeuw niet delen. Omdat er geen water meer te vinden was trokken de dieren weg.<br/>
+          <span class="line-num">22</span>Alle dieren behalve de leeuw, hij bleef liggen op zijn koninklijke rots.</p>
+          <p><span class="line-num">23</span>Ook in het dorp was er nog maar weinig water. Toch bleven de mensen delen en<br/>
+          <span class="line-num">24</span>hielpen ze elkaar om de droogte te overleven. Op een avond ging de sjamaan naar<br/>
+          <span class="line-num">25</span>de plek waar de rivier hoort te lopen. Het laatste water stopte hij in een schaaltje.<br/>
+          <span class="line-num">26</span>Nu was alles op. In de verte zag hij de leeuw komen aanstrompelen. Hij was<br/>
+          <span class="line-num">27</span>verzwakt omdat hij al dagen niet had gedronken omdat hij niks van zijn voorraad<br/>
+          <span class="line-num">28</span>water had bewaard.</p>
+          <p><span class="line-num">29</span>De sjamaan keek. Hij wachtte tot de leeuw vlak voor hem stond en schonk zijn<br/>
+          <span class="line-num">30</span>laatste water aan de leeuw. De leeuw dronk het op en keek naar de oude zwakke<br/>
+          <span class="line-num">31</span>sjamaan hoe hij naar het dorp terug sjokte. De leeuw wist dat hij iets moest doen<br/>
+          <span class="line-num">32</span>om hem te bedanken voor zijn gulle gift. Hij liep naar de sjamaan toe en tilde hem<br/>
+          <span class="line-num">33</span>op zijn rug. Samen gingen ze terug naar het dorp.</p>
+          <p><span class="line-num">34</span>De mensen wisten niet wat ze zagen toen de twee kwamen aanlopen. De leeuw<br/>
+          <span class="line-num">35</span>deed eindelijk iets om iemand anders te helpen en de sjamaan nam de hulp aan.</p>`
+      },
+      teachCards: {
+        t3_woorden: {
+          badgeNl: "📘 Kernwoorden", badgeZh: "📘 故事核心词汇",
+          titleNl: "Contrast tussen de leeuw en de sjamaan", titleZh: "狮子与萨满的对比",
+          htmlNl: `<ul><li><b>De leeuw</b>: egoïstisch, lui ('luizenleventje'), wilde tijdens de droogte niet delen.</li><li><b>De sjamaan</b>: oud, wijs en <b>edelmoedig</b> (gul, helpt anderen).</li><li>Aan het eind verandert de leeuw: hij helpt de sjamaan terug naar het dorp!</li></ul>`,
+          htmlZh: `<ul><li><b>狮子</b>：自私、懒惰，干旱时不愿分享水。</li><li><b>萨满</b>：年长、智慧且<b>慷慨高尚（edelmoedig）</b>，总是帮助村民。</li><li>故事结局：狮子被萨满的善举打动，第一次去帮助别人！</li></ul>`
+        },
+        t3_uitdrukkingen: {
+          badgeNl: "📘 Vaste woordgroepen", badgeZh: "📘 地道成语与固定搭配",
+          titleNl: "Spreekwoorden in Tekst 3", titleZh: "本篇必会表达",
+          htmlNl: `<ul><li><b>van heinde en verre</b> = van heel ver weg / overal vandaan.</li><li><b>een luizenleventje</b> = een heel makkelijk, lui leven zonder zorgen.</li><li><b>iemand voor zijn karretje spannen</b> = iemand gebruiken voor je eigen voordeel.</li><li><b>werk uit handen nemen</b> = iemands werk overnemen om te helpen.</li></ul>`,
+          htmlZh: `<ul><li><b>van heinde en verre</b> = 从四面八方、从很远的地方。</li><li><b>een luizenleventje</b> = 养尊处优的安逸日子。</li><li><b>iemand voor zijn karretje spannen</b> = 利用别人为自己谋利。</li><li><b>werk uit handen nemen</b> = 主动帮人分担工作。</li></ul>`
+        },
+        t3_gram: {
+          badgeNl: "📘 Signaalwoorden in Tekst 3", badgeZh: "📘 课文信号词",
+          titleNl: "Toen, Toch, Omdat & Behalve", titleZh: "时间、转折与原因",
+          htmlNl: `<ul><li><b>Toen</b> (r.18): signaalwoord van tijd in de verleden tijd (PV achteraan).</li><li><b>Toch</b> (r.23): tegenstelling (weinig water -> tóch bleven ze delen).</li><li><b>Omdat</b> (r.21 &amp; 27): reden/oorzaak (bijzin met PV achteraan).</li></ul>`,
+          htmlZh: `<ul><li><b>Toen</b>（第18行）：过去时时间连词，从句动词放句末。</li><li><b>Toch</b>（第23行）：转折“尽管如此”（水很少，但他们依然分享）。</li><li><b>Omdat</b>（第21、27行）：原因从句，动词放句末。</li></ul>`
+        }
+      },
+      matches: [
+        { nl: "de onderdanen", zh: "臣民 / 手下" },
+        { nl: "vredelievend", zh: "爱好和平的" },
+        { nl: "edelmoedig", zh: "高尚慷慨的" },
+        { nl: "de droogte", zh: "干旱" },
+        { nl: "de voorraad", zh: "储备 / 存货" },
+        { nl: "een gulle gift", zh: "一份慷慨的礼物" }
+      ],
+      questions: [
+        { id: "q1", group: "g1", promptNl: "Hoe gedroeg de leeuw zich voordat de droogte uitbrak?", promptZh: "干旱发生前，狮子平时是怎么表现的？",
+          choices: [
+            { label: "Hij liet zich als een god verzorgen in ruil voor bescherming tegen verzonnen/enge gevaren.", wrongNl: "", wrongZh: "" },
+            { label: "Hij werkte elke dag heel hard op het land.", wrongNl: "De leeuw had juist een luizenleventje (r.6)!", wrongZh: "狮子过着不劳而获的安逸日子（luizenleventje）。" }
+          ], answer: "Hij liet zich als een god verzorgen in ruil voor bescherming tegen verzonnen/enge gevaren.", ruleNl: "Regel 2–6: liet zich verzorgen als een god in ruil voor een luizenleventje.", ruleZh: "第2–6行：像神一样被伺候，过着安逸日子。" },
+        { id: "q2", group: "g1", promptNl: "Waarom wilden de mensen in het dorp de sjamaan graag helpen?", promptZh: "为什么村里人都愿意主动帮萨满干活？",
+          choices: [
+            { label: "Omdat hij edelmoedig was, mooie verhalen vertelde en al jaren voor iedereen had gezorgd.", wrongNl: "", wrongZh: "" },
+            { label: "Omdat de sjamaan hen bang maakte met monsters.", wrongNl: "Dat deed de leeuw, niet de sjamaan!", wrongZh: "用怪物吓唬大家的是狮子，不是萨满。" }
+          ], answer: "Omdat hij edelmoedig was, mooie verhalen vertelde en al jaren voor iedereen had gezorgd.", ruleNl: "Regel 12–14: edelmoedig, mooiste verhalen en voor ieder ander gezorgd.", ruleZh: "第12–14行：因为他高尚慷慨、讲故事又照顾大家。" },
+        { id: "q3", group: "g1", promptNl: "Waarom trokken alle dieren uiteindelijk weg tijdens de droogte (r.20–21)?", promptZh: "为什么干旱时其他动物都离开了？",
+          choices: [
+            { label: "Omdat de leeuw alles alleen opdronk en niet wilde delen (er was geen water meer).", wrongNl: "", wrongZh: "" },
+            { label: "Omdat het ging sneeuwen op de savanne.", wrongNl: "Er was een droogte, geen sneeuw.", wrongZh: "发生的是干旱，不是下雪。" }
+          ], answer: "Omdat de leeuw alles alleen opdronk en niet wilde delen (er was geen water meer).", ruleNl: "Regel 20–21: 'toch wilde de leeuw niet delen. Omdat er geen water meer te vinden was trokken de dieren weg.'", ruleZh: "第20–21行：狮子独吞水不肯分享，动物们找不到水只好离开。" },
+        { id: "q4", group: "g1", promptNl: "Hoe bedankte de leeuw de sjamaan voor het laatste schaaltje water?", promptZh: "狮子是怎么感谢萨满把最后一杯水送给它的？",
+          choices: [
+            { label: "Hij tilde de oude, zwakke sjamaan op zijn rug en bracht hem terug naar het dorp.", wrongNl: "", wrongZh: "" },
+            { label: "Hij brulde en liep snel alleen weg.", wrongNl: "Nee, hij tilde de sjamaan op zijn rug (r.32–33).", wrongZh: "第32–33行：狮子把萨满背在背上一起回村。" }
+          ], answer: "Hij tilde de oude, zwakke sjamaan op zijn rug en bracht hem terug naar het dorp.", ruleNl: "Regel 32–35: De leeuw deed eindelijk iets om iemand anders te helpen!", ruleZh: "狮子把虚弱的萨满背回村子，终于做了一件帮别人的事。" },
+
+        { id: "q5", group: "g2", promptNl: "Vraag 1: Wat voor soort tekst is 'De leeuw en de sjamaan'?", promptZh: "课后题 1：《狮子与萨满》属于哪种文体？",
+          choices: [
+            { label: "B. fictief", wrongNl: "", wrongZh: "" },
+            { label: "A. informatief", wrongNl: "Het is een verzonnen verhaal met een wijze les (fabel), geen feitelijke tekst.", wrongZh: "这是虚构寓言，不是科普信息文。" },
+            { label: "C. historisch", wrongNl: "Dit is niet echt gebeurd in de geschiedenis.", wrongZh: "不是真实历史。" },
+            { label: "D. poëtisch", wrongNl: "Het is geen gedicht.", wrongZh: "不是诗歌。" }
+          ], answer: "B. fictief", ruleNl: "Een verzonnen verhaal = fictief.", ruleZh: "虚构故事 = fictief。" },
+        { id: "q6", group: "g2", promptNl: "Vraag 2: Wie zijn de hoofdpersonen?", promptZh: "课后题 2：故事的主角是谁？",
+          choices: [
+            { label: "De leeuw en de sjamaan", wrongNl: "", wrongZh: "" },
+            { label: "De olifanten en de gazelles", wrongNl: "Zij kijken alleen toe in alinea 3; het verhaal gaat over de leeuw en de sjamaan.", wrongZh: "大象和羚羊只是第3段的旁观者。" }
+          ], answer: "De leeuw en de sjamaan", ruleNl: "Titel & hele verhaal: de leeuw en de sjamaan.", ruleZh: "标题和全文围绕狮子和萨满展开。" },
+        { id: "q7", group: "g2", promptNl: "Vraag 3: Over welke drie gevaren vertelt de leeuw aan de dieren (r.4–5)?", promptZh: "课后题 3：狮子讲了哪三种危险？",
+          choices: [
+            { label: "1. rivieren die overstroomden, 2. rotsen die instortten, 3. monsters van heinde en verre", wrongNl: "", wrongZh: "" },
+            { label: "1. droogte, 2. aardbevingen, 3. ziektes", wrongNl: "Lees regel 4: overstromende rivieren, instortende rotsen en monsters.", wrongZh: "第4行原话是泛滥的河流、倒塌的岩石和怪物。" }
+          ], answer: "1. rivieren die overstroomden, 2. rotsen die instortten, 3. monsters van heinde en verre", ruleNl: "Regel 4–5 noemt precies deze 3 gevaren.", ruleZh: "第4–5行明确写出这三种危险。" },
+        { id: "q8", group: "g2", promptNl: "Vraag 4: Wat betekent de vaste woordgroep 'van heinde en verre'?", promptZh: "课后题 4：固定搭配 van heinde en verre 是什么意思？",
+          choices: [
+            { label: "Van heel ver weg / uit alle richtingen (overal vandaan).", wrongNl: "", wrongZh: "" },
+            { label: "Alleen van vlak bij de rivier.", wrongNl: "Het betekent juist: van dichtbij én heel ver weg, dus overal vandaan!", wrongZh: "意思是“从四面八方、远近各地”。" }
+          ], answer: "Van heel ver weg / uit alle richtingen (overal vandaan).", ruleNl: "'Van heinde en verre' = overal vandaan.", ruleZh: "van heinde en verre = 来自四面八方。" },
+
+        { id: "q9", group: "g3", promptNl: "Wat betekent 'een luizenleventje' (regel 6)?", promptZh: "第6行的 een luizenleventje 是什么意思？",
+          choices: [
+            { label: "Een heel lui en gemakkelijk leven (anderen doen al het werk voor je).", wrongNl: "", wrongZh: "" },
+            { label: "Een leven vol ziektes en hard werken.", wrongNl: "Precies andersom! De leeuw liet zich als een god verzorgen.", wrongZh: "正好相反，是指不劳而获、极度安逸的日子。" }
+          ], answer: "Een heel lui en gemakkelijk leven (anderen doen al het werk voor je).", ruleNl: "'Een luizenleventje hebben' = het heel makkelijk en lui hebben.", ruleZh: "luizenleventje = 养尊处优的舒服日子。" },
+        { id: "q10", group: "g3", promptNl: "Wat betekent 'de leeuw spande alle dieren voor zijn karretje' (r.16–17)?", promptZh: "第16–17行的 voor zijn karretje spannen 是什么意思？",
+          choices: [
+            { label: "Hij gebruikte de andere dieren voor zijn eigen voordeel.", wrongNl: "", wrongZh: "" },
+            { label: "Hij gaf elk dier een mooi cadeautje.", wrongNl: "Iemand voor je karretje spannen = iemand misbruiken/gebruiken voor je eigen doel.", wrongZh: "这是“把别人当工具利用，为自己谋利”。" }
+          ], answer: "Hij gebruikte de andere dieren voor zijn eigen voordeel.", ruleNl: "Uitdrukking: 'iemand voor je karretje spannen' = iemand voor jou laten werken.", ruleZh: "固定谚语：利用别人替自己办事。" },
+        { id: "q11", group: "g3", promptNl: "Wat is het verschil tussen 'strompelen' (r.11, 26) en 'sjokken' (r.31)?", promptZh: "第11/26行的 strompelen 和第31行的 sjokken 描述的是什么状态？",
+          choices: [
+            { label: "Allebei zijn langzaam en moeilijk lopen (zwak/moe); strompelen = wankelend/mank, sjokken = zwaar/moe sloffen.", wrongNl: "", wrongZh: "" },
+            { label: "Allebei betekenen heel snel sprinten.", wrongNl: "De sjamaan was oud en zwak — hij strompelde en sjokte heel langzaam!", wrongZh: "萨满又老又虚弱，这两个词都是吃力地慢走/蹒跚。" }
+          ], answer: "Allebei zijn langzaam en moeilijk lopen (zwak/moe); strompelen = wankelend/mank, sjokken = zwaar/moe sloffen.", ruleNl: "Mooie sterke werkwoorden in verhalen: strompelen & sjokken!", ruleZh: "故事中生动的动作词：strompelen（蹒跚）和 sjokken（拖着步子慢走）。" },
+
+        { id: "q12", group: "g4", promptNl: "'Ook in het dorp was er nog maar weinig water. Toch bleven de mensen delen.' (r.23) Wat doet 'Toch'?", promptZh: "第23行的 Toch 起什么作用？",
+          choices: [
+            { label: "Tegenstelling (ze hadden zelf bijna niets, maar tóch deelden ze!).", wrongNl: "", wrongZh: "" },
+            { label: "Oorzaak.", wrongNl: "'Toch' is geen oorzaak, maar een tegenstelling (= desondanks).", wrongZh: "Toch 表示转折（“尽管如此，还是……”）。" }
+          ], answer: "Tegenstelling (ze hadden zelf bijna niets, maar tóch deelden ze!).", ruleNl: "'Toch' = maar toch / desondanks (inversie: 'bleven de mensen').", ruleZh: "Toch 表示转折，放句首后倒装（bleven de mensen）。" },
+        { id: "q13", group: "g4", promptNl: "'Alle dieren behalve de leeuw' (r.22). Welk voorwaardelijk signaalwoord lijkt hierop?", promptZh: "第22行 behalve（除了）的意思，和哪个条件信号词最接近？",
+          choices: [
+            { label: "Tenzij (= behalve als)", wrongNl: "", wrongZh: "" },
+            { label: "Mits (= alleen als)", wrongNl: "'Mits' betekent 'alleen als', niet 'behalve'.", wrongZh: "mits 是“只要”，不是“除了”。" }
+          ], answer: "Tenzij (= behalve als)", ruleNl: "Goed gekoppeld! 'Tenzij' betekent 'behalve als'.", ruleZh: "联想记忆：tenzij = behalve als（除非/除了……情况）。" }
+      ],
+      builds: [
+        { id: "sb1", group: "g4", promptNl: "Bouw de zin uit Tekst 3: 因为找不到水了，动物们离开了。", promptZh: "拼出原因句（注意从句动词放末尾 + 主句倒装）：",
+          tokens: ["Omdat", "er", "geen", "water", "meer", "was,", "trokken", "de", "dieren", "weg."],
+          answer: "Omdat er geen water meer was, trokken de dieren weg.",
+          ruleNl: "Bijzin met 'Omdat' vooraan -> inversie in hoofdzin: 'trokken de dieren'!", ruleZh: "omdat 从句放句首，后面主句倒装：trokken de dieren！" },
+        { id: "sb2", group: "g4", promptNl: "Bouw de zin uit Tekst 3: 当干旱爆发时，河里的水都消失了。", promptZh: "拼出时间句：",
+          tokens: ["Toen", "er", "een", "droogte", "uitbrak,", "verdween", "al", "het", "water."],
+          answer: "Toen er een droogte uitbrak, verdween al het water.",
+          ruleNl: "'Toen' begint een bijzin (uitbrak achteraan), gevolgd door inversie ('verdween al het water').", ruleZh: "Toen 引导从句放句首，后面主句倒装（verdween al het water）。" }
+      ],
+      levels: [
+        { id: 1, icon: "🦁", titleNl: "Verhaal & Woordenschat", titleZh: "第1关：故事理解与核心词", subNl: "Tekst lezen + 6 kernwoorden", subZh: "读故事 + 词汇配对 + 4题", showRead: true, teach: ["t3_woorden"], hasMatch: true, groups: ["g1"] },
+        { id: 2, icon: "🔍", titleNl: "Huiswerkvragen 1–4", titleZh: "第2关：课后问答题精练", subNl: "Tekstsoort, 3 gevaren & heinde en verre", subZh: "文体、主角、三大危险与词组", groups: ["g2"] },
+        { id: 3, icon: "💬", titleNl: "Spreekwoorden & Taal", titleZh: "第3关：地道谚语与动作词", subNl: "Luizenleventje, karretje & strompelen", subZh: "谚语辨析与生动动词", teach: ["t3_uitdrukkingen"], groups: ["g3"] },
+        { id: 4, icon: "🔗", titleNl: "Signaalwoorden & Zinnen", titleZh: "第4关：信号词与拼句", subNl: "Toen, toch, omdat & zinnen bouwen", subZh: "时间/转折/原因与倒装拼句", teach: ["t3_gram"], groups: ["g4"] },
+        { id: 5, icon: "🏆", titleNl: "Eindtoets Tekst 3", titleZh: "第5关：Tekst 3 综合小测", subNl: "10 vragen + 2 zinnen · Cijfer 1–10", subZh: "本篇总测 · 1–10分制评分", type: "exam" }
+      ]
+    });
+  </script>
+</body>
+</html>

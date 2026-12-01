@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Tekst 2 · Middeleeuwen" />
+  <meta name="theme-color" content="#ff9600" />
+  <title>Ernst's Nederlands · Tekst 2: Kinderen van adel in de Middeleeuwen</title>
+  <link rel="stylesheet" href="shared/quest.css" />
+</head>
+<body>
+  <div class="map-shell" id="map-shell">
+    <div class="topbar"><div class="topbar-inner">
+      <div class="brand-mini"><a class="back-home" href="../../index.html">🏠</a><span>🏰 <span id="brand-txt"></span></span></div>
+      <div class="stats-row"><span class="stat-chip">⚡ <span id="stat-xp">0</span> XP</span><span class="stat-chip">🔥 <span id="stat-streak">0</span></span></div>
+      <div class="controls-row">
+        <div class="lang-group">
+          <button class="lang-btn active" id="lang-nl" onclick="setLang('nl')">🇳🇱 NL</button>
+          <button class="lang-btn" id="lang-both" onclick="setLang('both')">🌐 NL+中</button>
+          <button class="lang-btn" id="lang-zh" onclick="setLang('zh')">🇨🇳 中文</button>
+        </div>
+        <button class="icon-btn on" id="btn-speech" onclick="toggleSpeech()">🔊</button>
+        <button class="icon-btn on" id="btn-sfx" onclick="toggleSfx()">🎵</button>
+        <button class="icon-btn" id="btn-library-map" onclick="openLibrary()">📖</button>
+        <button class="icon-btn" id="btn-cloud" onclick="openCloudSettings()">☁️</button>
+      </div>
+    </div></div>
+    <div class="map-container">
+      <div id="map-sections"></div>
+      <div class="parent-bar">
+        <span id="parent-hint"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="icon-btn" id="btn-parent-mode" onclick="toggleParentMode()"></button>
+          <button class="icon-btn" id="btn-reset" onclick="resetProgress()"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-shell" id="lesson-shell">
+    <div class="lesson-top">
+      <button class="close-btn" onclick="exitLesson()">✕</button>
+      <div class="duo-bar-track"><div class="duo-bar-fill" id="duo-bar-fill"></div></div>
+      <div class="lesson-counter" id="lesson-counter">1 / 10</div>
+      <button class="icon-btn" id="btn-library-lesson" onclick="openLibrary()">📖</button>
+    </div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <div class="lesson-footer" id="lesson-footer"><div class="footer-inner" id="footer-inner"></div></div>
+  </div>
+
+  <div class="guide-modal" id="library-modal" onclick="if(event.target===this) closeLibrary()">
+    <div class="guide-sheet">
+      <div class="guide-head"><h2 id="library-title" style="margin:0; font-size:1.15rem;"></h2><button class="close-btn" onclick="closeLibrary()">✕</button></div>
+      <div id="library-body"></div>
+      <div style="text-align:right; margin-top:14px;"><button class="duo-btn" onclick="closeLibrary()" id="btn-library-close">OK</button></div>
+    </div>
+  </div>
+
+  <script src="shared/quest.js"></script>
+  <script>
+    initQuestApp({
+      storageKey: "ernst_nl_g7_tekst2_v1",
+      profileKey: "ernst_nl_g7_tekst2_profile",
+      defaultProfileId: "ernst-nl-g7-tekst2",
+      brandNl: "Tekst 2 · Middeleeuwen",
+      brandZh: "第2篇 · 中世纪贵族",
+      bannerTitleNl: "Tekst 2 · Kinderen van adel in de Middeleeuwen",
+      bannerTitleZh: "第2篇《中世纪的贵族孩子》· 5关精练",
+      bannerDescNl: "Adel & boeren, page-schildknaap-ridder, analfabeten & voorwaarde zonder 'als'",
+      bannerDescZh: "历史分期、贵族成长路径、课后对比题与无 als 条件句",
+      tekst: {
+        title: "Kinderen van adel in de Middeleeuwen (Tekst 2)",
+        typeNl: "Informatieve / historische tekst", typeZh: "历史科普文",
+        html: `<p>Tegenwoordig gaan in Nederland alle kinderen naar school en leren ze lezen en schrijven. In de middeleeuwen was dat wel anders. Eigenlijk werkte toen bijna iedereen op het land, alleen de kinderen van adel kregen een soort opleiding.</p>
+          <h3>Adel</h3>
+          <p>Als je in de middeleeuwen van adel was, betekende dit dat je familie (veel) land in haar bezit had. Dit land werd bewerkt door de boeren. De opbrengst van het land ging naar de eigenaar, ook wel de heer genoemd. De boeren mochten een deel van de oogst houden als beloning voor het werk. Dreigde er oorlog of ander gevaar dan zorgde de heer voor bescherming van de boeren. Ging de heer dood dan werd de grond eigendom van zijn kinderen. Voor boeren was er eigenlijk geen mogelijkheid om 'hogerop' te komen en meer welvaart te krijgen.</p>
+          <h3>Leven in welvaart</h3>
+          <p>De adel leefde in vergelijking tot de gewone mensen in grote luxe. Ze hadden kastelen, mooie kleren, veel personeel en eten in overvloed. Bovendien was er op de kastelen ook vermaak. Ze werden geregeld bezocht door minstrelen. Dit waren rondreizende muzikanten die van kasteel naar kasteel gingen. Ze maakten dan muziek voor de bewoners, vertelden verhalen en brachten het laatste nieuws. Een populair tijdverdrijf was ook de jacht. Alleen mensen van adel hadden het recht om op hun land te jagen. Gewone mensen werden zwaar gestraft wanneer ze betrapt werden op het vangen van wild.</p>
+          <h3>Meisjes van adel</h3>
+          <p>Jongens en meisjes van adel mochten tot hun zevende spelen. Meisjes leerden vanaf die leeftijd allerlei handwerken, zoals weven, naaien en spinnen. Wanneer ze volwassen waren en getrouwd werden ze vaak vrouwe van een kasteel. Een vrouwe was verantwoordelijk voor de huishouding en eigenlijk de baas van het kasteel. Dat betekende niet dat ze zelf kookte en schoonmaakte, daar was personeel voor.</p>
+          <h3>Jongens van adel</h3>
+          <p>Jongens werden op hun zevende page. Ze gingen dan bij een andere heer wonen. Daar leerden ze allerlei dingen die ze later nodig hadden, zoals met wapens omgaan en paarden verzorgen. Op de leeftijd van 15 werd een jongen schildknaap. Hij kreeg nieuwe taken, zoals het verzorgen van de wapens en het bedienen van gasten. Pas als hij 20 werd kreeg hij eigen wapens. Als hij zich heldhaftig had gedragen, kon hij tot ridder worden geslagen door zijn heer. Als er geen oorlog was, werden er toernooien georganiseerd waar ridders tegen elkaar streden.</p>
+          <h3>Lezen en schrijven</h3>
+          <p>De meeste mensen van adel konden niet lezen en schrijven. Die mensen noemen we analfabeten. De monniken waren de enigen van hun tijd die dat konden. Zij schreven voornamelijk boeken over met een ganzenveer en inkt. Een monnik kon wel twee jaar bezig zijn met het overschrijven van een boek. Echt monnikenwerk dus! Dat is nu gelukkig allemaal wel anders.</p>`
+      },
+      teachCards: {
+        t2_woorden: {
+          badgeNl: "📘 Kernwoorden", badgeZh: "📘 核心词汇",
+          titleNl: "Adel, Boeren & Minstrelen", titleZh: "贵族、农民与吟游诗人",
+          htmlNl: `<ul><li><b>De adel</b>: rijke families met veel land en kastelen (de eigenaar = <i>de heer</i>).</li><li><b>Minstrelen</b>: rondreizende muzikanten die muziek, verhalen en nieuws brachten.</li><li><b>Analfabeten</b>: mensen die niet kunnen lezen en schrijven.</li></ul>`,
+          htmlZh: `<ul><li><b>贵族（de adel）</b>：拥有大量土地和城堡的家族（主人叫 <i>de heer</i>）。</li><li><b>吟游诗人（minstrelen）</b>：巡回各城堡奏乐、讲故事、传新闻的人。</li><li><b>文盲（analfabeten）</b>：不会读也不会写的人。</li></ul>`
+        },
+        t2_groei: {
+          badgeNl: "📘 Jongens & Meisjes", badgeZh: "📘 贵族男女的成长",
+          titleNl: "Van kind tot vrouwe of ridder", titleZh: "从7岁到成年",
+          htmlNl: `<ul><li><b>Tot 7 jaar</b>: zowel jongens als meisjes mochten spelen.</li><li><b>Meisjes (vanaf 7)</b>: weven, naaien, spinnen -> later <b>vrouwe</b> van een kasteel.</li><li><b>Jongens</b>: <b>7 jaar = page</b> -> <b>15 jaar = schildknaap</b> -> <b>20 jaar = ridder</b>!</li></ul>`,
+          htmlZh: `<ul><li><b>7岁前</b>：男孩女孩都可以玩耍。</li><li><b>女孩（7岁起）</b>：学习编织、缝纫、纺线 -> 长大成为城堡女主人（<b>vrouwe</b>）。</li><li><b>男孩</b>：<b>7岁 = 侍童（page）</b> -> <b>15岁 = 骑士随从（schildknaap）</b> -> <b>20岁 = 骑士（ridder）</b>！</li></ul>`
+        },
+        t2_gram: {
+          badgeNl: "📘 Grammatica in Tekst 2", badgeZh: "📘 课文语法亮点",
+          titleNl: "Voorwaarde zonder 'als' & Tijdvakken", titleZh: "不用 als 的条件句",
+          htmlNl: `<ul><li><i>"Dreigde er oorlog, dan zorgde de heer voor bescherming."</i> = <b>Als</b> er oorlog dreigde, dan...</li><li><i>"Ging de heer dood, dan werd de grond eigendom..."</i> = <b>Als</b> de heer doodging, dan...</li><li>Zie je PV vooraan + <b>dan</b>? Dat is een voorwaarde!</li></ul>`,
+          htmlZh: `<ul><li><i>"Dreigde er oorlog, dan..."</i> = <i>"Als er oorlog dreigde, dan..."</i>（如果战争逼近……）。</li><li><i>"Ging de heer dood, dan..."</i> = <i>"Als de heer doodging, dan..."</i>（如果领主去世……）。</li><li>动词放句首 + <b>dan</b>，就是不用 als 的条件句！</li></ul>`
+        }
+      },
+      matches: [
+        { nl: "de adel", zh: "贵族" },
+        { nl: "de opbrengst", zh: "收成 / 收益" },
+        { nl: "de welvaart", zh: "富裕 / 繁荣" },
+        { nl: "minstrelen", zh: "巡回吟游诗人" },
+        { nl: "analfabeten", zh: "文盲（不会读写）" },
+        { nl: "monnikenwerk", zh: "极其耗时费力的精细活" }
+      ],
+      questions: [
+        { id: "q1", group: "g1", promptNl: "Wat betekende het als je in de middeleeuwen van adel was?", promptZh: "在中世纪，“属于贵族（van adel）”意味着什么？",
+          choices: [
+            { label: "Dat je familie (veel) land in haar bezit had.", wrongNl: "", wrongZh: "" },
+            { label: "Dat je heel hard op het land moest werken voor een heer.", wrongNl: "Dat deden de boeren, niet de adel.", wrongZh: "那是农民做的事，不是贵族。" },
+            { label: "Dat je boeken overschreef in een klooster.", wrongNl: "Dat deden de monniken.", wrongZh: "那是修道士做的事。" }
+          ], answer: "Dat je familie (veel) land in haar bezit had.", ruleNl: "Kopje 'Adel': 'betekende dit dat je familie (veel) land in haar bezit had.'", ruleZh: "第二段第一句：意味着家族拥有大量土地。" },
+        { id: "q2", group: "g1", promptNl: "Wat kregen de boeren als beloning voor hun werk op het land?", promptZh: "农民在田里干活能得到什么回报？",
+          choices: [
+            { label: "Een deel van de oogst én bescherming van de heer bij gevaar.", wrongNl: "", wrongZh: "" },
+            { label: "Een eigen kasteel en het recht om te jagen.", wrongNl: "Kastelen en jachtrecht waren alleen voor de adel!", wrongZh: "城堡和打猎权只属于贵族。" }
+          ], answer: "Een deel van de oogst én bescherming van de heer bij gevaar.", ruleNl: "De boeren mochten een deel van de oogst houden en de heer beschermde hen bij oorlog.", ruleZh: "农民可以留下一部分收成，遇到战争领主会保护他们。" },
+        { id: "q3", group: "g1", promptNl: "Wie mochten er jagen op het land in de middeleeuwen?", promptZh: "中世纪谁有权利在土地上打猎？",
+          choices: [
+            { label: "Alleen mensen van adel (gewone mensen werden zwaar gestraft).", wrongNl: "", wrongZh: "" },
+            { label: "Iedereen die honger had.", wrongNl: "Gewone mensen werden juist zwaar gestraft als ze betrapt werden op het vangen van wild!", wrongZh: "普通人偷猎会受到严厉惩罚！" }
+          ], answer: "Alleen mensen van adel (gewone mensen werden zwaar gestraft).", ruleNl: "Onder 'Leven in welvaart': alleen adel had het recht om te jagen.", ruleZh: "只有贵族有打猎权。" },
+        { id: "q4", group: "g1", promptNl: "Wat betekent 'hogerop komen' in de tekst?", promptZh: "文中的 hogerop komen 是什么意思？",
+          choices: [
+            { label: "Een beter/rijker leven krijgen (meer welvaart).", wrongNl: "", wrongZh: "" },
+            { label: "Op een hoge berg klimmen.", wrongNl: "Het is figuurlijk bedoeld: boeren bleven altijd arm en konden geen heer worden.", wrongZh: "这是比喻“向上流动/过上更富裕的生活”。" }
+          ], answer: "Een beter/rijker leven krijgen (meer welvaart).", ruleNl: "Voor boeren was er geen mogelijkheid om hogerop te komen en meer welvaart te krijgen.", ruleZh: "农民几乎没有机会改善阶层获得更多财富。" },
+
+        { id: "q5", group: "g2", promptNl: "Wat leerden meisjes van adel vanaf hun zevende jaar?", promptZh: "贵族女孩从7岁起学习什么？",
+          choices: [
+            { label: "Allerlei handwerken, zoals weven, naaien en spinnen.", wrongNl: "", wrongZh: "" },
+            { label: "Met wapens omgaan en paarden verzorgen.", wrongNl: "Dat leerden de jongens van adel als page!", wrongZh: "那是贵族男孩当侍童（page）时学的。" }
+          ], answer: "Allerlei handwerken, zoals weven, naaien en spinnen.", ruleNl: "Kopje 'Meisjes van adel': weven, naaien en spinnen.", ruleZh: "贵族女孩学习编织、缝纫和纺线。" },
+        { id: "q6", group: "g2", promptNl: "Wat deed een 'vrouwe van een kasteel' wel en wat niet?", promptZh: "城堡女主人（vrouwe）做什么、不做什么？",
+          choices: [
+            { label: "Ze was verantwoordelijk voor de huishouding (de baas), maar ze kookte en maakte niet zelf schoon (personeel!).", wrongNl: "", wrongZh: "" },
+            { label: "Ze moest elke dag zelf koken en schrobben.", wrongNl: "De tekst zegt: 'Dat betekende niet dat ze zelf kookte en schoonmaakte, daar was personeel voor.'", wrongZh: "原文说做饭和打扫都是仆人（personeel）的事。" }
+          ], answer: "Ze was verantwoordelijk voor de huishouding (de baas), maar ze kookte en maakte niet zelf schoon (personeel!).", ruleNl: "De vrouwe was de baas van het kasteel; het personeel kookte en maakte schoon.", ruleZh: "女主人负责总管家务，实际干活的是仆人。" },
+        { id: "q7", group: "g2", promptNl: "Op welke leeftijd werd een jongen van adel 'schildknaap'?", promptZh: "贵族男孩几岁成为骑士随从（schildknaap）？",
+          choices: [
+            { label: "Op 15-jarige leeftijd (na page op 7 jaar, vóór ridder op 20 jaar).", wrongNl: "", wrongZh: "" },
+            { label: "Op 7-jarige leeftijd.", wrongNl: "Op zijn 7e werd hij page.", wrongZh: "7岁时是侍童（page）。" },
+            { label: "Op 20-jarige leeftijd.", wrongNl: "Pas op zijn 20e kreeg hij eigen wapens en kon hij ridder worden.", wrongZh: "20岁时才能拥有自己的武器并受封骑士。" }
+          ], answer: "Op 15-jarige leeftijd (na page op 7 jaar, vóór ridder op 20 jaar).", ruleNl: "7 jaar = page -> 15 jaar = schildknaap -> 20 jaar = eigen wapens / ridder.", ruleZh: "7岁 page -> 15岁 schildknaap -> 20岁 ridder。" },
+        { id: "q8", group: "g2", promptNl: "Wat gebeurde er als er geen oorlog was?", promptZh: "没有战争的时候，骑士们做什么？",
+          choices: [
+            { label: "Er werden toernooien georganiseerd waar ridders tegen elkaar streden.", wrongNl: "", wrongZh: "" },
+            { label: "Dan gingen alle ridders boeken overschrijven.", wrongNl: "Dat deden alleen de monniken!", wrongZh: "抄书是修道士的事。" }
+          ], answer: "Er werden toernooien georganiseerd waar ridders tegen elkaar streden.", ruleNl: "Laatste zin van 'Jongens van adel': toernooien organiseren!", ruleZh: "没有战争时就会举办骑士比武大会（toernooien）。" },
+
+        { id: "q9", group: "g3", promptNl: "Vraag 1: Over welke periode in de geschiedenis gaat de tekst?", promptZh: "课后题 1：这篇文章讲述的是哪个历史时期？",
+          choices: [
+            { label: "C. De tijd van monniken en ridders", wrongNl: "", wrongZh: "" },
+            { label: "A. De tijd van jagers en boeren", wrongNl: "Dat is de prehistorie, zonder kastelen of ridders.", wrongZh: "那是史前时期。" },
+            { label: "B. De tijd van steden en staten", wrongNl: "De tekst draait precies om ridders, kastelen en monniken!", wrongZh: "本文核心正是骑士与修道士。" },
+            { label: "D. De tijd van Grieken en Romeinen", wrongNl: "Dat is de oudheid, vóór de middeleeuwen.", wrongZh: "那是古希腊罗马时期。" }
+          ], answer: "C. De tijd van monniken en ridders", ruleNl: "Middeleeuwen met ridders en monniken = De tijd van monniken en ridders.", ruleZh: "中世纪的骑士与修道士 = 修道士与骑士时期。" },
+        { id: "q10", group: "g3", promptNl: "Vraag 2: Wat is het belangrijkste verschil tussen de kinderen van de middeleeuwen en nu?", promptZh: "课后题 2：中世纪的孩子和现在的孩子最主要的区别是什么？",
+          choices: [
+            { label: "Nu gaan alle kinderen naar school (lezen/schrijven); toen werkte bijna iedereen op het land en kreeg alleen adel een opleiding.", wrongNl: "", wrongZh: "" },
+            { label: "Vroeger konden alle kinderen heel goed lezen en schrijven.", wrongNl: "Precies andersom: de meeste mensen waren toen analfabeet!", wrongZh: "正好相反，那时候大多数人都是文盲！" }
+          ], answer: "Nu gaan alle kinderen naar school (lezen/schrijven); toen werkte bijna iedereen op het land en kreeg alleen adel een opleiding.", ruleNl: "Eerste alinea: tegenwoordig naar school, toen werken op het land.", ruleZh: "第一段：现在全员上学读写，当时几乎都在务农，仅贵族有训练。" },
+        { id: "q11", group: "g3", promptNl: "Vraag 3: Wat was de overeenkomst tussen de kinderen van adel en de gewone kinderen?", promptZh: "课后题 3：贵族孩子和普通孩子有什么共同点？",
+          choices: [
+            { label: "De meeste kinderen (ook van adel!) konden niet lezen en schrijven (analfabeten).", wrongNl: "", wrongZh: "" },
+            { label: "Ze woonden allemaal in een kasteel.", wrongNl: "Alleen de adel woonde in kastelen.", wrongZh: "只有贵族住城堡。" }
+          ], answer: "De meeste kinderen (ook van adel!) konden niet lezen en schrijven (analfabeten).", ruleNl: "Zelfs de meeste mensen van adel konden niet lezen en schrijven — alleen monniken konden dat.", ruleZh: "无论贵族还是普通人，绝大多数都不会读写。" },
+        { id: "q12", group: "g3", promptNl: "Waarom heet een heel tijdrovend klusje tegenwoordig 'monnikenwerk'?", promptZh: "为什么现在把极度耗时费力的工作叫 monnikenwerk？",
+          choices: [
+            { label: "Omdat een monnik wel twee jaar bezig kon zijn met het overschrijven van één boek met ganzenveer en inkt.", wrongNl: "", wrongZh: "" },
+            { label: "Omdat monniken heel snel konden typen.", wrongNl: "Ze schreven alles met de hand over met ganzenveer en inkt.", wrongZh: "他们是用鹅毛笔一字一句手抄的，花两年时间。" }
+          ], answer: "Omdat een monnik wel twee jaar bezig kon zijn met het overschrijven van één boek met ganzenveer en inkt.", ruleNl: "Laatste alinea: 'Een monnik kon wel twee jaar bezig zijn... Echt monnikenwerk dus!'", ruleZh: "最后一段解释了“修道士抄书两年”的典故。" },
+
+        { id: "q13", group: "g4", promptNl: "'Dreigde er oorlog, dan zorgde de heer voor bescherming.' Hoe kun je dit ook zeggen met 'als'?", promptZh: "“Dreigde er oorlog, dan...” 这句不用 als 的条件句，用 als 怎么改写？",
+          choices: [
+            { label: "Als er oorlog dreigde, (dan) zorgde de heer voor bescherming.", wrongNl: "", wrongZh: "" },
+            { label: "Als dreigde er oorlog, dan zorgde de heer.", wrongNl: "Na 'als' komt een bijzin: de PV ('dreigde') moet naar het einde!", wrongZh: "als 引导从句，动词 dreigde 必须放从句末尾！" }
+          ], answer: "Als er oorlog dreigde, (dan) zorgde de heer voor bescherming.", ruleNl: "Vraagzin ('Dreigde er oorlog') + dan = 'Als er oorlog dreigde, dan...'", ruleZh: "疑问句语序 + dan 等价于 als 从句！" },
+        { id: "q14", group: "g4", promptNl: "'Bovendien was er op de kastelen ook vermaak.' Wat voor signaalwoord is 'Bovendien'?", promptZh: "句子里的 Bovendien 是什么信号词？",
+          choices: [
+            { label: "Opsomming / toevoeging (= daarnaast / ook nog).", wrongNl: "", wrongZh: "" },
+            { label: "Tegenstelling (= maar).", wrongNl: "'Bovendien' voegt iets extra's toe (op hetzelfde onderwerp), het is geen tegenstelling.", wrongZh: "bovendien 表示递进补充（“此外/而且”），不是转折。" }
+          ], answer: "Opsomming / toevoeging (= daarnaast / ook nog).", ruleNl: "'Bovendien' = daarnaast / ook nog (en let op de inversie: 'was er').", ruleZh: "bovendien = 此外/而且，放句首后要倒装（was er）。" }
+      ],
+      builds: [
+        { id: "sb1", group: "g4", promptNl: "Bouw de zin (voorwaarde zonder 'als'): 如果领主去世，土地就归他的孩子们。", promptZh: "拼出无 als 的条件句：",
+          tokens: ["Ging", "de", "heer", "dood,", "dan", "werd", "de", "grond", "eigendom", "van", "zijn", "kinderen."],
+          answer: "Ging de heer dood, dan werd de grond eigendom van zijn kinderen.",
+          ruleNl: "Vraagzin ('Ging de heer dood') + , + 'dan' + hoofdzin!", ruleZh: "动词放句首 + dan + 主句！" },
+        { id: "sb2", group: "g4", promptNl: "Bouw de zin: 只有修道士会读写。", promptZh: "拼出句子：",
+          tokens: ["De", "monniken", "waren", "de", "enigen", "die", "dat", "konden."],
+          answer: "De monniken waren de enigen die dat konden.",
+          ruleNl: "Betrekkelijke bijzin met 'die': het werkwoord ('konden') staat achteraan.", ruleZh: "关系从句 die dat konden，动词放末尾。" }
+      ],
+      levels: [
+        { id: 1, icon: "🏰", titleNl: "Adel, Boeren & Woorden", titleZh: "第1关：贵族、农民与词汇", subNl: "Tekst lezen + 6 kernwoorden", subZh: "读原文 + 词汇配对 + 4题", showRead: true, teach: ["t2_woorden"], hasMatch: true, groups: ["g1"] },
+        { id: 2, icon: "⚔️", titleNl: "Meisjes & Jongens van Adel", titleZh: "第2关：贵族男女的成长", subNl: "Page -> Schildknaap -> Ridder", subZh: "7岁、15岁、20岁的成长路径", teach: ["t2_groei"], groups: ["g2"] },
+        { id: 3, icon: "📜", titleNl: "Huiswerkvragen 1–3", titleZh: "第3关：课后核心对比题", subNl: "Tijdvak, verschil, overeenkomst & monnikenwerk", subZh: "历史分期、古今对比与典故", groups: ["g3"] },
+        { id: 4, icon: "🔗", titleNl: "Grammatica & Zinnen bouwen", titleZh: "第4关：语法与拼句训练", subNl: "Voorwaarde zonder 'als' & Bovendien", subZh: "无 als 条件句与递进信号词", teach: ["t2_gram"], groups: ["g4"] },
+        { id: 5, icon: "🏆", titleNl: "Eindtoets Tekst 2", titleZh: "第5关：Tekst 2 综合小测", subNl: "10 vragen + 2 zinnen · Cijfer 1–10", subZh: "本篇总测 · 1–10分制评分", type: "exam" }
+      ]
+    });
+  </script>
+</body>
+</html>
