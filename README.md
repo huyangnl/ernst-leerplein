@@ -28,5 +28,5 @@
 ### 3. 数学（Rekenen）
 - **Breuken · Groep 6 Basis（分数 8 大基础专项）**
   - [Breuken_互动训练.html](./Rekenen/Breuken_Groep6/Breuken_互动训练.html) —— 8 关闯关（SVG 披萨实验室、约分、假分数↔带分数互化、通分、同/异分母加减、分数应用题 I & II 对比突破、错题急救与模拟考）。
-- **Breuken Operaties · +, −, ×, ÷（分数四则运算专项）**
-  - [Breuken_运算专项.html](./Rekenen/Breuken_Rekenen/Breuken_运算专项.html) —— 10 关 59 题（先真分数后带分数/假分数，重点强化通分 KGV、乘法提前交叉约分防死算、除法倒数与退位借 1 减法）。
+- **Breuken Operaties · +, −, ×, ÷ & Breuken II（分数四则运算 + 分数小数互化）**
+  - [Breuken_运算专项.html](./Rekenen/Breuken_Rekenen/Breuken_运算专项.html) —— 12 关 77 题（先真分数后带分数/假分数，强化通分 KGV、乘法提前交叉约分、除法倒数、退位借 1 减法，并同步荷兰学校 `Breuken II` Basis & `*` 分数↔小数互化）。

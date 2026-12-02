@@ -830,7 +830,171 @@
           { label: "5", wrongNl: "", wrongZh: "" },
           { label: "3 3/4", wrongNl: "3 3/4 (= 15/4) is alleen het stuk tussen haakjes! Deel dat nog door 3/4: 15/4 × 4/3 = 5!", wrongZh: "3 3/4 只是括号里的结果，还要除以 3/4：15/4 × 4/3 = 5！" },
           { label: "45/16", wrongNl: "Je hebt op het eind × 3/4 gedaan in plaats van ÷ 3/4 (= × 4/3)!", wrongZh: "最后是除以 3/4，要乘以倒数 4/3！" }
-        ], answer: "5", ruleNl: "2 2/4 + 1 1/4 = 3 3/4 = 15/4; daarna 15/4 × 4/3 = 5!", ruleZh: "括号内 = 15/4，再乘 4/3 交叉约分得 5！" }
+        ], answer: "5", ruleNl: "2 2/4 + 1 1/4 = 3 3/4 = 15/4; daarna 15/4 × 4/3 = 5!", ruleZh: "括号内 = 15/4，再乘 4/3 交叉约分得 5！" },
+
+      // --- LEVEL 9: Van breuk naar kommagetal & terug (Breuken II Basis & *) ---
+      { id: "km_1", group: "komma", expr: "1/2 = ?",
+        promptNl: "Schrijf 1/2 als een kommagetal (Nederlands met komma ','!):",
+        promptZh: "把 1/2 写成荷兰小数（注意用逗号 , ）：",
+        choices: [
+          { label: "0,5", wrongNl: "", wrongZh: "" },
+          { label: "0,2", wrongNl: "1/2 = 5/10 = 0,5 (niet 0,2! 0,2 = 2/10 = 1/5).", wrongZh: "1/2 扩分成 5/10 = 0,5，不是 0,2！" },
+          { label: "1,2", wrongNl: "1/2 is minder dan 1 hele! 1/2 = 5/10 = 0,5.", wrongZh: "1/2 小于 1，不能写成 1,2！" }
+        ], answer: "0,5", ruleNl: "Tussenstap: 1/2 = 5/10 = 0,5.", ruleZh: "中间步骤：1/2 = 5/10 = 0,5。" },
+
+      { id: "km_2", group: "komma", expr: "2/5 = ?",
+        promptNl: "Welk kommagetal hoort bij 2/5? (Tip: maak eerst noemer 10!)",
+        promptZh: "2/5 对应哪个小数？（提示：先把分母变成 10！）",
+        choices: [
+          { label: "0,4", wrongNl: "", wrongZh: "" },
+          { label: "0,25", wrongNl: "2/5 is geen kwart! Maak noemer 10: 2/5 = 4/10 = 0,4.", wrongZh: "别看数字拼成 0,25！先把分母变 10：2/5 = 4/10 = 0,4。" },
+          { label: "2,5", wrongNl: "2/5 is kleiner dan 1! 2/5 = 4/10 = 0,4.", wrongZh: "2/5 小于 1，不是 2,5！" }
+        ], answer: "0,4", ruleNl: "Tussenstap: 2/5 = 4/10 = 0,4.", ruleZh: "中间步骤：2/5 = 4/10 = 0,4。" },
+
+      { id: "km_3", group: "komma", expr: "4/5 = ?",
+        promptNl: "Niveau *: Schrijf 4/5 als een kommagetal.",
+        promptZh: "一星进阶：把 4/5 写成小数：",
+        choices: [
+          { label: "0,8", wrongNl: "", wrongZh: "" },
+          { label: "0,45", wrongNl: "4/5 = 8/10 = 0,8! (0,45 zou 45/100 = 9/20 zijn.)", wrongZh: "不能拼成 0,45！4/5 = 8/10 = 0,8。" },
+          { label: "0,4", wrongNl: "0,4 = 2/5; voor 4/5 doe je ×2 boven en onder -> 8/10 = 0,8.", wrongZh: "0,4 是 2/5；4/5 分子分母同乘 2 得 8/10 = 0,8。" }
+        ], answer: "0,8", ruleNl: "Tussenstap: 4/5 = 8/10 = 0,8.", ruleZh: "中间步骤：4/5 = 8/10 = 0,8。" },
+
+      { id: "km_4", group: "komma", expr: "3/10 = ?",
+        promptNl: "Niveau *: Welk kommagetal hoort bij 3/10?",
+        promptZh: "一星进阶：3/10 对应哪个小数？",
+        choices: [
+          { label: "0,3", wrongNl: "", wrongZh: "" },
+          { label: "0,03", wrongNl: "0,03 = 3/100 (honderdsten)! 3/10 (tienden) = 0,3.", wrongZh: "0,03 是 3/100；3/10（十分之三）是 0,3。" },
+          { label: "3,10", wrongNl: "3/10 is minder dan 1 hele -> 0,3.", wrongZh: "3/10 小于 1，应是 0,3。" }
+        ], answer: "0,3", ruleNl: "3/10 = 3 tienden = 0,3.", ruleZh: "十分之三就是 0,3。" },
+
+      { id: "km_5", group: "komma", expr: "1/4 = ?  en  3/4 = ?",
+        promptNl: "Maak noemer 100: welke kommagetallen horen bij 1/4 en 3/4?",
+        promptZh: "把分母变成 100：1/4 和 3/4 分别等于多少？",
+        choices: [
+          { label: "0,25 en 0,75", wrongNl: "", wrongZh: "" },
+          { label: "0,4 en 0,34", wrongNl: "1/4 = 25/100 = 0,25 en 3/4 = 75/100 = 0,75!", wrongZh: "1/4 = 25/100 = 0,25，3/4 = 75/100 = 0,75！" },
+          { label: "0,14 en 0,34", wrongNl: "Gebruik noemer 100 (100 ÷ 4 = 25): 1/4 = 25/100 = 0,25!", wrongZh: "分母乘以 25 变成 100：1/4 = 25/100 = 0,25！" }
+        ], answer: "0,25 en 0,75", ruleNl: "Tussenstap: 1/4 = 25/100 = 0,25 en 3/4 = 75/100 = 0,75.", ruleZh: "1/4 = 25/100 = 0,25，3/4 = 75/100 = 0,75。" },
+
+      { id: "km_6", group: "komma", expr: "0,25 = ?",
+        promptNl: "Basis: Welke vereenvoudigde breuk is gelijk aan 0,25?",
+        promptZh: "基础题：哪个最简分数等于 0,25？",
+        choices: [
+          { label: "1/4", wrongNl: "", wrongZh: "" },
+          { label: "25/100", wrongNl: "25/100 is een goede tussenstap, maar vereenvoudig (÷25) -> 1/4!", wrongZh: "25/100 是中间步骤，记得上下同除以 25 约分得 1/4！" },
+          { label: "1/25", wrongNl: "0,25 = 25/100 = 1/4 (niet 1/25; 1/25 = 4/100 = 0,04).", wrongZh: "0,25 是 25/100 = 1/4，不是 1/25！" }
+        ], answer: "1/4", ruleNl: "Tussenstap: 0,25 = 25/100 = 1/4.", ruleZh: "中间步骤：0,25 = 25/100 = 1/4。" },
+
+      { id: "km_7", group: "komma", expr: "0,3 = ?",
+        promptNl: "Basis: Schrijf 0,3 als een breuk.",
+        promptZh: "基础题：把 0,3 写成分数：",
+        choices: [
+          { label: "3/10", wrongNl: "", wrongZh: "" },
+          { label: "1/3", wrongNl: "Pas op! 1/3 = 0,333..., maar 0,3 = precies 3 tienden = 3/10!", wrongZh: "经典陷阱！0,3 是有限小数十分之三（3/10），不是 1/3！" },
+          { label: "3/100", wrongNl: "3/100 = 0,03; één cijfer achter de komma = tienden (/10) -> 3/10.", wrongZh: "小数点后 1 位是十分位（/10），不是百分位！" }
+        ], answer: "3/10", ruleNl: "1 cijfer achter de komma = tienden -> 0,3 = 3/10.", ruleZh: "小数点后一位是十分位：0,3 = 3/10。" },
+
+      { id: "km_8", group: "komma", expr: "0,6 = ?",
+        promptNl: "Niveau *: Schrijf 0,6 als een VEREENVOUDIGDE breuk.",
+        promptZh: "一星进阶：把 0,6 写成【最简分数】：",
+        choices: [
+          { label: "3/5", wrongNl: "", wrongZh: "" },
+          { label: "6/10", wrongNl: "6/10 is een goede tussenstap, maar nog NIET vereenvoudigd! Deel boven en onder door 2 -> 3/5.", wrongZh: "6/10 只是中间步骤，题目要求化到最简：上下同除以 2 得 3/5！" },
+          { label: "1/6", wrongNl: "0,6 = 6/10 = 3/5 (niet 1/6).", wrongZh: "0,6 是 6/10 = 3/5，不是 1/6。" }
+        ], answer: "3/5", ruleNl: "Tussenstap: 0,6 = 6/10 -> vereenvoudig (÷2) = 3/5!", ruleZh: "中间步骤：0,6 = 6/10 = 3/5！" },
+
+      { id: "km_9", group: "komma", expr: "0,45 = ?",
+        promptNl: "Niveau *: Welke vereenvoudigde breuk is gelijk aan 0,45?",
+        promptZh: "一星进阶：哪个最简分数等于 0,45？",
+        choices: [
+          { label: "9/20", wrongNl: "", wrongZh: "" },
+          { label: "45/100", wrongNl: "45/100 is de tussenstap, maar vereenvoudig nog (÷5) -> 9/20!", wrongZh: "45/100 还没约分！上下同除以 5 得 9/20！" },
+          { label: "4/5", wrongNl: "4/5 = 8/10 = 0,8! Voor 0,45 gebruik je /100: 45/100 = 9/20.", wrongZh: "4/5 是 0,8；0,45 是两位小数，要用 /100：45/100 = 9/20。" }
+        ], answer: "9/20", ruleNl: "Tussenstap: 0,45 = 45/100 -> deel door 5 = 9/20!", ruleZh: "中间步骤：0,45 = 45/100 -> 除以 5 得 9/20！" },
+
+      { id: "km_10", group: "komma", expr: "1/8 = ?",
+        promptNl: "Extra verdieping: Schrijf 1/8 als een kommagetal (tip: 1000 ÷ 8 = 125).",
+        promptZh: "拓展提高：把 1/8 写成小数（提示：1000 ÷ 8 = 125）：",
+        choices: [
+          { label: "0,125", wrongNl: "", wrongZh: "" },
+          { label: "0,8", wrongNl: "0,8 = 8/10 = 4/5! 1/8 is de helft van 1/4 (0,25) = 0,125.", wrongZh: "0,8 是 4/5；1/8 是 1/4（0,25）的一半，即 0,125！" },
+          { label: "0,18", wrongNl: "1/8 = 125/1000 = 0,125.", wrongZh: "1/8 = 125/1000 = 0,125。" }
+        ], answer: "0,125", ruleNl: "1/4 = 0,25, dus 1/8 (de helft daarvan) = 0,125!", ruleZh: "1/4 = 0,25，它的一半 1/8 就是 0,125！" },
+
+      // --- LEVEL 10: School-sync Breuken II (Basis & Niveau * Tussenstappen) ---
+      { id: "sc_1", group: "school", expr: "1/3 × 1/4",
+        promptNl: "Breuken II (Basis): Wat is 1/3 × 1/4?",
+        promptZh: "校内同步（Basis）：1/3 × 1/4 =",
+        choices: [
+          { label: "1/12", wrongNl: "", wrongZh: "" },
+          { label: "2/7", wrongNl: "Niet optellen! Bij × doe je teller×teller en noemer×noemer: (1×1)/(3×4) = 1/12.", wrongZh: "乘法不能上下相加！分子×分子、分母×分母 = 1/12。" },
+          { label: "1/7", wrongNl: "3 × 4 = 12, niet 3 + 4 = 7!", wrongZh: "分母是 3 × 4 = 12，不是 3 + 4。" }
+        ], answer: "1/12", ruleNl: "Tussenstap: (1 × 1) / (3 × 4) = 1/12.", ruleZh: "中间步骤：(1×1)/(3×4) = 1/12。" },
+
+      { id: "sc_2", group: "school", expr: "1/5 × 4",
+        promptNl: "Breuken II (Basis): Wat is 1/5 × 4?",
+        promptZh: "校内同步（Basis）：1/5 × 4 =",
+        choices: [
+          { label: "4/5", wrongNl: "", wrongZh: "" },
+          { label: "4/20", wrongNl: "FOUT! 4 = 4/1! Alleen de teller gaat × 4, de noemer blijft 5: (1×4)/5 = 4/5.", wrongZh: "经典陷阱！4 = 4/1，只乘分子、分母不变！1/5 × 4 = 4/5。" },
+          { label: "1 1/4", wrongNl: "4 vijfden = 4/5 (minder dan 1 hele!).", wrongZh: "4 个 1/5 是 4/5，还没满 1。" }
+        ], answer: "4/5", ruleNl: "Tussenstap: 1/5 × 4/1 = 4/5 (4 keer een vijfde = 4/5!).", ruleZh: "中间步骤：1/5 × 4/1 = 4/5。" },
+
+      { id: "sc_3", group: "school", expr: "3 × 2/7",
+        promptNl: "Breuken II (Basis): Bereken 3 × 2/7.",
+        promptZh: "校内同步（Basis）：3 × 2/7 =",
+        choices: [
+          { label: "6/7", wrongNl: "", wrongZh: "" },
+          { label: "6/21", wrongNl: "Alleen de teller gaat × 3! 3 × 2/7 = 3/1 × 2/7 = 6/7.", wrongZh: "只把分子乘 3，分母 7 不变！3/1 × 2/7 = 6/7。" },
+          { label: "5/7", wrongNl: "3 × 2 = 6, niet 3 + 2 = 5!", wrongZh: "3 × 2 = 6，不是 3 + 2。" }
+        ], answer: "6/7", ruleNl: "Tussenstap: 3/1 × 2/7 = 6/7.", ruleZh: "中间步骤：3/1 × 2/7 = 6/7。" },
+
+      { id: "sc_4", group: "school", expr: "3/4 × 2/9",
+        promptNl: "Breuken II (Niveau *): Bereken en vereenvoudig: 3/4 × 2/9 =",
+        promptZh: "校内同步（一星 *）：先交叉约分再算：3/4 × 2/9 =",
+        choices: [
+          { label: "1/6", wrongNl: "", wrongZh: "" },
+          { label: "6/36", wrongNl: "6/36 is alleen de tussenstap zonder vereenvoudigen! Deel door 6 (of vereenvoudig vooraf: 3&9 -> 1&3, 2&4 -> 1&2) -> 1/6!", wrongZh: "6/36 还没约分！提前交叉约分：3 和 9 约成 1 和 3，2 和 4 约成 1 和 2 -> 1/6！" },
+          { label: "1/3", wrongNl: "Vergeet 4÷2=2 in de noemer niet: 2 × 3 = 6 -> 1/6.", wrongZh: "分母是 2 × 3 = 6，所以是 1/6。" }
+        ], answer: "1/6", ruleNl: "Tussenstap: (3&9 ÷3 -> 1&3; 2&4 ÷2 -> 1&2) -> 1/(2×3) = 1/6!", ruleZh: "提前交叉约分直接得 1/6！" },
+
+      { id: "sc_5", group: "school", expr: "4/5 × 5/6",
+        promptNl: "Breuken II (Niveau *): Wat is 4/5 × 5/6? (Vereenvoudig!)",
+        promptZh: "校内同步（一星 *）：4/5 × 5/6 =（化到最简）",
+        choices: [
+          { label: "2/3", wrongNl: "", wrongZh: "" },
+          { label: "20/30", wrongNl: "20/30 is nog niet vereenvoudigd! Streep 5 en 5 weg en vereenvoudig 4/6 -> 2/3!", wrongZh: "20/30 还没约分！先消掉 5，再把 4/6 约分成 2/3！" },
+          { label: "4/6", wrongNl: "4/6 kun je nog delen door 2 -> 2/3!", wrongZh: "4/6 还能同除以 2 约分成 2/3！" }
+        ], answer: "2/3", ruleNl: "Tussenstap: 5 & 5 weg -> 4/6 = 2/3!", ruleZh: "5 和 5 交叉消去，4/6 = 2/3！" },
+
+      { id: "sc_6", group: "school", expr: "6 × 2/9",
+        promptNl: "Breuken II (Niveau *): Bereken, vereenvoudig en haal de helen eruit: 6 × 2/9 =",
+        promptZh: "校内同步（一星 *）：计算、约分并化为带分数：6 × 2/9 =",
+        choices: [
+          { label: "1 1/3", wrongNl: "", wrongZh: "" },
+          { label: "12/9", wrongNl: "12/9 is alleen de eerste tussenstap! Haal de hele eruit (1 3/9) en vereenvoudig -> 1 1/3!", wrongZh: "12/9 只是第一步！化带分数 1 3/9 再约分得 1 1/3！" },
+          { label: "1 3/9", wrongNl: "3/9 kun je nog vereenvoudigen (÷3) -> 1 1/3!", wrongZh: "3/9 还要约分成 1/3 -> 1 1/3！" }
+        ], answer: "1 1/3", ruleNl: "Tussenstap: 6 & 9 (÷3 -> 2 & 3) -> 2 × 2/3 = 4/3 = 1 1/3!", ruleZh: "6 和 9 先同除以 3 得 2 和 3 -> 2 × 2/3 = 4/3 = 1 1/3！" },
+
+      { id: "sc_7", group: "school", expr: "3/10 × 5",
+        promptNl: "Breuken II (Niveau *): Wat is 3/10 × 5? (Haal de helen eruit!)",
+        promptZh: "校内同步（一星 *）：3/10 × 5 =（化为最简带分数）",
+        choices: [
+          { label: "1 1/2", wrongNl: "", wrongZh: "" },
+          { label: "15/10", wrongNl: "15/10 is de tussenstap! Vereenvoudig (÷5 -> 3/2) en haal de hele eruit -> 1 1/2!", wrongZh: "15/10 还没约分和化带分数！3/2 = 1 1/2！" },
+          { label: "1 5/10", wrongNl: "Vereenvoudig 5/10 nog (÷5) -> 1 1/2!", wrongZh: "5/10 还要约分成 1/2 -> 1 1/2！" }
+        ], answer: "1 1/2", ruleNl: "Tussenstap: 5 & 10 (÷5 -> 1 & 2) -> 3/2 = 1 1/2!", ruleZh: "5 和 10 交叉约分得 1 和 2 -> 3/2 = 1 1/2！" },
+
+      { id: "sc_8", group: "school", expr: "1/2 × 1/5",
+        promptNl: "Breuken II (Basis): Bereken 1/2 × 1/5.",
+        promptZh: "校内同步（Basis）：1/2 × 1/5 =",
+        choices: [
+          { label: "1/10", wrongNl: "", wrongZh: "" },
+          { label: "2/7", wrongNl: "Nooit tellers en noemers optellen bij ×! (1×1)/(2×5) = 1/10.", wrongZh: "乘法不能相加！1/2 × 1/5 = 1/10。" },
+          { label: "1/7", wrongNl: "2 × 5 = 10, niet 2 + 5 = 7!", wrongZh: "2 × 5 = 10，不是 7。" }
+        ], answer: "1/10", ruleNl: "1/2 × 1/5 = 1/10 (= 0,1 als kommagetal!).", ruleZh: "1/2 × 1/5 = 1/10（写成小数就是 0,1！）。" }
     ];
 
     // =====================================================
@@ -920,6 +1084,32 @@
           <li>2. 除号变乘号，第二个倒过来：<b>9/4 × 2/3</b>。</li>
           <li>3. 交叉约分：9÷3=3，2 和 4 约成 1 和 2 -> <b>3/2 = 1 1/2</b>！</li>
         </ul>`
+      },
+      t_komma: {
+        badgeNl: "📘 Breuken ↔ Kommagetallen", badgeZh: "📘 分数与小数互化（校内 Breuken II）",
+        titleNl: "Maak noemer 10 of 100!", titleZh: "核心秘诀：先把分母变成 10 或 100！",
+        htmlNl: `<ul>
+          <li><b>Breuk -> Kommagetal:</b> maak noemer <b>10</b> of <b>100</b>! Bijv. <b>2/5 = 4/10 = 0,4</b>; <b>1/4 = 25/100 = 0,25</b>.</li>
+          <li><b>Kommagetal -> Breuk:</b> 1 cijfer achter komma = <b>/10</b>; 2 cijfers = <b>/100</b>. En dan <b>vereenvoudigen</b>! Bijv. <b>0,6 = 6/10 = 3/5</b>; <b>0,45 = 45/100 = 9/20</b>.</li>
+          <li>Let op: in Nederland schrijven we een <b>komma (,)</b>, geen punt!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><b>分数 → 小数：</b>先把分母扩成 <b>10</b> 或 <b>100</b>！如 <b>2/5 = 4/10 = 0,4</b>；<b>1/4 = 25/100 = 0,25</b>。</li>
+          <li><b>小数 → 分数：</b>小数点后 1 位写成 <b>/10</b>，2 位写成 <b>/100</b>，然后<b>约分</b>！如 <b>0,6 = 6/10 = 3/5</b>；<b>0,45 = 45/100 = 9/20</b>。</li>
+          <li>注意：荷兰小数点一律用<b>逗号 ,</b>（如 0,5）。</li>
+        </ul>`
+      },
+      t_school: {
+        badgeNl: "📘 Breuken II (Basis & *)", badgeZh: "📘 校内作业规范：写出 Tussenstap",
+        titleNl: "Tussenstap, Vereenvoudigen & Helen eruit!", titleZh: "写清中间步骤、先约分、再化带分数",
+        htmlNl: `<ul>
+          <li><b>Breuk × Heel getal:</b> alleen de teller × het getal! (<i>1/5 × 4 = 4/5</i>).</li>
+          <li><b>Niveau *:</b> vereenvoudig vooraf (<i>6 × 2/9 -> 2 × 2/3 = 4/3 = 1 1/3</i>) en haal altijd de helen eruit!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><b>分数 × 整数：</b>只乘分子、分母不变！（如 <i>1/5 × 4 = 4/5</i>）。</li>
+          <li><b>一星 * 要求：</b>提前约分（如 <i>6 × 2/9 -> 2 × 2/3 = 4/3 = 1 1/3</i>），并把假分数化成带分数！</li>
+        </ul>`
       }
     };
 
@@ -932,16 +1122,19 @@
         htmlZh: "<p>带分数先化<b>假分数</b>，然后分子与分母（含对角线）<b>提前交叉约分</b>，再相乘！</p>" },
       { titleNl: "3. Delen (÷)", titleZh: "3. 除法核心（乘以倒数）",
         htmlNl: "<p>Onechte breuken maken -> draai <b>alleen de tweede breuk</b> om -> kruislings vereenvoudigen!</p>",
-        htmlZh: "<p>先化假分数 -> <b>只把第二个分数倒过来</b>变乘法 -> 交叉约分！</p>" }
+        htmlZh: "<p>先化假分数 -> <b>只把第二个分数倒过来</b>变乘法 -> 交叉约分！</p>" },
+      { titleNl: "4. Breuken ↔ Kommagetallen (Breuken II)", titleZh: "4. 分数与小数互化（校内 Breuken II）",
+        htmlNl: "<p>Maak noemer <b>10</b> of <b>100</b> (bijv. 2/5 = 4/10 = 0,4; 0,45 = 45/100 = 9/20). Gebruik altijd een komma (,) en vereenvoudig!</p>",
+        htmlZh: "<p>把分母变成 <b>10</b> 或 <b>100</b>（如 2/5 = 4/10 = 0,4；0,45 = 45/100 = 9/20），荷兰语小数点用逗号 , ，结果要约分！</p>" }
     ];
 
     // =====================================================
-    // 3. 关卡路径 (10 Levels across 3 Sections)
+    // 3. 关卡路径 (12 Levels across 3 Sections)
     // =====================================================
     const SECTIONS = [
       { id: "s1", cls: "sec1", titleNl: "Sectie 1 · Echte breuken (+, −, ×, ÷)", titleZh: "第一单元 · 真分数四则运算", descNl: "Gelijknamig maken (KGV), kruislings vereenvoudigen & omkeren", descZh: "重点训练通分、交叉约分防死算与除法变倒数" },
       { id: "s2", cls: "sec2", titleNl: "Sectie 2 · Gemengde getallen & Onechte breuken", titleZh: "第二单元 · 带分数与假分数运算", descNl: "Lenen bij aftrekken, onechte breuken bij × en ÷ & foutensporen", descZh: "退位借1减法、先化假分数再约分与排错" },
-      { id: "s3", cls: "sec3", titleNl: "Sectie 3 · Toepassing & Grote Eindtoets", titleZh: "第三单元 · 综合应用与期末大考", descNl: "Verhaaltjessommen & 15-vragen Eindtoets (Cijfer 1–10)", descZh: "生活应用题、两步混合算式与 15 题综合期末考" }
+      { id: "s3", cls: "sec3", titleNl: "Sectie 3 · Breuken II (Kommagetallen), Toepassing & Eindtoets", titleZh: "第三单元 · 分数小数互化、校内同步与大考", descNl: "Breuk ↔ kommagetal, schoolwerkblad Breuken II & 15-vragen Eindtoets", descZh: "补齐荷兰学校 Breuken II 作业、应用题与 15 题综合考" }
     ];
 
     const LEVELS = [
@@ -953,8 +1146,10 @@
       { id: 6, sec: "s2", icon: "⚡", titleNl: "Gemengd & Onecht: ×", titleZh: "第6关：带分数与假分数乘法", subNl: "6 sommen · Eerst onecht maken!", subZh: "6 题 · 避开拆乘陷阱+交叉约分", teach: ["t_l6"], group: "l6" },
       { id: 7, sec: "s2", icon: "🔁", titleNl: "Gemengd & Onecht: ÷", titleZh: "第7关：带分数与假分数除法", subNl: "6 sommen · Onecht -> Omkeren", subZh: "6 题 · 化假分数+倒数+约分", teach: ["t_l7"], group: "l7" },
       { id: 8, sec: "s2", icon: "🎯", titleNl: "Omzetten & Fouten opsporen", titleZh: "第8关：互化、估算与排错", subNl: "5 sommen · Cito-valstrikken", subZh: "5 题 · 避开经典算错陷阱", teach: [], group: "l8" },
-      { id: 9, sec: "s3", icon: "🧩", titleNl: "Verhaaltjessommen & Puzzels", titleZh: "第9关：生活应用题与复合算式", subNl: "6 sommen · Plank, recept & tuin", subZh: "6 题 · 锯木板、食谱与面积", teach: [], group: "l9" },
-      { id: 10, sec: "s3", icon: "🏆", titleNl: "Grote Eindtoets Breuken", titleZh: "第10关：分数四则运算期末大考", subNl: "15 vragen · Cijfer 1–10", subZh: "15 题综合挑战 · 1–10 分制", type: "exam", teach: [] }
+      { id: 9, sec: "s3", icon: "🔢", titleNl: "Breuk ↔ Kommagetal", titleZh: "第9关：分数与小数互化（Breuken II）", subNl: "10 sommen · Noemer 10/100 & vereenvoudigen", subZh: "10 题 · 分母变10/100、逗号小数与约分", teach: ["t_komma"], group: "komma" },
+      { id: 10, sec: "s3", icon: "📝", titleNl: "School-sync: Breuken II (Basis & *)", titleZh: "第10关：校内作业同步（Basis & *）", subNl: "8 sommen · Tussenstap & helen eruit", subZh: "8 题 · 对应学校两张练习卷重难点", teach: ["t_school"], group: "school" },
+      { id: 11, sec: "s3", icon: "🧩", titleNl: "Verhaaltjessommen & Puzzels", titleZh: "第11关：生活应用题与复合算式", subNl: "6 sommen · Plank, recept & tuin", subZh: "6 题 · 锯木板、食谱与面积", teach: [], group: "l9" },
+      { id: 12, sec: "s3", icon: "🏆", titleNl: "Grote Eindtoets Breuken", titleZh: "第12关：分数全能期末大考", subNl: "15 vragen · Cijfer 1–10", subZh: "15 题综合挑战 · 1–10 分制", type: "exam", teach: [] }
     ];
 
     // =====================================================
