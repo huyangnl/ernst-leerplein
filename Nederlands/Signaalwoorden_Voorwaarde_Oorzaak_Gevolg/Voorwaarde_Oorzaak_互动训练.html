@@ -1558,7 +1558,7 @@
         handleRecord(step, ok, q.promptNl, q.answer, why);
       } else if (step.kind === "build") {
         const sb = step.sb;
-        const userAns = lesson.builtIndices.map(i => sb.tokens[i]).join(" ");
+        const userAns = lesson.builtIndices.map(i => step.bank[i]).join(" ");
         const ok = userAns === sb.answer;
         if (ok) speakNl(sb.answer);
         handleRecord(step, ok, sb.promptNl, sb.answer, t(sb.ruleNl, sb.ruleZh));
