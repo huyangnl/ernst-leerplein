@@ -17,6 +17,8 @@
   - [Signaalwoorden_互动训练.html](./Nederlands/Signaalwoorden_Doel_en_Middel/Signaalwoorden_互动训练.html) —— 10 关闯关（`om...te`、`opdat`/`zodat`、固定搭配与结果陷阱、`met`/`door middel van`/`met behulp van`/`door`/`daarmee`/`waarmee`、文本核心词汇、可分动词、倒装与 `de/het`）。
 - **Signaalwoorden van voorwaarde, oorzaak/reden & gevolg（条件、因果信号词与祈使句）**
   - [Voorwaarde_Oorzaak_互动训练.html](./Nederlands/Signaalwoorden_Voorwaarde_Oorzaak_Gevolg/Voorwaarde_Oorzaak_互动训练.html) —— 10 关闯关（`als`/`indien`/`tenzij`/`mits`/`aangenomen dat`/`gesteld dat`、疑问句表条件、祈使句、`oorzaak` vs `reden`、`want`/`omdat`/`doordat`/`door`/`vanwege`/`wegens`/`namelijk`、`daarom`/`dus`/`daardoor`/`zodat`、语序倒装与拼句）。
+- **Werkwoorden · 't Kofschip X & Verleden Tijd（Groep 7 动词过去时与过去分词专项）**
+  - [Kofschip_Verleden_Tijd_互动训练.html](./Nederlands/Werkwoorden_Kofschip_Verleden_Tijd/Kofschip_Verleden_Tijd_互动训练.html) —— 10 关 49 题 + 6 拼句 + 8 组强动词配对（`'t kofschip x`、`v/z` 陷阱、`tt/dd` 双写、过去分词无 `ge-` 与强动词变音）。
 - **Begrijpend Lezen · Groep 7 1e Ronde（每篇独立 5 关课程 + 原文配图库）**
   - [Tekst1_Aardbevingen.html](./Nederlands/Begrijpend_Lezen_Groep7_Ronde1/Tekst1_Aardbevingen.html) —— Tekst 1《地震》（地球剖面图/板块碰撞图/震级表 + 完形填空）
   - [Tekst2_Middeleeuwen.html](./Nederlands/Begrijpend_Lezen_Groep7_Ronde1/Tekst2_Middeleeuwen.html) —— Tekst 2《中世纪的贵族孩子》（历史分期 + 贵族成长路径）

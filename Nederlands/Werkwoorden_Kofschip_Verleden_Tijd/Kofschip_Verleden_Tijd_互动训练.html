@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ernst Kofschip" />
+  <meta name="theme-color" content="#ff9600" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23ff9600'/%3E%3Ctext x='90' y='122' font-size='100' text-anchor='middle'%3E%F0%9F%9A%A2%3C/text%3E%3C/svg%3E" />
+  <title>Ernst's Nederlands · 't Kofschip X &amp; Verleden Tijd (Groep 7)</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --green-soft: #e9fad9;
+      --blue: #1cb0f6;
+      --blue-dark: #0095db;
+      --blue-soft: #e6f7ff;
+      --purple: #ce82ff;
+      --purple-dark: #9b51e0;
+      --gold: #ffc800;
+      --gold-dark: #e09f00;
+      --orange: #ff9600;
+      --orange-dark: #e07b00;
+      --red: #ff4b4b;
+      --red-dark: #d93636;
+      --red-soft: #ffecec;
+      --gray: #e5e5e5;
+      --gray-dark: #afafaf;
+      --text: #3c3c3c;
+      --muted: #777777;
+      --border: #e5e5e5;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Nunito", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .topbar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 2px solid var(--border); padding: 10px 16px; }
+    .topbar-inner { max-width: 780px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-mini { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 1.02rem; color: var(--orange-dark); }
+    .back-home { text-decoration: none; border: 2px solid var(--border); border-radius: 10px; padding: 4px 9px; font-size: 0.82rem; font-weight: 800; color: var(--text); background: #fff; }
+    .stats-row { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.88rem; }
+    .stat-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; }
+    .controls-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lang-group { display: inline-flex; background: #f1f5f9; border-radius: 10px; padding: 2px; }
+    .lang-btn { border: none; background: transparent; padding: 5px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer; color: var(--muted); }
+    .lang-btn.active { background: #fff; color: var(--blue-dark); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .icon-btn { border: 2px solid var(--border); background: #fff; border-radius: 10px; padding: 4px 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; color: var(--text); }
+    .icon-btn.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+
+    .map-container { max-width: 640px; margin: 20px auto 64px; padding: 0 16px; }
+    .unit-banner { color: #fff; border-radius: 20px; padding: 16px 20px; margin: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .unit-banner.sec1 { background: linear-gradient(135deg, #ff9600, #e07b00); box-shadow: 0 5px 0 #b86200; margin-top: 4px; }
+    .unit-banner.sec2 { background: linear-gradient(135deg, #1cb0f6, #0095db); box-shadow: 0 5px 0 #0077b3; }
+    .unit-banner.sec3 { background: linear-gradient(135deg, #9333ea, #7c3aed); box-shadow: 0 5px 0 #5b21b6; }
+    .unit-banner h2 { margin: 0; font-size: 1.12rem; }
+    .unit-banner p { margin: 3px 0 0; font-size: 0.84rem; opacity: 0.95; }
+    .unit-progress-pill { background: rgba(255,255,255,0.22); border-radius: 12px; padding: 6px 12px; font-weight: 900; font-size: 0.88rem; white-space: nowrap; }
+
+    .path-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0 8px; }
+    .path-step { display: flex; flex-direction: column; align-items: center; position: relative; }
+    .path-connector { width: 6px; height: 18px; border-radius: 99px; background: var(--gray); }
+    .path-connector.done { background: var(--green); }
+    .node-row { display: flex; align-items: center; gap: 14px; }
+    .node-btn {
+      width: 80px; height: 74px; border-radius: 50%; border: none; font-size: 1.9rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      position: relative; transition: transform 0.12s; user-select: none;
+    }
+    .node-btn:active:not(:disabled) { transform: translateY(4px); }
+    .node-btn.locked { background: var(--gray); box-shadow: 0 7px 0 #cfcfcf; color: #999; cursor: not-allowed; }
+    .node-btn.current { background: var(--orange); box-shadow: 0 7px 0 var(--orange-dark); color: #fff; animation: gentlePulse 1.8s infinite; }
+    .node-btn.current.exam { background: var(--gold); box-shadow: 0 7px 0 var(--gold-dark); }
+    .node-btn.done { background: var(--gold); box-shadow: 0 7px 0 var(--gold-dark); color: #fff; }
+    .node-check {
+      position: absolute; top: -4px; right: -4px; background: var(--green); color: #fff;
+      border: 3px solid #fff; width: 26px; height: 26px; border-radius: 50%;
+      font-size: 0.82rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .start-bubble {
+      position: absolute; top: -34px; background: #fff; color: var(--orange-dark);
+      border: 2px solid var(--border); border-radius: 12px; padding: 3px 12px;
+      font-size: 0.76rem; font-weight: 900; letter-spacing: 0.6px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08); white-space: nowrap; animation: floatY 1.6s ease-in-out infinite;
+    }
+    .node-label { margin-top: 9px; text-align: center; max-width: 260px; }
+    .node-title { font-weight: 900; font-size: 0.94rem; color: var(--text); }
+    .node-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .robot-buddy { font-size: 2.2rem; animation: floatY 2.2s ease-in-out infinite; }
+    @keyframes gentlePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    .parent-bar {
+      margin-top: 28px; padding: 12px 16px; background: #fff; border: 2px dashed var(--border);
+      border-radius: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 0.83rem; color: var(--muted);
+    }
+
+    .lesson-shell { display: none; min-height: 100vh; flex-direction: column; background: #fff; }
+    .lesson-shell.active { display: flex; }
+    .map-shell.hidden { display: none; }
+    .lesson-top { max-width: 720px; width: 100%; margin: 0 auto; padding: 18px 18px 10px; display: flex; align-items: center; gap: 14px; }
+    .close-btn { border: none; background: transparent; font-size: 1.5rem; font-weight: 900; color: var(--gray-dark); cursor: pointer; padding: 4px 8px; border-radius: 10px; }
+    .close-btn:hover { background: #f1f5f9; color: var(--text); }
+    .duo-bar-track { flex: 1; height: 16px; background: var(--gray); border-radius: 999px; overflow: hidden; }
+    .duo-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--orange), #ffc800); border-radius: 999px; transition: width 0.3s ease; }
+    .lesson-counter { font-weight: 900; font-size: 0.9rem; color: var(--muted); min-width: 56px; text-align: right; }
+
+    .lesson-body { flex: 1; max-width: 680px; width: 100%; margin: 0 auto; padding: 14px 20px 185px; display: flex; flex-direction: column; justify-content: center; }
+    .step-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: var(--orange-dark); margin-bottom: 8px; }
+    .step-badge.retry { color: var(--red-dark); }
+    .q-title { font-size: 1.3rem; font-weight: 900; margin: 0 0 8px; color: var(--text); line-height: 1.4; }
+    .bilingual-zh { display: block; font-size: 0.84em; font-weight: 600; color: #64748b; margin-top: 3px; }
+
+    .duo-btn {
+      border: none; border-radius: 16px; padding: 14px 26px; font-size: 1rem; font-weight: 900;
+      cursor: pointer; transition: transform 0.1s; color: #fff; background: var(--green); box-shadow: 0 5px 0 var(--green-dark);
+    }
+    .duo-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--green-dark); }
+    .duo-btn:disabled { background: var(--gray); box-shadow: 0 5px 0 #cfcfcf; color: #999; cursor: not-allowed; }
+    .duo-btn.red { background: var(--red); box-shadow: 0 5px 0 var(--red-dark); }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+    @media (max-width: 540px) { .choice-grid { grid-template-columns: 1fr; } }
+    .choice-tile {
+      border: 2px solid var(--border); border-bottom-width: 5px; background: #fff; border-radius: 16px;
+      padding: 14px 16px; font-size: 1rem; font-weight: 800; text-align: left; cursor: pointer;
+      color: var(--text); transition: all 0.12s; display: flex; align-items: center; gap: 10px;
+    }
+    .choice-tile:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
+    .choice-tile.selected { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+    .choice-tile.correct { border-color: var(--green); background: var(--green-soft); color: #2b7000; }
+    .choice-tile.wrong { border-color: var(--red); background: var(--red-soft); color: #a81c1c; }
+    .tile-num { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--muted); flex-shrink: 0; }
+
+    .sentence-slot {
+      min-height: 68px; border: 2.5px dashed #cbd5e1; border-radius: 16px; padding: 10px 12px;
+      background: #f8fafc; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px;
+    }
+    .sentence-slot.has-words { border-style: solid; border-color: var(--blue); background: #fcfeff; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 6px 0; }
+    .wb-chip {
+      border: 2px solid var(--border); border-bottom-width: 4px; background: #fff; border-radius: 14px;
+      padding: 10px 14px; font-size: 1rem; font-weight: 800; cursor: pointer; color: var(--text);
+    }
+    .wb-chip.placed { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+    .wb-chip.used { opacity: 0.22; pointer-events: none; }
+
+    .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-tile {
+      border: 2px solid var(--border); border-bottom-width: 5px; background: #fff; border-radius: 14px;
+      padding: 13px 12px; font-size: 0.96rem; font-weight: 800; text-align: center; cursor: pointer; transition: all 0.12s;
+    }
+    .match-tile.selected { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+    .match-tile.matched { border-color: var(--green); background: var(--green-soft); color: #2b7000; opacity: 0.42; pointer-events: none; }
+
+    .teach-card { border: 2px solid #fed7aa; border-radius: 18px; padding: 18px; background: #fffaf3; }
+    .teach-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.93rem; line-height: 1.55; }
+    .teach-card li { margin-bottom: 7px; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 8px; font-weight: 900; font-size: 0.88rem; background: #ffedd5; color: #9a3412; }
+    .pill-blue { background: #dbeafe; color: #1e40af; }
+    .pill-warn { background: #fee2e2; color: #991b1b; }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; background: #fff; }
+    .mini-table th, .mini-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    .mini-table th { background: #ffedd5; color: #9a3412; }
+
+    .lesson-footer { position: fixed; bottom: 0; left: 0; right: 0; border-top: 2px solid var(--border); background: #fff; padding: 14px 20px; z-index: 30; }
+    .lesson-footer.ok { background: var(--green-soft); border-top-color: #b7eb8f; }
+    .lesson-footer.err { background: var(--red-soft); border-top-color: #ffa39e; }
+    .footer-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .fb-text { flex: 1; min-width: 220px; }
+    .fb-title { font-size: 1.08rem; font-weight: 900; margin-bottom: 3px; }
+    .lesson-footer.ok .fb-title { color: #2b7000; }
+    .lesson-footer.err .fb-title { color: #b91c1c; }
+    .fb-detail { font-size: 0.9rem; color: var(--text); font-weight: 600; }
+    .fb-why {
+      margin-top: 6px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(255,255,255,0.8); border-left: 4px solid var(--red);
+      font-size: 0.86rem; line-height: 1.45;
+    }
+    .lesson-footer.ok .fb-why { border-left-color: var(--green); }
+
+    .victory-box { text-align: center; padding: 16px 10px; }
+    .cijfer-circle {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 150px; height: 150px; border-radius: 50%;
+      background: linear-gradient(135deg, #c2410c, #f97316); color: #fff;
+      font-size: 2.7rem; font-weight: 900; margin: 14px 0; box-shadow: 0 10px 26px rgba(234,88,12,0.28);
+    }
+    .cijfer-circle span { font-size: 0.85rem; font-weight: 700; }
+    .review-list { text-align: left; margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .review-item { padding: 10px 14px; border-radius: 12px; border: 1.5px solid #fecaca; background: #fff5f5; font-size: 0.9rem; }
+
+    .guide-modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.55); padding: 16px; overflow-y: auto; align-items: flex-start; justify-content: center; }
+    .guide-modal.open { display: flex; }
+    .guide-sheet { background: #fff; border-radius: 22px; max-width: 720px; width: 100%; margin: 18px auto 36px; padding: 20px; box-shadow: 0 20px 48px rgba(15,23,42,0.25); }
+    .guide-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 2px solid var(--border); margin-bottom: 14px; }
+    .guide-sec { border: 2px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; background: #fafcff; }
+    .guide-sec h3 { margin: 0 0 8px; font-size: 1rem; color: #9a3412; }
+  </style>
+</head>
+<body>
+  <div class="map-shell" id="map-shell">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mini">
+          <a class="back-home" href="../../index.html">🏠</a>
+          <span>🚢 <span id="brand-txt"></span></span>
+        </div>
+        <div class="stats-row">
+          <span class="stat-chip">⚡ <span id="stat-xp">0</span> XP</span>
+          <span class="stat-chip">🔥 <span id="stat-streak">0</span></span>
+        </div>
+        <div class="controls-row">
+          <div class="lang-group">
+            <button class="lang-btn active" id="lang-nl" onclick="setLang('nl')">🇳🇱 NL</button>
+            <button class="lang-btn" id="lang-both" onclick="setLang('both')">🌐 NL+中</button>
+            <button class="lang-btn" id="lang-zh" onclick="setLang('zh')">🇨🇳 中文</button>
+          </div>
+          <button class="icon-btn on" id="btn-speech" onclick="toggleSpeech()">🔊</button>
+          <button class="icon-btn on" id="btn-sfx" onclick="toggleSfx()">🎵</button>
+          <button class="icon-btn" id="btn-guide-map" onclick="openGuide()">📘</button>
+          <button class="icon-btn" id="btn-cloud" onclick="openCloudSettings()">☁️</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <div id="map-sections"></div>
+      <div class="parent-bar">
+        <span id="parent-hint"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="icon-btn" id="btn-parent-mode" onclick="toggleParentMode()"></button>
+          <button class="icon-btn" id="btn-reset" onclick="resetProgress()"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-shell" id="lesson-shell">
+    <div class="lesson-top">
+      <button class="close-btn" onclick="exitLesson()" title="Terug">✕</button>
+      <div class="duo-bar-track"><div class="duo-bar-fill" id="duo-bar-fill"></div></div>
+      <div class="lesson-counter" id="lesson-counter">1 / 10</div>
+      <button class="icon-btn" id="btn-guide-lesson" onclick="openGuide()">📘</button>
+    </div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <div class="lesson-footer" id="lesson-footer"><div class="footer-inner" id="footer-inner"></div></div>
+  </div>
+
+  <div class="guide-modal" id="guide-modal" onclick="if(event.target===this) closeGuide()">
+    <div class="guide-sheet">
+      <div class="guide-head">
+        <h2 id="guide-modal-title" style="margin:0; font-size:1.15rem;"></h2>
+        <button class="close-btn" onclick="closeGuide()">✕</button>
+      </div>
+      <div id="guide-modal-body"></div>
+      <div style="text-align:right; margin-top:12px;">
+        <button class="duo-btn" onclick="closeGuide()" id="btn-guide-close">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // 1. 题库：Groep 7 动词专项 — 't Kofschip X & Verleden Tijd
+    // =====================================================
+    const QUESTIONS = [
+      // --- LEVEL 1: 't Kofschip X Basis (-te vs -de) ---
+      { id: "k1", group: "k1",
+        promptNl: "Welke medeklinkers zitten er in 't kofschip x (of 't ex-kofschip)?",
+        promptZh: "'t kofschip x 里包含哪几个关键辅音字母？",
+        choices: [
+          { label: "t, k, f, s, ch, p, x", wrongNl: "", wrongZh: "" },
+          { label: "t, k, v, z, ch, p, x", wrongNl: "Let op! 'v' en 'z' zitten NIET in 't kofschip x (wel 'f' en 's')!", wrongZh: "注意！v 和 z 不在 't kofschip x 里（是 f 和 s）！" },
+          { label: "d, g, b, m, n, l, r", wrongNl: "Die letters zitten niet in 't kofschip x; ze krijgen -de(n)!", wrongZh: "这些字母不在口诀里，它们过去时加 -de(n)。" }
+        ], answer: "t, k, f, s, ch, p, x",
+        ruleNl: "De medeklinkers in 't kofschip x zijn: t, k, f, s, ch, p, x (+ c/sh in leenwoorden). Zit de laatste letter ná '-en' erin? Dan + te(n)!",
+        ruleZh: "'t kofschip x 的辅音字母是 t, k, f, s, ch, p, x。去掉 -en 后最后一个字母在里面就加 -te(n)！" },
+
+      { id: "k2", group: "k1",
+        promptNl: "werken -> Gisteren ______ ik hard aan mijn werkstuk.",
+        promptZh: "werken（工作）-> 昨天我努力做我的报告。（过去时）",
+        choices: [
+          { label: "werkte", wrongNl: "", wrongZh: "" },
+          { label: "werkde", wrongNl: "Haal '-en' van 'werken' af -> werk (eindigt op k). 'k' zit in 't kofschip x -> + te!", wrongZh: "werken 去掉 -en 是 werk，末尾 k 在 't kofschip x 里，所以加 -te（werkte）！" },
+          { label: "werkten", wrongNl: "Het onderwerp is 'ik' (enkelvoud), dus geen -n aan het eind.", wrongZh: "主语是 ik（单数），不加 -n。" }
+        ], answer: "werkte",
+        ruleNl: "werk-en -> k zit in 't kofschip x -> werk + te = werkte.",
+        ruleZh: "werk-en -> k 在口诀里 -> werkte。" },
+
+      { id: "k3", group: "k1",
+        promptNl: "spelen -> Vroeger ______ wij elke dag buiten.",
+        promptZh: "spelen（玩）-> 以前我们每天都在外面玩。",
+        choices: [
+          { label: "speelden", wrongNl: "", wrongZh: "" },
+          { label: "speelten", wrongNl: "speel-en -> l zit NIET in 't kofschip x -> speelden!", wrongZh: "speel-en 末尾是 l，不在 't kofschip x 里，所以用 -den（speelden）！" },
+          { label: "spelden", wrongNl: "De lange klank 'ee' blijft in de verleden tijd: ik speel -> speelden.", wrongZh: "长元音 ee 保留：speelden（spelden 是 spellen 拼写的过去时）。" }
+        ], answer: "speelden",
+        ruleNl: "spel-en -> l zit NIET in 't kofschip x -> ik-vorm 'speel' + den = speelden.",
+        ruleZh: "l 不在口诀里，且保留长音 ee -> speelden。" },
+
+      { id: "k4", group: "k1",
+        promptNl: "blaffen -> De hond ______ heel hard toen de bel ging.",
+        promptZh: "blaffen（狗叫）-> 门铃响时狗大声叫起来。",
+        choices: [
+          { label: "blafte", wrongNl: "", wrongZh: "" },
+          { label: "blafde", wrongNl: "blaff-en -> eindigt op f! 'f' zit in 't kofschip x -> blafte!", wrongZh: "blaff-en 末尾是 f，在 't kofschip x 里，要用 -te（blafte）！" },
+          { label: "blaffte", wrongNl: "In het Nederlands schrijf je nooit dubbele f aan het eind van een stam -> 1 f: blafte.", wrongZh: "词干末尾不写双 ff，只写一个 f：blafte。" }
+        ], answer: "blafte",
+        ruleNl: "blaff-en -> f zit in 't kofschip x -> ik-vorm 'blaf' + te = blafte.",
+        ruleZh: "f 在口诀里 -> 词干 blaf + te = blafte。" },
+
+      { id: "k5", group: "k1",
+        promptNl: "faxen -> De dokter ______ het recept naar de apotheek.",
+        promptZh: "faxen（传真）-> 医生把处方传真给了药店。（注意字母 x！）",
+        choices: [
+          { label: "faxte", wrongNl: "", wrongZh: "" },
+          { label: "faxde", wrongNl: "Daarom zit de 'x' in 't kofschip x! fax-en -> x -> faxte!", wrongZh: "这就是为什么口诀里有 x！fax-en 末尾是 x，在 't kofschip x 里 -> faxte！" },
+          { label: "fakste", wrongNl: "Je schrijft gewoon de 'x' van faxen -> faxte.", wrongZh: "保留原字母 x：faxte。" }
+        ], answer: "faxte",
+        ruleNl: "fax-en -> x zit in 't kofschip x -> fax + te = faxte!",
+        ruleZh: "x 在 't kofschip x 里，所以加 -te：faxte！" },
+
+      { id: "k6", group: "k1",
+        promptNl: "bellen -> Oma ______ mij gisterenavond op.",
+        promptZh: "bellen（打电话）-> 奶奶昨晚给我打了电话。",
+        choices: [
+          { label: "belde", wrongNl: "", wrongZh: "" },
+          { label: "belte", wrongNl: "bell-en -> l zit NIET in 't kofschip x -> belde!", wrongZh: "l 不在 't kofschip x 里，用 -de（belde）！" },
+          { label: "bellde", wrongNl: "Stam heeft maar één l -> bel + de = belde.", wrongZh: "词干只写一个 l：belde。" }
+        ], answer: "belde",
+        ruleNl: "bell-en -> l zit niet in 't kofschip x -> ik-vorm 'bel' + de = belde.",
+        ruleZh: "l 不在口诀里 -> belde。" },
+
+      { id: "k7", group: "k1",
+        promptNl: "fietsen -> Ernst ______ vorige week naar school.",
+        promptZh: "fietsen（骑车）-> Ernst 上周骑车去学校。",
+        choices: [
+          { label: "fietste", wrongNl: "", wrongZh: "" },
+          { label: "fietsde", wrongNl: "fiets-en -> s zit in 't kofschip x -> fietste!", wrongZh: "fiets-en 末尾是 s，在 't kofschip x 里 -> fietste！" }
+        ], answer: "fietste",
+        ruleNl: "fiets-en -> s zit in 't kofschip x -> fietste.",
+        ruleZh: "s 在口诀里 -> fietste。" },
+
+      { id: "k8", group: "k1",
+        promptNl: "mixen -> De kok ______ de eieren met de melk.",
+        promptZh: "mixen（搅拌）-> 厨师把鸡蛋和牛奶搅拌在一起。",
+        choices: [
+          { label: "mixte", wrongNl: "", wrongZh: "" },
+          { label: "mixde", wrongNl: "mix-en -> x zit in 't kofschip x -> mixte!", wrongZh: "x 在 't kofschip x 里 -> mixte！" }
+        ], answer: "mixte",
+        ruleNl: "mix-en -> x zit in 't kofschip x -> mixte.",
+        ruleZh: "x 在口诀里 -> mixte。" },
+
+      // --- LEVEL 2: De v/z-valstrik! (Groep 7 #1 Trap) ---
+      { id: "v1", group: "vz",
+        promptNl: "reizen -> Vorig jaar ______ wij naar Frankrijk. (Pas op de valstrik!)",
+        promptZh: "reizen（旅行）-> 去年我们去法国旅行。（小心 v/z 陷阱！）",
+        choices: [
+          { label: "reisden", wrongNl: "", wrongZh: "" },
+          { label: "reisten", wrongNl: "VALSTRIK! Kijk naar het hele werkwoord minus '-en': reiz-en! De 'z' zit NIET in 't kofschip x -> reisden!", wrongZh: "经典大陷阱！不能看 ik reis 的 s！要看原形去 -en 后的 reiz-：z 不在口诀里，所以是 reisden！" },
+          { label: "reizden", wrongNl: "De klank is goed (-den), maar in de ik-vorm schrijf je een s: reis + den = reisden!", wrongZh: "读音对了，但词干拼写里 z 要变回 s：reis + den = reisden！" }
+        ], answer: "reisden",
+        ruleNl: "Stap 1: reiz-en -> z (niet in 't kofschip x -> -den). Stap 2: ik-vorm 'reis' + den = reisden!",
+        ruleZh: "两步走：1. 去 -en 看 reiz- 的 z（不在口诀里 -> 用 -den）；2. 用 ik 形式 reis + den = reisden！" },
+
+      { id: "v2", group: "vz",
+        promptNl: "verhuizen -> Vorige maand ______ onze buren naar Utrecht.",
+        promptZh: "verhuizen（搬家）-> 上个月我们的邻居搬去了乌得勒支。",
+        choices: [
+          { label: "verhuisden", wrongNl: "", wrongZh: "" },
+          { label: "verhuisten", wrongNl: "Kijk naar verhuiz-en -> 'z' zit NIET in 't kofschip x -> verhuisden!", wrongZh: "看 verhuiz-en 的 z！z 不在 't kofschip x 里，所以用 -den：verhuisden！" },
+          { label: "verhuizden", wrongNl: "Een Nederlandse lettergreep eindigt nooit op 'z': ik verhuis + den = verhuisden.", wrongZh: "词干结尾不写 z，写成 verhuis + den = verhuisden。" }
+        ], answer: "verhuisden",
+        ruleNl: "verhuiz-en -> z -> niet in 't kofschip x -> verhuis + den = verhuisden!",
+        ruleZh: "verhuiz-en -> z 不在口诀里 -> verhuisden！" },
+
+      { id: "v3", group: "vz",
+        promptNl: "beloven -> Hij ______ dat hij zijn kamer zou opruimen.",
+        promptZh: "beloven（承诺）-> 他承诺会整理自己的房间。",
+        choices: [
+          { label: "beloofde", wrongNl: "", wrongZh: "" },
+          { label: "beloofte", wrongNl: "VALSTRIK! belov-en -> 'v' zit NIET in 't kofschip x! Kijk niet naar 'ik beloof'!", wrongZh: "陷阱！不能看 ik beloof 的 f！要看原形去 -en 后的 belov-：v 不在口诀里，用 -de -> beloofde！" },
+          { label: "belovde", wrongNl: "De ik-vorm is 'beloof' (lange oo + f), en dan + de = beloofde.", wrongZh: "要用 ik 的形式 beloof（长音 oo + f）再加 -de -> beloofde！" }
+        ], answer: "beloofde",
+        ruleNl: "belov-en -> v (niet in 't kofschip x -> -de). Ik-vorm 'beloof' + de = beloofde!",
+        ruleZh: "belov-en 的 v 不在口诀里 -> beloof + de = beloofde！" },
+
+      { id: "v4", group: "vz",
+        promptNl: "leven -> In de middeleeuwen ______ ridders en monniken.",
+        promptZh: "leven（生活）-> 中世纪时生活着骑士和修道士。",
+        choices: [
+          { label: "leefden", wrongNl: "", wrongZh: "" },
+          { label: "leeften", wrongNl: "lev-en -> v zit NIET in 't kofschip x -> leefden!", wrongZh: "lev-en 的 v 不在口诀里 -> leefden！" },
+          { label: "levden", wrongNl: "Ik-vorm = 'leef', dus leef + den = leefden.", wrongZh: "ik 形式是 leef -> leef + den = leefden。" }
+        ], answer: "leefden",
+        ruleNl: "lev-en -> v -> niet in 't kofschip x -> leef + den = leefden.",
+        ruleZh: "lev-en 的 v 不在口诀里 -> leefden。" },
+
+      { id: "v5", group: "vz",
+        promptNl: "glimlachen -> De juf ______ toen ze het goede antwoord hoorde.",
+        promptZh: "glimlachen（微笑）-> 老师听到正确答案时微笑了。（注意 ch！）",
+        choices: [
+          { label: "glimlachte", wrongNl: "", wrongZh: "" },
+          { label: "glimlachde", wrongNl: "glimlach-en -> eindigt op 'ch'! De 'ch' zit WEL in 't kofschip x -> glimlachte!", wrongZh: "glimlach-en 末尾是 ch（在 't kofschip x 里！），所以用 -te：glimlachte！" }
+        ], answer: "glimlachte",
+        ruleNl: "'ch' telt als één klank en zit in 't kofschip x -> glimlachte!",
+        ruleZh: "ch 是一个整体辅音且在 't kofschip x 里 -> glimlachte！" },
+
+      { id: "v6", group: "vz",
+        promptNl: "coachen -> De trainer ______ ons elftal tijdens de wedstrijd.",
+        promptZh: "coachen（指导/执教）-> 教练在比赛期间指导了我们队。（英语借词！）",
+        choices: [
+          { label: "coachte", wrongNl: "", wrongZh: "" },
+          { label: "coachde", wrongNl: "coach-en -> 'ch' zit in 't kofschip x -> coachte!", wrongZh: "coach-en 末尾是 ch，在 't kofschip x 里 -> coachte！" }
+        ], answer: "coachte",
+        ruleNl: "Ook bij Engelse werkwoorden in het Nederlands geldt 't kofschip x: coach-en -> coachte.",
+        ruleZh: "英语借词同样适用 't kofschip x：coach-en -> coachte。" },
+
+      { id: "v7", group: "vz",
+        promptNl: "niezen -> Ernst ______ drie keer achter elkaar.",
+        promptZh: "niezen（打喷嚏）-> Ernst 连打了三个喷嚏。",
+        choices: [
+          { label: "niesde", wrongNl: "", wrongZh: "" },
+          { label: "nieste", wrongNl: "niez-en -> z zit NIET in 't kofschip x -> nies + de = niesde!", wrongZh: "niez-en 的 z 不在口诀里 -> nies + de = niesde！" }
+        ], answer: "niesde",
+        ruleNl: "niez-en -> z -> niet in 't kofschip x -> niesde!",
+        ruleZh: "niez-en 的 z 不在口诀里 -> niesde！" },
+
+      // --- LEVEL 3: Dubbele tt & dd! ---
+      { id: "dt1", group: "dt",
+        promptNl: "wachten -> Wij ______ gisteren tien minuten op de bus.",
+        promptZh: "wachten（等待）-> 昨天我们等了十分钟公交车。（注意单双 t！）",
+        choices: [
+          { label: "wachtten", wrongNl: "", wrongZh: "" },
+          { label: "wachten", wrongNl: "'wachten' is tegenwoordige tijd! In de verleden tijd: stam 'wacht' + ten = wachtten (dubbele tt!).", wrongZh: "wachten 是现在时！过去时要把词干 wacht 加上 -ten，变成双 tt：wachtten！" },
+          { label: "wachtden", wrongNl: "wacht-en -> eindigt op t (zit in 't kofschip x), dus + ten -> wachtten!", wrongZh: "t 在口诀里，要加 -ten，不是 -den！" }
+        ], answer: "wachtten",
+        ruleNl: "Stam 'wacht' + ten = wachtten (met dubbele tt hoor je niet, maar schrijf je wel!).",
+        ruleZh: "词干 wacht + ten = wachtten（双 tt 读音虽和单 t 一样，但拼写必须写两个 tt！）。" },
+
+      { id: "dt2", group: "dt",
+        promptNl: "antwoorden -> De leerling ______ meteen op de vraag.",
+        promptZh: "antwoorden（回答）-> 学生立刻回答了问题。（注意单双 d！）",
+        choices: [
+          { label: "antwoordde", wrongNl: "", wrongZh: "" },
+          { label: "antwoorde", wrongNl: "Stam 'antwoord' + de = antwoordde (dubbele dd!). Met één d staat het fout!", wrongZh: "漏了一个 d！词干 antwoord + de = antwoordde（双 dd）！" },
+          { label: "antwoordte", wrongNl: "antwoord-en -> d zit NIET in 't kofschip x -> + de!", wrongZh: "d 不在 't kofschip x 里，要加 -de，不是 -te！" }
+        ], answer: "antwoordde",
+        ruleNl: "Stam 'antwoord' + de = antwoordde (2 d's!).",
+        ruleZh: "词干 antwoord + de = antwoordde（两个 d）！" },
+
+      { id: "dt3", group: "dt",
+        promptNl: "praten -> Vroeger ______ opa heel veel over zijn jeugd.",
+        promptZh: "praten（谈话）-> 以前爷爷经常聊起他的童年。",
+        choices: [
+          { label: "praatte", wrongNl: "", wrongZh: "" },
+          { label: "prate", wrongNl: "Ik-vorm = 'praat' (lange aa + t). Daarachter komt + te = praatte!", wrongZh: "词干是 praat（长音 aa + t），再加上 -te = praatte！" },
+          { label: "praadde", wrongNl: "prat-en -> t zit in 't kofschip x -> + te = praatte!", wrongZh: "t 在口诀里，加 -te，不是 -de！" }
+        ], answer: "praatte",
+        ruleNl: "prat-en -> t -> ik-vorm 'praat' + te = praatte.",
+        ruleZh: "prat-en -> praat + te = praatte。" },
+
+      { id: "dt4", group: "dt",
+        promptNl: "raden -> Ik ______ het juiste getal in één keer!",
+        promptZh: "raden（猜）-> 我一次就猜中了正确的数字！",
+        choices: [
+          { label: "raadde", wrongNl: "", wrongZh: "" },
+          { label: "rade", wrongNl: "Ik-vorm = 'raad' (lange aa + d). Daarachter + de = raadde!", wrongZh: "词干是 raad，加上 -de 必须双写 dd：raadde！" },
+          { label: "raatte", wrongNl: "rad-en -> d zit niet in 't kofschip x -> raadde.", wrongZh: "d 不在口诀里，用 -de：raadde。" }
+        ], answer: "raadde",
+        ruleNl: "rad-en -> d -> ik-vorm 'raad' + de = raadde!",
+        ruleZh: "rad-en -> raad + de = raadde！" },
+
+      { id: "dt5", group: "dt",
+        promptNl: "redden -> De brandweer ______ de kat uit de boom.",
+        promptZh: "redden（营救）-> 消防员把猫从树上救了下来。",
+        choices: [
+          { label: "redde", wrongNl: "", wrongZh: "" },
+          { label: "rede", wrongNl: "Stam 'red' + de = redde (dubbele dd!).", wrongZh: "词干 red + de = redde（双 dd）！" },
+          { label: "reddde", wrongNl: "De stam is 'red' (1 d) + de = 2 d's ('redde'), nooit 3 d's!", wrongZh: "词干只有 1 个 d（red），加 de 一共 2 个 d，绝不会写 3 个 d！" }
+        ], answer: "redde",
+        ruleNl: "redd-en -> stam 'red' + de = redde (nooit 3 d's!).",
+        ruleZh: "词干 red + de = redde（2 个 d，绝不写 3 个）。" },
+
+      { id: "dt6", group: "dt",
+        promptNl: "zetten -> Toen ______ ik mijn tas op tafel.",
+        promptZh: "zetten（放）-> 那时我把书包放在桌子上。",
+        choices: [
+          { label: "zette", wrongNl: "", wrongZh: "" },
+          { label: "zettte", wrongNl: "Stam is 'zet' (1 t) + te = zette (2 t's, nooit 3 t's!).", wrongZh: "词干是 zet（1 个 t）+ te = zette（2 个 t，绝不写 3 个）！" },
+          { label: "zete", wrongNl: "In 'zette' hoor je korte 'e' -> dubbele tt!", wrongZh: "短元音 e 后面要双写 tt：zette！" }
+        ], answer: "zette",
+        ruleNl: "zett-en -> stam 'zet' + te = zette.",
+        ruleZh: "zett-en -> 词干 zet + te = zette。" },
+
+      { id: "dt7", group: "dt",
+        promptNl: "verbranden -> De papieren ______ helemaal in het vuur.",
+        promptZh: "verbranden（烧毁）-> 纸张在火里全烧光了。",
+        choices: [
+          { label: "verbrandden", wrongNl: "", wrongZh: "" },
+          { label: "verbranden", wrongNl: "'verbranden' is tegenwoordige tijd; verleden tijd = stam 'verbrand' + den = verbrandden!", wrongZh: "verbranden 是现在时！过去时复数要写成 verbrandden（双 dd）！" },
+          { label: "verbrandten", wrongNl: "verbrand-en -> d zit niet in 't kofschip x -> + den!", wrongZh: "d 不在口诀里，加 -den！" }
+        ], answer: "verbrandden",
+        ruleNl: "Stam 'verbrand' + den = verbrandden!",
+        ruleZh: "词干 verbrand + den = verbrandden！" },
+
+      // --- LEVEL 4: Enkelvoud/Meervoud & Tijd herkennen ---
+      { id: "em1", group: "em",
+        promptNl: "Kies de juiste tijd & vorm: 'Vorige week ______ alle kinderen een mooi gedicht.' (maken)",
+        promptZh: "根据时间词选择正确的时态与单复数：“上周所有孩子都写了一首漂亮的诗。”",
+        choices: [
+          { label: "maakten", wrongNl: "", wrongZh: "" },
+          { label: "maken", wrongNl: "'Vorige week' = verleden tijd! Dus 'maakten', niet 'maken'.", wrongZh: "vorige week（上周）表示过去时，不能用现在时 maken！" },
+          { label: "maakte", wrongNl: "'Alle kinderen' is meervoud -> maakten (met -n).", wrongZh: "主语 alle kinderen 是复数，必须加 -n：maakten！" },
+          { label: "maakden", wrongNl: "mak-en -> k zit in 't kofschip x -> maakten!", wrongZh: "k 在 't kofschip x 里，用 -ten！" }
+        ], answer: "maakten",
+        ruleNl: "Vorige week (verleden tijd) + alle kinderen (meervoud) + mak-en (k) -> maakten!",
+        ruleZh: "上周（过去时）+ 复数主语 + k 在口诀里 -> maakten！" },
+
+      { id: "em2", group: "em",
+        promptNl: "Kies de juiste vorm: 'Gisteren ______ mijn zus haar fiets schoon.' (poetsen)",
+        promptZh: "“昨天我姐姐把她的自行车擦干净了。”（poetsen）",
+        choices: [
+          { label: "poetste", wrongNl: "", wrongZh: "" },
+          { label: "poetsten", wrongNl: "'Mijn zus' is enkelvoud (zij), dus zonder -n -> poetste.", wrongZh: "mijn zus 是单数，不加 -n！" },
+          { label: "poetsde", wrongNl: "poets-en -> s zit in 't kofschip x -> poetste.", wrongZh: "s 在口诀里，用 -te：poetste。" }
+        ], answer: "poetste",
+        ruleNl: "poets-en -> s -> poetste (enkelvoud).",
+        ruleZh: "poets-en -> s 在口诀里 -> poetste。" },
+
+      { id: "em3", group: "em",
+        promptNl: "In welke zin staat een werkwoord in de VERLEDEN TIJD?",
+        promptZh: "下面哪句话里的动词是【过去时】？",
+        choices: [
+          { label: "De jongens hoorden een raar geluid in de grot.", wrongNl: "", wrongZh: "" },
+          { label: "De jongens horen een raar geluid in de grot.", wrongNl: "'horen' is tegenwoordige tijd (nu); 'hoorden' is verleden tijd!", wrongZh: "horen 是现在时，hoorden 才是过去时！" },
+          { label: "De jongens zullen een raar geluid horen.", wrongNl: "'zullen ... horen' is toekomende tijd.", wrongZh: "zullen horen 是将来时。" }
+        ], answer: "De jongens hoorden een raar geluid in de grot.",
+        ruleNl: "hoor-en -> r niet in 't kofschip x -> hoorden (verleden tijd).",
+        ruleZh: "hoorden（词干+den）是过去时。" },
+
+      { id: "em4", group: "em",
+        promptNl: "spellen -> 'De juf ______ het moeilijke woord op het bord.'",
+        promptZh: "spellen（拼写）-> 老师把那个难词拼写在黑板上。（过去时）",
+        choices: [
+          { label: "spelde", wrongNl: "", wrongZh: "" },
+          { label: "spelte", wrongNl: "spell-en -> l zit niet in 't kofschip x -> spelde!", wrongZh: "l 不在口诀里，用 -de：spelde。" },
+          { label: "speelde", wrongNl: "Let op! 'speelde' komt van 'spelen' (玩), 'spelde' komt van 'spellen' (拼写)!", wrongZh: "注意区分：speelde 来自 spelen（玩），spelde 来自 spellen（拼写）！" }
+        ], answer: "spelde",
+        ruleNl: "spellen (korte e -> l) -> ik spel + de = spelde.",
+        ruleZh: "spellen -> spelde。" },
+
+      // --- LEVEL 5: Voltooid Deelwoord (VD: -d of -t + geen ge-) ---
+      { id: "vd1", group: "vd",
+        promptNl: "Voltooid deelwoord (wachten): 'Ik heb tien minuten op je ______.'",
+        promptZh: "现在完成时（过去分词）：我等了你十分钟。（注意词尾有没有双 tt！）",
+        choices: [
+          { label: "gewacht", wrongNl: "", wrongZh: "" },
+          { label: "gewachtt", wrongNl: "Een voltooid deelwoord eindigt NOOIT op 'tt' of 'dd'! Omdat 'wacht' al een 't' heeft, schrijf je gewoon 'gewacht'.", wrongZh: "经典规则：过去分词词尾绝不双写 tt 或 dd！因为 wacht 本身已有 t，所以写 gewacht！" },
+          { label: "gewachd", wrongNl: "wacht-en -> t zit in 't kofschip x -> eindigt op t: gewacht.", wrongZh: "t 在口诀里，结尾是 t：gewacht。" }
+        ], answer: "gewacht",
+        ruleNl: "Nooit -tt of -dd aan het eind van een voltooid deelwoord! Stam 'wacht' -> gewacht.",
+        ruleZh: "过去分词末尾绝不写 tt 或 dd：gewacht！" },
+
+      { id: "vd2", group: "vd",
+        promptNl: "Voltooid deelwoord (verhuizen): 'Zij zijn vorig jaar naar Delft ______.'",
+        promptZh: "过去分词（verhuizen）：他们去年搬去了代尔夫特。",
+        choices: [
+          { label: "verhuisd", wrongNl: "", wrongZh: "" },
+          { label: "geverhuisd", wrongNl: "Werkwoorden met be-, er-, ge-, her-, ont-, ver- krijgen NOOIT 'ge-' ervoor!", wrongZh: "以 be-, er-, ge-, her-, ont-, ver- 开头的动词，过去分词前面绝对不加 ge-！" },
+          { label: "verhuist", wrongNl: "verhuiz-en -> z zit NIET in 't kofschip x -> eindigt op een d: verhuisd!", wrongZh: "verhuiz-en 的 z 不在口诀里，过去分词结尾用 d：verhuisd！" }
+        ], answer: "verhuisd",
+        ruleNl: "1. Begint met 'ver-' -> geen 'ge-'! 2. verhuiz-en -> z -> niet in 't kofschip x -> -d: verhuisd!",
+        ruleZh: "1. ver- 开头不加 ge-；2. verhuiz-en 的 z 不在口诀里 -> d 结尾：verhuisd！" },
+
+      { id: "vd3", group: "vd",
+        promptNl: "Voltooid deelwoord (ontdekken): 'De wetenschapper heeft iets nieuws ______.'",
+        promptZh: "过去分词（ontdekken 发现）：科学家发现了新东西。",
+        choices: [
+          { label: "ontdekt", wrongNl: "", wrongZh: "" },
+          { label: "geontdekt", wrongNl: "Begint met 'ont-' -> NOOIT 'ge-' ervoor!", wrongZh: "ont- 开头不加 ge-！" },
+          { label: "ontdekd", wrongNl: "ontdekk-en -> k zit in 't kofschip x -> eindigt op t: ontdekt!", wrongZh: "k 在 't kofschip x 里，结尾是 t：ontdekt！" }
+        ], answer: "ontdekt",
+        ruleNl: "ont- (geen ge-) + ontdekk-en (k -> t) = ontdekt.",
+        ruleZh: "ont- 不加 ge-，k 在口诀里结尾加 t -> ontdekt。" },
+
+      { id: "vd4", group: "vd",
+        promptNl: "Voltooid deelwoord (antwoorden): 'Heb jij die vraag al ______?'",
+        promptZh: "过去分词（antwoorden）：你已经回答那个问题了吗？",
+        choices: [
+          { label: "beantwoord", wrongNl: "", wrongZh: "" },
+          { label: "geantwoord", wrongNl: "Let op: 'beantwoorden' is 'be-' (zonder ge-); maar zelfs bij 'antwoorden' -> 'geantwoord' is ook zonder -dd! Wacht: hier staat het juiste antwoord zonder dd: beantwoord / geantwoord.", wrongZh: "注意这里选项是 beantwoord（be- 开头不加 ge-，且末尾只有一个 d）。" },
+          { label: "geantwoordd", wrongNl: "Nooit -dd aan het eind van een voltooid deelwoord!", wrongZh: "过去分词末尾绝不写两个 dd！" },
+          { label: "geantwoort", wrongNl: "antwoord-en -> d zit niet in 't kofschip x -> eindigt op d.", wrongZh: "d 不在口诀里，结尾必须是 d。" }
+        ], answer: "beantwoord",
+        ruleNl: "Geen 'ge-' bij 'be-', en nooit -dd aan het eind van een voltooid deelwoord!",
+        ruleZh: "be- 开头不加 ge-，且过去分词末尾绝不双写 dd！" },
+
+      { id: "vd5", group: "vd",
+        promptNl: "Voltooid deelwoord (reizen): 'We hebben door heel Europa ______.'",
+        promptZh: "过去分词（reizen）：我们游历了全欧洲。",
+        choices: [
+          { label: "gereisd", wrongNl: "", wrongZh: "" },
+          { label: "gereist", wrongNl: "reiz-en -> z zit NIET in 't kofschip x -> gereisd (met een d)!", wrongZh: "reiz-en 的 z 不在口诀里，过去分词结尾用 d：gereisd！" }
+        ], answer: "gereisd",
+        ruleNl: "reiz-en -> z -> niet in 't kofschip x -> gereisd.",
+        ruleZh: "reiz-en 的 z 不在口诀里 -> gereisd。" },
+
+      { id: "vd6", group: "vd",
+        promptNl: "Voltooid deelwoord (beloven): 'Hij heeft het plechtig ______.'",
+        promptZh: "过去分词（beloven）：他郑重承诺过了。",
+        choices: [
+          { label: "beloofd", wrongNl: "", wrongZh: "" },
+          { label: "gebeloofd", wrongNl: "Begint met 'be-' -> geen 'ge-'!", wrongZh: "be- 开头不加 ge-！" },
+          { label: "belooft", wrongNl: "belov-en -> v zit NIET in 't kofschip x -> beloofd (met een d)!", wrongZh: "belov-en 的 v 不在口诀里，结尾用 d：beloofd！" }
+        ], answer: "beloofd",
+        ruleNl: "be- (geen ge-) + belov-en (v -> d) = beloofd!",
+        ruleZh: "be- 不加 ge-，v 不在口诀里 -> beloofd！" },
+
+      // --- LEVEL 6: Sterke Werkwoorden (强动词：元音变化，不用 't kofschip!) ---
+      { id: "st1", group: "st",
+        promptNl: "worden -> 'Vroeger ______ een jongen op zijn 20e ridder.' (Pas op -dt!)",
+        promptZh: "worden（成为，强动词）-> 以前男孩20岁时成为骑士。（注意过去时拼写！）",
+        choices: [
+          { label: "werd", wrongNl: "", wrongZh: "" },
+          { label: "werdt", wrongNl: "FOUT! In de verleden tijd krijgt 'hij' bij een sterk werkwoord NOOIT een -t -> alleen 'werd'!", wrongZh: "超级大陷阱！强动词过去时第三人称单数（hij/een jongen）绝对不加 -t！只写 werd！" },
+          { label: "wordde", wrongNl: "'worden' is een sterk werkwoord (klankverandering: word -> werd), niet met 't kofschip!", wrongZh: "worden 是强动词（元音变化），不套用 't kofschip！" }
+        ], answer: "werd",
+        ruleNl: "Sterk werkwoord: worden -> werd / werden (hij werd: NOOIT -dt!).",
+        ruleZh: "强动词 worden 过去时是 werd / werden，绝对不写 werdt！" },
+
+      { id: "st2", group: "st",
+        promptNl: "schrijven -> 'De monniken ______ de boeken met een ganzenveer over.'",
+        promptZh: "schrijven（写，强动词）-> 修道士们用鹅毛笔抄写书籍。",
+        choices: [
+          { label: "schreven", wrongNl: "", wrongZh: "" },
+          { label: "schrijfden", wrongNl: "'schrijven' is sterk! De klank verandert: schrijven -> schreef / schreven.", wrongZh: "schrijven 是强动词，变音为 schreef / schreven！" },
+          { label: "schreeften", wrongNl: "Sterke werkwoorden krijgen nooit -te(n)!", wrongZh: "强动词过去时不用 -te(n)！" }
+        ], answer: "schreven",
+        ruleNl: "ij -> ee: schrijven -> schreef / schreven!",
+        ruleZh: "强动词元音变化 ij -> ee：schreef / schreven。" },
+
+      { id: "st3", group: "st",
+        promptNl: "lopen -> 'Stapje voor stapje ______ wij terug naar de ingang.'",
+        promptZh: "lopen（走，强动词）-> 我们一步一步走回入口。",
+        choices: [
+          { label: "liepen", wrongNl: "", wrongZh: "" },
+          { label: "loopte", wrongNl: "'lopen' is een sterk werkwoord -> liep / liepen!", wrongZh: "lopen 是强动词 -> liep / liepen！" },
+          { label: "liepten", wrongNl: "Sterke werkwoorden krijgen geen -ten!", wrongZh: "强动词不加 -ten！" }
+        ], answer: "liepen",
+        ruleNl: "lopen -> liep / liepen.",
+        ruleZh: "lopen 的过去时是 liep / liepen。" },
+
+      { id: "st4", group: "st",
+        promptNl: "vinden -> 'De mensen ______ de sjamaan edelmoedig.'",
+        promptZh: "vinden（认为/觉得，强动词）-> 人们觉得萨满很高尚。",
+        choices: [
+          { label: "vonden", wrongNl: "", wrongZh: "" },
+          { label: "vindden", wrongNl: "'vinden' is sterk -> vond / vonden!", wrongZh: "vinden 是强动词 -> vond / vonden！" },
+          { label: "vondten", wrongNl: "Nooit -ten achter een sterk werkwoord!", wrongZh: "强动词后不加 -ten！" }
+        ], answer: "vonden",
+        ruleNl: "vinden -> vond / vonden.",
+        ruleZh: "vinden -> vond / vonden。" },
+
+      { id: "st5", group: "st",
+        promptNl: "komen -> 'Toen ______ mijn vriend Joost opeens met een goed idee.'",
+        promptZh: "komen（来，强动词）-> 那时我的朋友 Joost 突然想出一个好主意。",
+        choices: [
+          { label: "kwam", wrongNl: "", wrongZh: "" },
+          { label: "komde", wrongNl: "'komen' is een sterk werkwoord -> kwam / kwamen!", wrongZh: "komen 是强动词 -> kwam / kwamen！" }
+        ], answer: "kwam",
+        ruleNl: "komen -> kwam / kwamen.",
+        ruleZh: "komen -> kwam / kwamen。" },
+
+      { id: "st6", group: "st",
+        promptNl: "lezen -> 'Gisteren ______ Ernst een heel spannend boek.'",
+        promptZh: "lezen（读，强动词）-> 昨天 Ernst 读了一本很刺激的书。",
+        choices: [
+          { label: "las", wrongNl: "", wrongZh: "" },
+          { label: "leesde", wrongNl: "'lezen' is een sterk werkwoord -> las / lazen!", wrongZh: "lezen 是强动词 -> las / lazen！" },
+          { label: "last", wrongNl: "Hij las (NOOIT -t bij sterke werkwoorden in de verleden tijd!).", wrongZh: "强动词过去时单数不加 -t：只写 las！" }
+        ], answer: "las",
+        ruleNl: "lezen -> las / lazen.",
+        ruleZh: "lezen -> las / lazen。" },
+
+      // --- LEVEL 7: Foutensporen (弱动词 vs 强动词 + 综合排错) ---
+      { id: "fe1", group: "fe",
+        promptNl: "Welke zin is GOED gespeld in de verleden tijd?",
+        promptZh: "下面哪句话的过去时拼写【完全正确】？",
+        choices: [
+          { label: "Hij beloofde dat hij meteen antwoordde.", wrongNl: "", wrongZh: "" },
+          { label: "Hij beloofte dat hij meteen antwoorde.", wrongNl: "Twee fouten: belov-en (v) -> beloofde; antwoord-en -> antwoordde (dubbele dd!).", wrongZh: "两处错误：belov-en 用 -de（beloofde）；antwoorden 要双写 dd（antwoordde）！" },
+          { label: "Hij beloofde dat hij meteen antwoorde.", wrongNl: "'antwoordde' heeft 2 d's (stam 'antwoord' + de).", wrongZh: "antwoordde 少了一个 d！" }
+        ], answer: "Hij beloofde dat hij meteen antwoordde.",
+        ruleNl: "belov-en (v) -> beloofde; stam antwoord + de -> antwoordde.",
+        ruleZh: "beloofde + antwoordde 全部正确！" },
+
+      { id: "fe2", group: "fe",
+        promptNl: "Welke zin heeft een FOUT voltooid deelwoord?",
+        promptZh: "找出过去分词拼写有误的一句话：",
+        choices: [
+          { label: "De groep heeft drie dagen door België gereist.", wrongNl: "", wrongZh: "" },
+          { label: "Wij hebben het pakketje gisteren verstuurd.", wrongNl: "verstur-en -> r niet in 't kofschip x -> verstuurd (goed!).", wrongZh: "verstuurd 是正确的（r 不在口诀里）。" },
+          { label: "Ik heb het hele verhaal goed begrepen.", wrongNl: "begrepen (sterk) is helemaal goed.", wrongZh: "begrepen 是正确的强动词过去分词。" }
+        ], answer: "De groep heeft drie dagen door België gereist.",
+        ruleNl: "reiz-en -> z zit NIET in 't kofschip x -> het moet 'gereisd' (met een d) zijn!",
+        ruleZh: "reiz-en 的 z 不在 't kofschip x 里，必须写 gereisd（d 结尾），不是 gereist！" },
+
+      { id: "fe3", group: "fe",
+        promptNl: "Welke zin is FOUT?",
+        promptZh: "找出下列句子中动词拼写错误的一句：",
+        choices: [
+          { label: "De ridder werdt vorig jaar twintig jaar.", wrongNl: "", wrongZh: "" },
+          { label: "De trein had door een stroomstoring vertraging.", wrongNl: "'had' (hebben) is helemaal goed.", wrongZh: "had 完全正确。" },
+          { label: "Onze buren verhuisden vorige week.", wrongNl: "verhuiz-en (z) -> verhuisden is goed!", wrongZh: "verhuisden 完全正确！" }
+        ], answer: "De ridder werdt vorig jaar twintig jaar.",
+        ruleNl: "'werd' krijgt NOOIT een -t in de verleden tijd!",
+        ruleZh: "werd 在过去时中绝对不能加 -t（没有 werdt 这个词）！" },
+
+      { id: "fe4", group: "fe",
+        promptNl: "Welke zin is GOED?",
+        promptZh: "选出拼写完全正确的一句话：",
+        choices: [
+          { label: "De honden blaften terwijl wij op de bus wachtten.", wrongNl: "", wrongZh: "" },
+          { label: "De honden blafden terwijl wij op de bus wachten.", wrongNl: "blaff-en (f) -> blaften; wachten in verleden tijd -> wachtten (dubbele tt!).", wrongZh: "blaff-en 要用 -ten（blaften）；wachten 过去时要双 tt（wachtten）！" }
+        ], answer: "De honden blaften terwijl wij op de bus wachtten.",
+        ruleNl: "blaff-en (f) -> blaften; stam 'wacht' + ten -> wachtten!",
+        ruleZh: "blaften + wachtten 完全正确！" },
+
+      // --- LEVEL 8: Werkwoorden in verhalen (上下文语境) ---
+      { id: "ct1", group: "ct",
+        promptNl: "Kies de juiste verleden tijd: 'De leeuw ______ de verhalen en ______ de dieren voor zijn karretje.' (vertellen / spannen)",
+        promptZh: "故事语境填空（过去时）：狮子讲述故事，并把动物们当工具利用。",
+        choices: [
+          { label: "vertelde / spande", wrongNl: "", wrongZh: "" },
+          { label: "vertelte / spante", wrongNl: "vertell-en (l) en spann-en (n) zitten allebei NIET in 't kofschip x -> -de!", wrongZh: "l 和 n 都不在 't kofschip x 里，都要用 -de！" }
+        ], answer: "vertelde / spande",
+        ruleNl: "l en n zitten niet in 't kofschip x -> vertelde / spande.",
+        ruleZh: "l 和 n 不在口诀里 -> vertelde / spande。" },
+
+      { id: "ct2", group: "ct",
+        promptNl: "Kies de juiste verleden tijd: 'Toen het heel donker werd, ______ de jongens opgelucht toen ze buiten ______.' (zuchten / staan)",
+        promptZh: "故事语境填空：当男生们站到外面时，他们松了一口气（zuchten / staan）。",
+        choices: [
+          { label: "zuchtten / stonden", wrongNl: "", wrongZh: "" },
+          { label: "zuchten / staanden", wrongNl: "zucht-en (t) -> zuchtten (dubbele tt!); staan is sterk -> stonden!", wrongZh: "zucht-en 过去时要双 tt（zuchtten）；staan 是强动词，过去时是 stonden！" }
+        ], answer: "zuchtten / stonden",
+        ruleNl: "zucht + ten = zuchtten; staan (sterk) -> stonden!",
+        ruleZh: "zuchtten（双 tt）+ stonden（强动词）。" },
+
+      { id: "ct3", group: "ct",
+        promptNl: "Voltooid deelwoord in context: 'De aardbeving heeft veel huizen ______.' (beschadigen)",
+        promptZh: "新闻语境填空（过去分词）：地震损坏了许多房屋。（beschadigen）",
+        choices: [
+          { label: "beschadigd", wrongNl: "", wrongZh: "" },
+          { label: "gebeschadigd", wrongNl: "Begint met 'be-' -> nooit 'ge-'!", wrongZh: "be- 开头不加 ge-！" },
+          { label: "beschadigt", wrongNl: "beschadig-en -> g zit NIET in 't kofschip x -> eindigt op d: beschadigd!", wrongZh: "g 不在 't kofschip x 里，结尾用 d：beschadigd！" }
+        ], answer: "beschadigd",
+        ruleNl: "be- (geen ge-) + beschadig-en (g -> d) = beschadigd.",
+        ruleZh: "be- 不加 ge-，g 不在口诀里 -> beschadigd。" },
+
+      { id: "ct4", group: "ct",
+        promptNl: "Kies de juiste verleden tijd: 'Hij ______ elke dag drie keer en ______ heel goed.' (trainen / oefenen)",
+        promptZh: "语境填空（过去时）：他每天训练三次并且练习得很好。",
+        choices: [
+          { label: "trainde / oefende", wrongNl: "", wrongZh: "" },
+          { label: "trainte / oefente", wrongNl: "train-en (n) en oefen-en (n) zitten allebei niet in 't kofschip x -> -de!", wrongZh: "n 不在 't kofschip x 里，都用 -de！" }
+        ], answer: "trainde / oefende",
+        ruleNl: "train-en (n) -> trainde; oefen-en (n) -> oefende.",
+        ruleZh: "两个词去 -en 都以 n 结尾，用 -de。" },
+
+      { id: "ct5", group: "ct",
+        promptNl: "Voltooid deelwoord: 'Wie heeft de oplossing van het raadsel ______?' (raden)",
+        promptZh: "语境填空（过去分词）：谁猜出了谜语的答案？（raden）",
+        choices: [
+          { label: "geraden", wrongNl: "", wrongZh: "" },
+          { label: "geraad", wrongNl: "'raden' heeft als voltooid deelwoord 'geraden' (onregelmatig met -en, zoals gebakken/gelopen)!", wrongZh: "注意！raden 的过去分词是 geraden（-en 结尾）！" }
+        ], answer: "geraden",
+        ruleNl: "raden -> raadde (OVT), maar het voltooid deelwoord is 'geraden'!",
+        ruleZh: "注意特殊点：raden 过去时是 raadde，但过去分词是 geraden！" }
+    ];
+
+    const MATCH_PAIRS = [
+      { nl: "lopen", zh: "liep / liepen" },
+      { nl: "schrijven", zh: "schreef / schreven" },
+      { nl: "vinden", zh: "vond / vonden" },
+      { nl: "worden", zh: "werd / werden" },
+      { nl: "komen", zh: "kwam / kwamen" },
+      { nl: "lezen", zh: "las / lazen" },
+      { nl: "eten", zh: "at / aten" },
+      { nl: "kijken", zh: "keek / keken" }
+    ];
+
+    const SENTENCE_BUILDS = [
+      { id: "sb1", group: "em",
+        promptNl: "Bouw de zin (verleden tijd + inversie): 昨天我努力地骑车去学校。",
+        promptZh: "拼出过去时倒装句：",
+        tokens: ["Gisteren", "fietste", "ik", "snel", "naar", "school."],
+        answer: "Gisteren fietste ik snel naar school.",
+        ruleNl: "Tijd ('Gisteren') vooraan -> inversie ('fietste ik')!", ruleZh: "Gisteren 放句首，后面倒装 fietste ik！" },
+      { id: "sb2", group: "em",
+        promptNl: "Bouw de zin (v/z-valstrik): 去年我们搬去了乌得勒支。",
+        promptZh: "拼出带 verhuisden 的句子：",
+        tokens: ["Vorig", "jaar", "verhuisden", "wij", "naar", "Utrecht."],
+        answer: "Vorig jaar verhuisden wij naar Utrecht.",
+        ruleNl: "verhuiz-en (z) -> verhuisden, met inversie ('verhuisden wij')!", ruleZh: "verhuisden 倒装在 wij 前面！" },
+      { id: "sb3", group: "sb",
+        promptNl: "Bouw de zin (dubbele tt): 我们在车站等了十分钟。",
+        promptZh: "拼出双 tt 句子：",
+        tokens: ["Wij", "wachtten", "tien", "minuten", "op", "het", "station."],
+        answer: "Wij wachtten tien minuten op het station.",
+        ruleNl: "Stam 'wacht' + ten = wachtten!", ruleZh: "wachtten 双 tt 拼写！" },
+      { id: "sb4", group: "sb",
+        promptNl: "Bouw de zin (voltooid deelwoord zonder ge-): 他已经回答了这个问题。",
+        promptZh: "拼出完成时句子：",
+        tokens: ["Hij", "heeft", "de", "vraag", "al", "beantwoord."],
+        answer: "Hij heeft de vraag al beantwoord.",
+        ruleNl: "'beantwoord' zonder ge- en zonder -dd aan het eind!", ruleZh: "beantwoord 不加 ge-，也不双写 dd！" },
+      { id: "sb5", group: "sb",
+        promptNl: "Bouw de zin (sterk werkwoord): 修道士用鹅毛笔抄写了书籍。",
+        promptZh: "拼出强动词过去时句子：",
+        tokens: ["De", "monniken", "schreven", "boeken", "met", "een", "ganzenveer."],
+        answer: "De monniken schreven boeken met een ganzenveer.",
+        ruleNl: "schrijven -> schreven (meervoud).", ruleZh: "schrijven 的复数过去时是 schreven。" },
+      { id: "sb6", group: "sb",
+        promptNl: "Bouw de zin (bijzin verleden tijd): 因为她生病了，所以没有去学校。",
+        promptZh: "拼出过去时原因从句 + 主句倒装：",
+        tokens: ["Omdat", "ze", "ziek", "was,", "ging", "ze", "niet", "naar", "school."],
+        answer: "Omdat ze ziek was, ging ze niet naar school.",
+        ruleNl: "Bijzin ('was' achteraan) + inversie ('ging ze')!", ruleZh: "omdat 从句动词 was 放句末，主句倒装 ging ze！" }
+    ];
+
+    // =====================================================
+    // 2. 课前教学卡 & 全局秘籍
+    // =====================================================
+    const TEACH_CARDS = {
+      t_k1: {
+        badgeNl: "📘 Leskaart · 't Kofschip X", badgeZh: "📘 秘籍 1 · 't Kofschip X 口诀",
+        titleNl: "Wanneer +te(n) en wanneer +de(n)?", titleZh: "什么时候加 -te(n)，什么时候加 -de(n)？",
+        htmlNl: `<ul>
+          <li><b>Stap 1:</b> Pak het <b>hele werkwoord</b> en haal <b>-en</b> eraf (bijv. <i>werk-en -> werk</i>).</li>
+          <li><b>Stap 2:</b> Zit de laatste letter in <span class="pill">'t kofschip x</span> (<b>t, k, f, s, ch, p, x</b>)?</li>
+          <li><b>JA -></b> stam + <b>te(n)</b> (<i>ik werkte, wij werkten, hij faxte</i>).</li>
+          <li><b>NEE -></b> stam + <b>de(n)</b> (<i>ik belde, wij speelden</i>).</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><b>第 1 步：</b>拿动词<b>原形</b>去掉 <b>-en</b>（如 <i>werk-en -> werk</i>）。</li>
+          <li><b>第 2 步：</b>看最后一个字母是否在 <span class="pill">'t kofschip x</span>（<b>t, k, f, s, ch, p, x</b>）里？</li>
+          <li><b>在 -></b> 词干 + <b>te(n)</b>（<i>werkte, faxte</i>）。</li>
+          <li><b>不在 -></b> 词干 + <b>de(n)</b>（<i>belde, speelden</i>）。</li>
+        </ul>`
+      },
+      t_vz: {
+        badgeNl: "📘 Leskaart · De v/z-Valstrik", badgeZh: "📘 秘籍 2 · Groep 7 头号陷阱：v/z 规则",
+        titleNl: "Kijk naar het hele werkwoord, NIET naar de ik-vorm!", titleZh: "一定要先看原形去 -en，别被 ik 形式骗了！",
+        htmlNl: `<ul>
+          <li><span class="pill-warn pill">VALSTRIK:</span> <i>ik reis</i> eindigt op s, maar het hele werkwoord is <b>reiz-en</b>!</li>
+          <li>De <b>z</b> en <b>v</b> zitten <b>NIET</b> in 't kofschip x!</li>
+          <li>Dus: <b>reiz-en</b> -> <b>reisde / reisden</b>; <b>verhuiz-en</b> -> <b>verhuisde / verhuisden</b>; <b>belov-en</b> -> <b>beloofde / beloofden</b>!</li>
+          <li><b>Let op 'ch':</b> <i>glimlach-en</i> -> ch zit WEL in 't kofschip x -> <b>glimlachte</b>!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><span class="pill-warn pill">头号陷阱：</span> <i>ik reis</i> 末尾虽是 s，但原形去 -en 是 <b>reiz-</b>！</li>
+          <li><b>v</b> 和 <b>z</b> <b>不在</b> 't kofschip x 里！</li>
+          <li>所以：<b>reiz-en -> reisde(n)</b>；<b>verhuiz-en -> verhuisde(n)</b>；<b>belov-en -> beloofde(n)</b>！</li>
+          <li>最后再把 ik 形式（<i>reis, verhuis, beloof</i>）接上 <i>-de(n)</i>。</li>
+        </ul>`
+      },
+      t_dt: {
+        badgeNl: "📘 Leskaart · Dubbele tt en dd", badgeZh: "📘 秘籍 3 · 过去时双写 tt 与 dd",
+        titleNl: "Stam + te(n) / de(n) = tt of dd!", titleZh: "词干以 t/d 结尾时，必须双写！",
+        htmlNl: `<ul>
+          <li>Eindigt de ik-vorm al op <b>t</b> of <b>d</b>? Dan schrijf je de t of d van -te/-de er gewoon achteraan!</li>
+          <li><i>wacht + te = <b>wachtte</b></i> | <i>praat + te = <b>praatte</b></i></li>
+          <li><i>antwoord + de = <b>antwoordde</b></i> | <i>raad + de = <b>raadde</b></i> | <i>red + de = <b>redde</b></i></li>
+          <li><b>Tip:</b> Nooit 3 dezelfde letters naast elkaar (<i>zette</i>, niet <s>zettte</s>)!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li>词干本身以 <b>t</b> 或 <b>d</b> 结尾时，照样加上 <i>-te/-de</i>，于是出现双写 <b>tt</b> 或 <b>dd</b>！</li>
+          <li><i>wacht + te = <b>wachtte</b></i> | <i>antwoord + de = <b>antwoordde</b></i></li>
+          <li><b>注意：</b>绝不会连写 3 个相同字母（如 <i>zette</i>、<i>redde</i> 都是 2 个）。</li>
+        </ul>`
+      },
+      t_vd: {
+        badgeNl: "📘 Leskaart · Voltooid Deelwoord", badgeZh: "📘 秘籍 4 · 过去分词（-d / -t 与无 ge-）",
+        titleNl: "'t Kofschip X bij het voltooid deelwoord", titleZh: "过去分词的两大铁律",
+        htmlNl: `<ul>
+          <li><b>Regel 1:</b> Ook hier geldt <b>'t kofschip x</b> voor <b>-t</b> of <b>-d</b> aan het eind (<i>gewerkt, gefietst</i> vs <i>gereisd, gebeld</i>).</li>
+          <li><b>Regel 2:</b> <span class="pill-warn pill">NOOIT -tt of -dd</span> aan het eind van een voltooid deelwoord! (<i>gewacht, gered, geantwoord</i>).</li>
+          <li><b>Regel 3:</b> Begint het woord met <b>be-, er-, ge-, her-, ont-, ver-</b>? Dan komt er <b>GEEN ge-</b> voor! (<i>verhuisd, beloofd, ontdekt</i>).</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li><b>铁律 1：</b>同样用 <b>'t kofschip x</b> 判断词尾是 <b>-t</b> 还是 <b>-d</b>。</li>
+          <li><b>铁律 2：</b>过去分词词尾<b>绝对不双写 tt 或 dd</b>（只写 <i>gewacht, gered</i>）！</li>
+          <li><b>铁律 3：</b>以 <b>be-, er-, ge-, her-, ont-, ver-</b> 开头的词<b>绝对不加 ge-</b>（如 <i>verhuisd, beloofd, ontdekt</i>）！</li>
+        </ul>`
+      },
+      t_st: {
+        badgeNl: "📘 Leskaart · Sterke Werkwoorden", badgeZh: "📘 秘籍 5 · 强动词（不规则变化）",
+        titleNl: "Klankverandering (GEEN 't kofschip x!)", titleZh: "强动词改变元音，且过去时单数不加 -t！",
+        htmlNl: `<ul>
+          <li>Sterke werkwoorden veranderen van klank in de verleden tijd: <i>lopen -> liep</i>, <i>schrijven -> schreef</i>, <i>worden -> werd</i>.</li>
+          <li>Ze krijgen <b>NOOIT -te/-de</b> en hij/zij krijgt <span class="pill-warn pill">NOOIT -t</span> in de verleden tijd (<i>hij werd</i>, niet <s>werdt</s>; <i>hij las</i>, niet <s>last</s>)!</li>
+        </ul>`,
+        htmlZh: `<ul>
+          <li>强动词过去时直接改变中间元音：<i>lopen -> liep</i>、<i>schrijven -> schreef</i>、<i>worden -> werd</i>。</li>
+          <li>绝对不加 <i>-te/-de</i>，且第三人称单数过去时<b>绝不加 -t</b>（只能写 <i>hij werd</i>，不能写 <s>werdt</s>）！</li>
+        </ul>`
+      }
+    };
+
+    const GUIDE_SECTIONS = [
+      { titleNl: "1. 't Kofschip X (Verleden tijd & Voltooid deelwoord)", titleZh: "1. 't Kofschip X 总规律",
+        htmlNl: "<p>Neem het <b>hele werkwoord min -en</b>. Zit de laatste letter in <b>t, k, f, s, ch, p, x</b>? Dan <b>-te(n) / -t</b>. Anders <b>-de(n) / -d</b>. Pas op <b>v</b> en <b>z</b> (<i>reiz-en -> reisde, gereisd</i>)!</p>",
+        htmlZh: "<p>动词原形去掉 <b>-en</b>，看最后一个字母是否在 <b>t, k, f, s, ch, p, x</b> 中。在就用 <b>-te(n)/-t</b>，不在用 <b>-de(n)/-d</b>。小心 <b>v/z</b>（<i>reiz-en -> reisde, gereisd</i>）！</p>" },
+      { titleNl: "2. Dubbele tt / dd & Geen ge-", titleZh: "2. 双写 tt/dd 与不加 ge- 的词缀",
+        htmlNl: "<p>OVT: <i>wacht + te = wachtte</i>; <i>antwoord + de = antwoordde</i>. VD: nooit -tt/-dd (<i>gewacht, gered</i>) en geen <i>ge-</i> bij <i>be-, er-, ge-, her-, ont-, ver-</i>!</p>",
+        htmlZh: "<p>过去时可双写（<i>wachtte, antwoordde</i>），过去分词词尾绝不双写（<i>gewacht, gered</i>），且 <i>be-/er-/ge-/her-/ont-/ver-</i> 开头不加 <i>ge-</i>！</p>" },
+      { titleNl: "3. Sterke werkwoorden", titleZh: "3. 强动词",
+        htmlNl: "<p>Klankverandering (<i>liep, schreef, werd, las, kwam, vond</i>) — in de verleden tijd bij enkelvoud <b>nooit een -t</b>!</p>",
+        htmlZh: "<p>元音变化（<i>liep, schreef, werd, las, kwam, vond</i>），过去时单数绝不加 -t！</p>" }
+    ];
+
+    // =====================================================
+    // 3. 关卡路径 (10 Levels across 3 Sections)
+    // =====================================================
+    const SECTIONS = [
+      { id: "s1", cls: "sec1", titleNl: "Sectie 1 · 't Kofschip X & Verleden Tijd", titleZh: "第一单元 · 't Kofschip X 与过去时", descNl: "-te(n) vs -de(n), de v/z-valstrik, dubbele tt/dd & enkelvoud/meervoud", descZh: "掌握口诀、攻克 Groep 7 头号 v/z 陷阱与双写 tt/dd" },
+      { id: "s2", cls: "sec2", titleNl: "Sectie 2 · Voltooid Deelwoord & Sterke Werkwoorden", titleZh: "第二单元 · 过去分词与强动词", descNl: "ge-...-d/-t (zonder ge- bij be-/ver-), klankveranderend & foutensporen", descZh: "过去分词、强动词变音连连看与纠错诊所" },
+      { id: "s3", cls: "sec3", titleNl: "Sectie 3 · Context, Zinnen Bouwen & Eindtoets", titleZh: "第三单元 · 语境应用、拼句与期末大考", descNl: "Werkwoorden in verhalen, zinnen bouwen & 15-vragen Eindtoets", descZh: "故事语境实战、过去时倒装拼句与 15 题总测" }
+    ];
+
+    const LEVELS = [
+      { id: 1, sec: "s1", icon: "🚢", titleNl: "'t Kofschip X Basis", titleZh: "第1关：'t Kofschip X 基础", subNl: "8 vragen · -te(n) of -de(n)?", subZh: "8 题 · 含字母 x 专项", teach: ["t_k1"], groups: ["k1"] },
+      { id: 2, sec: "s1", icon: "🦊", titleNl: "De v/z-Valstrik!", titleZh: "第2关：攻克 v/z 陷阱", subNl: "7 vragen · reizen, verhuizen & beloven", subZh: "7 题 · 先看原形再变尾", teach: ["t_vz"], groups: ["vz"] },
+      { id: 3, sec: "s1", icon: "👯", titleNl: "Dubbele tt & dd", titleZh: "第3关：双写 tt 与 dd", subNl: "7 vragen · wachtten & antwoordden", subZh: "7 题 · 词干 t/d 结尾过去时", teach: ["t_dt"], groups: ["dt"] },
+      { id: 4, sec: "s1", icon: "👥", titleNl: "Enkelvoud, Meervoud & Tijd", titleZh: "第4关：单复数与时态识别", subNl: "4 vragen + 2 zinnen bouwen", subZh: "4 题 + 2 句过去时拼句", groups: ["em"] },
+      { id: 5, sec: "s2", icon: "✅", titleNl: "Voltooid Deelwoord (-d/-t)", titleZh: "第5关：过去分词规则", subNl: "6 vragen · be-/ver-/ont- & geen -dd/-tt", subZh: "6 题 · 不加 ge- 与不双写", teach: ["t_vd"], groups: ["vd"] },
+      { id: 6, sec: "s2", icon: "💪", titleNl: "Sterke Werkwoorden", titleZh: "第6关：强动词变音特训", subNl: "8 paren koppelen + 6 vragen", subZh: "8 组词连连看 + 6 题（防 werdt 陷阱）", teach: ["t_st"], hasMatch: true, groups: ["st"] },
+      { id: 7, sec: "s2", icon: "🔍", titleNl: "Foutensporen: Zwak of Sterk?", titleZh: "第7关：综合排错诊所", subNl: "4 vragen · Vind de spelfout!", subZh: "4 题 · 找出拼写错误的动词", groups: ["fe"] },
+      { id: 8, sec: "s3", icon: "📖", titleNl: "Werkwoorden in Verhalen", titleZh: "第8关：故事语境实战", subNl: "5 vragen · Zinnen invullen in context", subZh: "5 题 · 结合上下文选对动词", groups: ["ct"] },
+      { id: 9, sec: "s3", icon: "🧱", titleNl: "Zinnen Bouwen (Verleden tijd)", titleZh: "第9关：过去时倒装拼句", subNl: "4 zinnen bouwen · Inversie & bijzin", subZh: "4 道拼句 · 过去时倒装与从句", groups: ["sb"] },
+      { id: 10, sec: "s3", icon: "🏆", titleNl: "Grote Eindtoets Werkwoorden", titleZh: "第10关：动词期末大考", subNl: "15 vragen + 2 zinnen · Cijfer 1–10", subZh: "15 题 + 2 拼句 · 1–10 分制", type: "exam" }
+    ];
+
+    // =====================================================
+    // 4. 运行时引擎 + 云端同步
+    // =====================================================
+    const STORAGE_KEY = "ernst_nl_kofschip_vt_v1";
+    const PROFILE_KEY = "ernst_nl_kofschip_vt_profile_v1";
+    const SUPABASE_URL = "https://ejemztgsopsrzyhvrppo.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVqZW16dGdzb3Bzcnp5aHZycHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MTcxODcsImV4cCI6MjExMTE5MzE4N30.8JA6psNYdWTi3td3xizOsEchFg7vZEKRHeXqFDcqTKQ";
+
+    let state = {
+      lang: "nl", xp: 0, streak: 0, unlockedLevel: 1, completedLevels: {},
+      mistakes: {}, parentMode: false, speechOn: true, sfxOn: true, bestCijfer: null, updatedAt: 0
+    };
+    let cloudStatus = "syncing", pushTimer = null, lesson = null;
+
+    function getProfileId() { try { return localStorage.getItem(PROFILE_KEY) || "ernst-nl-kofschip-vt"; } catch (e) { return "ernst-nl-kofschip-vt"; } }
+    function healUnlockedLevel() {
+      let u = 1;
+      while (state.completedLevels[u] && u < LEVELS.length) u++;
+      if (u > (state.unlockedLevel || 1)) state.unlockedLevel = u;
+      if (state.unlockedLevel > LEVELS.length) state.unlockedLevel = LEVELS.length;
+    }
+    function updateCloudBadge() {
+      const btn = document.getElementById("btn-cloud");
+      if (!btn) return;
+      if (cloudStatus === "synced") { btn.textContent = t("☁️ Opgeslagen", "☁️ 已云端同步"); btn.classList.add("on"); }
+      else if (cloudStatus === "syncing") { btn.textContent = t("☁️ Bezig...", "☁️ 同步中..."); btn.classList.remove("on"); }
+      else { btn.textContent = t("☁️ Lokaal", "☁️ 仅本机"); btn.classList.remove("on"); }
+    }
+    async function syncCloudPull() {
+      if (typeof fetch !== "function") return;
+      cloudStatus = "syncing"; updateCloudBadge();
+      const pid = encodeURIComponent(getProfileId());
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/ernst_progress?profile_id=eq.${pid}&select=data,updated_at`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = await res.json();
+        if (rows && rows.length && rows[0].data) {
+          const cd = rows[0].data, cts = cd.updatedAt || Date.parse(rows[0].updated_at) || 0;
+          if (cts > (state.updatedAt || 0) || (state.xp === 0 && (cd.xp || 0) > 0)) {
+            state = { ...state, ...cd, updatedAt: cts }; healUnlockedLevel();
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            cloudStatus = "synced"; renderMap(); return;
+          }
+        }
+        if (state.xp > 0 || Object.keys(state.completedLevels).length > 0) await syncCloudPush(true);
+        else { cloudStatus = "synced"; updateCloudBadge(); }
+      } catch (e) { cloudStatus = "offline"; updateCloudBadge(); }
+    }
+    async function syncCloudPush(immediate) {
+      if (typeof fetch !== "function") return;
+      if (!immediate) { clearTimeout(pushTimer); pushTimer = setTimeout(() => syncCloudPush(true), 600); return; }
+      cloudStatus = "syncing"; updateCloudBadge();
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/ernst_progress?on_conflict=profile_id`, {
+          method: "POST",
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+          body: JSON.stringify({ profile_id: getProfileId(), data: state, updated_at: new Date().toISOString() })
+        });
+        cloudStatus = res.ok ? "synced" : "offline";
+      } catch (e) { cloudStatus = "offline"; }
+      updateCloudBadge();
+    }
+    function openCloudSettings() {
+      const cur = getProfileId();
+      const next = prompt(t(`Huidige Cloud-code: ${cur}\nTyp een nieuwe code of klik OK:`, `当前同步码：${cur}\n输入新同步码或点确定同步：`), cur);
+      if (next === null) return;
+      const clean = next.trim();
+      if (clean && clean !== cur) {
+        try { localStorage.setItem(PROFILE_KEY, clean); } catch (e) {}
+        state.xp = 0; state.streak = 0; state.unlockedLevel = 1; state.completedLevels = {}; state.mistakes = {}; state.bestCijfer = null; state.updatedAt = 0;
+      }
+      syncCloudPull();
+    }
+
+    function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { state = { ...state, ...JSON.parse(raw) }; healUnlockedLevel(); } } catch (e) {} }
+    function saveState(imm) { state.updatedAt = Date.now(); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} syncCloudPush(!!imm); }
+    function t(nl, zh) { return state.lang === "nl" ? nl : (state.lang === "zh" ? zh : `${nl} / ${zh}`); }
+    function tBlock(nl, zh) { return state.lang === "nl" ? escapeHtml(nl) : (state.lang === "zh" ? escapeHtml(zh) : `${escapeHtml(nl)}<span class="bilingual-zh">${escapeHtml(zh)}</span>`); }
+    function escapeHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sfxOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const freqs = type === "ok" ? [523.25, 659.25, 783.99] : (type === "win" ? [523.25, 659.25, 783.99, 1046.5] : [220, 185]);
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = type === "err" ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(f, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.11, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.16);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.18);
+        });
+      } catch (e) {}
+    }
+    function speakNl(text) {
+      if (!state.speechOn || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = "nl-NL"; u.rate = 0.95; window.speechSynthesis.speak(u);
+    }
+
+    function setLang(l) { state.lang = l; saveState(); renderMap(); }
+    function toggleSpeech() { state.speechOn = !state.speechOn; saveState(); renderMap(); }
+    function toggleSfx() { state.sfxOn = !state.sfxOn; saveState(); renderMap(); }
+    function toggleParentMode() { state.parentMode = !state.parentMode; saveState(); renderMap(); }
+    function resetProgress() {
+      if (!confirm(t("Alle voortgang wissen?", "确定要重置本模块所有进度吗？"))) return;
+      state.xp = 0; state.streak = 0; state.unlockedLevel = 1; state.completedLevels = {}; state.mistakes = {}; state.bestCijfer = null;
+      saveState(true); renderMap();
+    }
+
+    function renderMap() {
+      document.getElementById("brand-txt").textContent = t("Werkwoorden · 't Kofschip X & Verleden Tijd", "动词专项 · 't Kofschip X 与过去时");
+      document.getElementById("stat-xp").textContent = state.xp;
+      document.getElementById("stat-streak").textContent = state.streak;
+      document.getElementById("lang-nl").classList.toggle("active", state.lang === "nl");
+      document.getElementById("lang-both").classList.toggle("active", state.lang === "both");
+      document.getElementById("lang-zh").classList.toggle("active", state.lang === "zh");
+      document.getElementById("btn-speech").classList.toggle("on", state.speechOn);
+      document.getElementById("btn-sfx").classList.toggle("on", state.sfxOn);
+      document.getElementById("btn-guide-map").textContent = t("📘 Uitleg", "📘 秘籍");
+      document.getElementById("btn-guide-lesson").textContent = t("📘 Uitleg", "📘 秘籍");
+      document.getElementById("parent-hint").textContent = t("Groep 7 · Best Cijfer: " + (state.bestCijfer || "—"), "Groep 7 · 历史最高分：" + (state.bestCijfer || "—"));
+      document.getElementById("btn-parent-mode").textContent = state.parentMode ? t("🔓 Ouder: Alles open", "🔓 家长模式：全解锁") : t("🔒 Ouder-modus", "🔒 家长模式");
+      document.getElementById("btn-reset").textContent = t("🗑️ Opnieuw", "🗑️ 重置");
+      updateCloudBadge();
+
+      const offsets = [0, 42, 60, 24, -30, -54, -26, 30, 50, 0];
+      const container = document.getElementById("map-sections");
+      container.innerHTML = "";
+      SECTIONS.forEach(sec => {
+        const secLevels = LEVELS.filter(l => l.sec === sec.id);
+        const doneCount = secLevels.filter(l => state.completedLevels[l.id]).length;
+        const banner = document.createElement("div");
+        banner.className = `unit-banner ${sec.cls}`;
+        banner.innerHTML = `<div><h2>${escapeHtml(t(sec.titleNl, sec.titleZh))}</h2><p>${escapeHtml(t(sec.descNl, sec.descZh))}</p></div><div class="unit-progress-pill">${doneCount} / ${secLevels.length}</div>`;
+        container.appendChild(banner);
+
+        const pathWrap = document.createElement("div");
+        pathWrap.className = "path-wrap";
+        secLevels.forEach((lvl, idx) => {
+          const isDone = !!state.completedLevels[lvl.id];
+          const isUnlocked = state.parentMode || lvl.id <= state.unlockedLevel;
+          const isCurrent = !isDone && isUnlocked && lvl.id === state.unlockedLevel;
+          const stepDiv = document.createElement("div");
+          stepDiv.className = "path-step";
+          stepDiv.style.transform = `translateX(${offsets[lvl.id - 1] || 0}px)`;
+          if (idx > 0) {
+            const conn = document.createElement("div");
+            conn.className = "path-connector" + (state.completedLevels[secLevels[idx - 1].id] ? " done" : "");
+            stepDiv.appendChild(conn);
+          }
+          const row = document.createElement("div");
+          row.className = "node-row";
+          const btn = document.createElement("button");
+          btn.className = "node-btn " + (isDone ? "done" : (isCurrent ? "current" : (isUnlocked ? "current" : "locked")));
+          if (lvl.type === "exam" && !isDone && isUnlocked) btn.classList.add("exam");
+          btn.disabled = !isUnlocked;
+          btn.innerHTML = isUnlocked ? lvl.icon : "🔒";
+          if (isDone) btn.innerHTML += `<span class="node-check">✓</span>`;
+          if (isCurrent) btn.innerHTML += `<span class="start-bubble">${escapeHtml(t("START!", "开始!"))}</span>`;
+          btn.onclick = () => startLevel(lvl.id);
+          row.appendChild(btn);
+          if (isCurrent) {
+            const buddy = document.createElement("div");
+            buddy.className = "robot-buddy"; buddy.textContent = "🤖";
+            row.appendChild(buddy);
+          }
+          stepDiv.appendChild(row);
+          const lbl = document.createElement("div");
+          lbl.className = "node-label";
+          lbl.innerHTML = `<div class="node-title">${escapeHtml(t(lvl.titleNl, lvl.titleZh))}</div><div class="node-sub">${escapeHtml(t(lvl.subNl, lvl.subZh))}</div>`;
+          stepDiv.appendChild(lbl);
+          pathWrap.appendChild(stepDiv);
+        });
+        container.appendChild(pathWrap);
+      });
+    }
+
+    function buildLevelSteps(lvl) {
+      const steps = [];
+      (lvl.teach || []).forEach(tid => { if (TEACH_CARDS[tid]) steps.push({ kind: "teach", card: TEACH_CARDS[tid] }); });
+      if (lvl.hasMatch) {
+        steps.push({ kind: "match", pairs: shuffle(MATCH_PAIRS).slice(0, 8) });
+      }
+      if (lvl.type === "exam") {
+        shuffle(QUESTIONS).slice(0, 15).forEach(q => steps.push({ kind: "question", q, choicesShuffled: shuffle(q.choices) }));
+        shuffle(SENTENCE_BUILDS).slice(0, 2).forEach(sb => steps.push({ kind: "build", sb, bank: shuffle(sb.tokens) }));
+        return steps;
+      }
+      QUESTIONS.filter(q => (lvl.groups || []).includes(q.group)).forEach(q => steps.push({ kind: "question", q, choicesShuffled: shuffle(q.choices) }));
+      SENTENCE_BUILDS.filter(sb => (lvl.groups || []).includes(sb.group)).forEach(sb => steps.push({ kind: "build", sb, bank: shuffle(sb.tokens) }));
+      return steps;
+    }
+
+    function startLevel(lvlId) {
+      const lvl = LEVELS.find(l => l.id === lvlId);
+      if (!lvl) return;
+      const steps = buildLevelSteps(lvl);
+      lesson = {
+        lvl, steps, idx: 0,
+        totalInitial: steps.filter(s => s.kind !== "teach").length,
+        wrongFirstTry: 0, missedLog: [], status: "idle", selected: null, builtIndices: [],
+        matchLeft: null, matchRight: null, matchSolved: 0, matchOrderL: [], matchOrderR: [], lastFeedback: null
+      };
+      document.getElementById("map-shell").classList.add("hidden");
+      document.getElementById("lesson-shell").classList.add("active");
+      renderCurrentStep();
+    }
+    function exitLesson() {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      lesson = null;
+      document.getElementById("lesson-shell").classList.remove("active");
+      document.getElementById("map-shell").classList.remove("hidden");
+      renderMap();
+    }
+
+    function renderCurrentStep() {
+      if (!lesson) return;
+      if (lesson.idx >= lesson.steps.length) { renderVictoryScreen(); return; }
+      const step = lesson.steps[lesson.idx];
+      const pct = Math.round((lesson.idx / Math.max(1, lesson.steps.length)) * 100);
+      document.getElementById("duo-bar-fill").style.width = pct + "%";
+      document.getElementById("lesson-counter").textContent = `${lesson.idx + 1} / ${lesson.steps.length}`;
+      const body = document.getElementById("lesson-body");
+      lesson.status = "idle"; lesson.selected = null; lesson.builtIndices = []; lesson.lastFeedback = null;
+
+      if (step.kind === "teach") {
+        const c = step.card;
+        body.innerHTML = `<div class="step-badge">${escapeHtml(t(c.badgeNl, c.badgeZh))}</div>
+          <h1 class="q-title">${tBlock(c.titleNl, c.titleZh)}</h1>
+          <div class="teach-card">${state.lang === "zh" ? c.htmlZh : (state.lang === "nl" ? c.htmlNl : c.htmlNl + "<hr style='border:none;border-top:1px dashed #cbd5e1;margin:10px 0'>" + c.htmlZh)}</div>`;
+      } else if (step.kind === "match") {
+        lesson.matchLeft = null; lesson.matchRight = null; lesson.matchSolved = 0;
+        lesson.matchOrderL = shuffle(step.pairs.map((p, i) => ({ i, text: p.nl })));
+        lesson.matchOrderR = shuffle(step.pairs.map((p, i) => ({ i, text: p.zh })));
+        let h = `<div class="step-badge">💪 ${escapeHtml(t("Sterke werkwoorden koppelen", "强动词变音连连看"))}</div>
+          <h1 class="q-title">${escapeHtml(t("Koppel het hele werkwoord aan de verleden tijd", "把动词原形与过去时配对"))}</h1>
+          <div class="match-cols"><div class="match-col">`;
+        lesson.matchOrderL.forEach((item, pos) => { h += `<button class="match-tile" id="ml-${pos}" onclick="pickMatch('L',${pos})">${escapeHtml(item.text)}</button>`; });
+        h += `</div><div class="match-col">`;
+        lesson.matchOrderR.forEach((item, pos) => { h += `<button class="match-tile" id="mr-${pos}" onclick="pickMatch('R',${pos})">${escapeHtml(item.text)}</button>`; });
+        h += `</div></div>`;
+        body.innerHTML = h;
+      } else if (step.kind === "question") {
+        const q = step.q;
+        let h = `${step.isRetry ? `<div class="step-badge retry">🔁 ${escapeHtml(t("Nog een keer!", "错题重练"))}</div>` : `<div class="step-badge">✍️ ${escapeHtml(t("Kies de juiste vorm", "选择正确形式"))}</div>`}`;
+        h += `<h1 class="q-title">${tBlock(q.promptNl, q.promptZh)}</h1><div class="choice-grid">`;
+        step.choicesShuffled.forEach((ch, idx) => {
+          h += `<button class="choice-tile" data-idx="${idx}" onclick="selectChoice(${idx})"><span class="tile-num">${idx + 1}</span><span>${escapeHtml(ch.label)}</span></button>`;
+        });
+        h += `</div>`;
+        body.innerHTML = h;
+      } else if (step.kind === "build") {
+        const sb = step.sb;
+        let h = `${step.isRetry ? `<div class="step-badge retry">🔁 ${escapeHtml(t("Nog een keer!", "错题重练"))}</div>` : `<div class="step-badge">🧱 ${escapeHtml(t("Bouw de zin", "拼出完整句子"))}</div>`}`;
+        h += `<h1 class="q-title">${tBlock(sb.promptNl, sb.promptZh)}</h1>`;
+        h += `<div class="sentence-slot" id="sentence-slot"><span style="color:#94a3b8; font-size:0.9rem;">${escapeHtml(t("Tik op de woorden hieronder...", "点击下方词卡按顺序拼句..."))}</span></div>`;
+        h += `<div class="word-bank" id="word-bank">`;
+        step.bank.forEach((tok, i) => { h += `<button class="wb-chip" id="wb-${i}" onclick="pickWord(${i})">${escapeHtml(tok)}</button>`; });
+        h += `</div>`;
+        body.innerHTML = h;
+      }
+      renderFooter();
+    }
+
+    function selectChoice(idx) {
+      if (!lesson || lesson.status !== "idle") return;
+      lesson.selected = idx;
+      document.querySelectorAll(".choice-tile").forEach((el, i) => el.classList.toggle("selected", i === idx));
+      renderFooter();
+    }
+    function pickWord(i) {
+      if (!lesson || lesson.status !== "idle" || lesson.builtIndices.includes(i)) return;
+      lesson.builtIndices.push(i); renderBuildSlot(); renderFooter();
+    }
+    function unpickWord(pos) {
+      if (!lesson || lesson.status !== "idle") return;
+      lesson.builtIndices.splice(pos, 1); renderBuildSlot(); renderFooter();
+    }
+    function renderBuildSlot() {
+      const step = lesson.steps[lesson.idx], slot = document.getElementById("sentence-slot");
+      if (!slot) return;
+      if (lesson.builtIndices.length === 0) {
+        slot.classList.remove("has-words");
+        slot.innerHTML = `<span style="color:#94a3b8; font-size:0.9rem;">${escapeHtml(t("Tik op de woorden hieronder...", "点击下方词卡按顺序拼句..."))}</span>`;
+      } else {
+        slot.classList.add("has-words");
+        slot.innerHTML = lesson.builtIndices.map((bIdx, pos) => `<button class="wb-chip placed" onclick="unpickWord(${pos})">${escapeHtml(step.bank[bIdx])}</button>`).join("");
+      }
+      step.bank.forEach((_, i) => { const btn = document.getElementById(`wb-${i}`); if (btn) btn.classList.toggle("used", lesson.builtIndices.includes(i)); });
+    }
+    function pickMatch(side, pos) {
+      if (!lesson || lesson.status !== "idle") return;
+      if (side === "L") { lesson.matchLeft = pos; document.querySelectorAll("[id^='ml-']").forEach((el, i) => el.classList.toggle("selected", i === pos)); }
+      else { lesson.matchRight = pos; document.querySelectorAll("[id^='mr-']").forEach((el, i) => el.classList.toggle("selected", i === pos)); }
+      if (lesson.matchLeft !== null && lesson.matchRight !== null) {
+        const lObj = lesson.matchOrderL[lesson.matchLeft], rObj = lesson.matchOrderR[lesson.matchRight];
+        if (lObj.i === rObj.i) {
+          document.getElementById(`ml-${lesson.matchLeft}`).classList.add("matched");
+          document.getElementById(`mr-${lesson.matchRight}`).classList.add("matched");
+          playTone("ok"); speakNl(`${lObj.text}, ${rObj.text}`);
+          lesson.matchLeft = null; lesson.matchRight = null; lesson.matchSolved++;
+          if (lesson.matchSolved >= lesson.steps[lesson.idx].pairs.length) {
+            lesson.status = "ok";
+            lesson.lastFeedback = { title: t("Alle sterke werkwoorden gekoppeld! ✨", "全部强动词配对成功！✨"), detail: "", why: "" };
+            renderFooter();
+          }
+        } else {
+          playTone("err"); lesson.wrongFirstTry++;
+          lesson.matchLeft = null; lesson.matchRight = null;
+          document.querySelectorAll(".match-tile").forEach(el => el.classList.remove("selected"));
+        }
+      }
+    }
+
+    function renderFooter() {
+      const footer = document.getElementById("lesson-footer"), inner = document.getElementById("footer-inner");
+      if (!lesson || lesson.idx >= lesson.steps.length) { footer.style.display = "none"; return; }
+      footer.style.display = "block";
+      const step = lesson.steps[lesson.idx];
+      footer.className = "lesson-footer";
+
+      if (step.kind === "teach") {
+        inner.innerHTML = `<div class="fb-text"><div class="fb-title">💡 ${escapeHtml(t("Lees de regel goed!", "先看懂规则再做题！"))}</div></div>
+          <button class="duo-btn" onclick="nextStep()">${escapeHtml(t("BEGREPEN! VERDER", "明白了，开始练习"))}</button>`;
+        return;
+      }
+      if (step.kind === "match" && lesson.status === "idle") {
+        inner.innerHTML = `<div class="fb-text"><div class="fb-title">${escapeHtml(t("Koppel alle 8 paren!", "配对所有 8 组即可过关！"))}</div></div>`;
+        return;
+      }
+      if (lesson.status === "idle") {
+        const ready = (step.kind === "question" && lesson.selected !== null) || (step.kind === "build" && lesson.builtIndices.length > 0);
+        inner.innerHTML = `<div class="fb-text"></div><button class="duo-btn" ${ready ? "" : "disabled"} onclick="checkCurrentStep()">${escapeHtml(t("CONTROLEER", "检查答案"))}</button>`;
+      } else {
+        const ok = lesson.status === "ok";
+        footer.classList.add(ok ? "ok" : "err");
+        const fb = lesson.lastFeedback || { title: "", detail: "", why: "" };
+        inner.innerHTML = `<div class="fb-text"><div class="fb-title">${escapeHtml(fb.title)}</div><div class="fb-detail">${escapeHtml(fb.detail)}</div>${fb.why ? `<div class="fb-why">${escapeHtml(fb.why)}</div>` : ""}</div>
+          <button class="duo-btn ${ok ? "" : "red"}" onclick="nextStep()">${escapeHtml(t("DOORGAAN", "继续"))}</button>`;
+      }
+    }
+
+    function checkCurrentStep() {
+      const step = lesson.steps[lesson.idx];
+      if (lesson.status !== "idle") return;
+      if (step.kind === "question") {
+        const q = step.q, chosen = step.choicesShuffled[lesson.selected], ok = chosen.label === q.answer;
+        document.querySelectorAll(".choice-tile").forEach((el, i) => {
+          el.disabled = true;
+          if (step.choicesShuffled[i].label === q.answer) el.classList.add("correct");
+          else if (i === lesson.selected && !ok) el.classList.add("wrong");
+        });
+        const why = ok ? t(q.ruleNl, q.ruleZh) : `${t(chosen.wrongNl || "", chosen.wrongZh || "")} 💡 ${t(q.ruleNl, q.ruleZh)}`;
+        handleRecord(step, ok, q.promptNl, q.answer, why);
+      } else if (step.kind === "build") {
+        const sb = step.sb, userAns = lesson.builtIndices.map(i => sb.tokens[i]).join(" "), ok = userAns === sb.answer;
+        if (ok) speakNl(sb.answer);
+        handleRecord(step, ok, sb.promptNl, sb.answer, t(sb.ruleNl, sb.ruleZh));
+      }
+    }
+
+    function handleRecord(step, ok, label, answer, why) {
+      lesson.status = ok ? "ok" : "err";
+      if (!ok && !step.isRetry) {
+        lesson.wrongFirstTry++;
+        lesson.missedLog.push({ label, answer, why });
+        lesson.steps.push({ ...step, isRetry: true });
+      }
+      playTone(ok ? "ok" : "err");
+      lesson.lastFeedback = {
+        title: ok ? t("Helemaal goed! ✨", "完全正确！✨") : t("Bijna! Let op de regel:", "差一点！看解析："),
+        detail: ok ? `${t("Antwoord:", "答案：")} ${answer}` : `${t("Juiste antwoord:", "正确答案：")} ${answer}`,
+        why
+      };
+      renderFooter();
+    }
+
+    function nextStep() { if (!lesson) return; lesson.idx++; renderCurrentStep(); }
+
+    function renderVictoryScreen() {
+      document.getElementById("duo-bar-fill").style.width = "100%";
+      document.getElementById("lesson-counter").textContent = "✓";
+      document.getElementById("lesson-footer").style.display = "none";
+      playTone("win");
+      const lvl = lesson.lvl, earnedXp = lvl.type === "exam" ? 50 : 25;
+      state.xp += earnedXp; state.streak++; state.completedLevels[lvl.id] = true;
+      if (state.unlockedLevel <= lvl.id && lvl.id < LEVELS.length) state.unlockedLevel = lvl.id + 1;
+      healUnlockedLevel();
+      const total = Math.max(1, lesson.totalInitial);
+      const cijfer = Math.max(1, Math.min(10, 1 + ((total - lesson.wrongFirstTry) / total) * 9)).toFixed(1);
+      if (lvl.type === "exam" && (!state.bestCijfer || parseFloat(cijfer) > parseFloat(state.bestCijfer))) state.bestCijfer = cijfer;
+      saveState(true);
+
+      let html = `<div class="victory-box"><div style="font-size:3.5rem;">🎉</div>
+        <h1 class="q-title">${escapeHtml(t("Level gehaald!", "闯关成功！"))}</h1>
+        <p class="q-sub">${escapeHtml(t(lvl.titleNl, lvl.titleZh))} · +${earnedXp} XP</p>
+        ${lvl.type === "exam" ? `<div class="cijfer-circle">${cijfer}<span>CIJFER</span></div>` : ""}
+        <div style="margin:18px 0;"><button class="duo-btn" onclick="exitLesson()">${escapeHtml(t("TERUG NAAR KAART", "返回地图"))}</button></div>`;
+      if (lesson.missedLog.length > 0) {
+        html += `<div class="review-list"><strong>📌 ${escapeHtml(t("Even herhalen:", "错题回顾："))}</strong>`;
+        lesson.missedLog.forEach(m => { html += `<div class="review-item"><b>${escapeHtml(m.label)}</b><br/>✅ ${escapeHtml(m.answer)}<br/><span style="color:#64748b">${escapeHtml(m.why)}</span></div>`; });
+        html += `</div>`;
+      }
+      html += `</div>`;
+      document.getElementById("lesson-body").innerHTML = html;
+    }
+
+    function openGuide() {
+      document.getElementById("guide-modal-title").textContent = t("📘 't Kofschip X & Verleden Tijd", "📘 't Kofschip X 与过去时秘籍");
+      document.getElementById("btn-guide-close").textContent = t("Begrepen!", "知道了！");
+      document.getElementById("guide-modal-body").innerHTML = GUIDE_SECTIONS.map(sec => {
+        const content = state.lang === "zh" ? sec.htmlZh : (state.lang === "nl" ? sec.htmlNl : sec.htmlNl + "<hr style='border:none;border-top:1px dashed #cbd5e1;margin:8px 0'>" + sec.htmlZh);
+        return `<div class="guide-sec"><h3>${escapeHtml(t(sec.titleNl, sec.titleZh))}</h3>${content}</div>`;
+      }).join("");
+      document.getElementById("guide-modal").classList.add("open");
+    }
+    function closeGuide() { document.getElementById("guide-modal").classList.remove("open"); }
+
+    loadState(); renderMap(); syncCloudPull();
+  </script>
+</body>
+</html>
